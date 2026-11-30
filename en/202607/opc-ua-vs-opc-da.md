@@ -145,7 +145,7 @@ To successfully transition from legacy OT protocols to modern, cloud-native IIoT
 - **Legacy OPC DA Integration:** While EMQX Neuron does not directly support legacy Windows DCOM-based OPC DA natively, you can easily deploy **NeuronHUB** (EMQ's dedicated OPC DA-to-UA conversion tool) to convert your OPC DA tags into secure OPC UA streams, allowing seamless ingestion into EMQX Neuron. Learn more at: [OPC DA | Neuron Documentation](https://docs.emqx.com/zh/neuronex/latest/configuration/south-devices/neuhub/opcda.html).
 - **OT to IT Bridging:** Easily bridge your normalized OPC UA data to high-performance MQTT brokers (such as [EMQX](https://www.emqx.com/en/products/emqx)) for real-time streaming, cloud storage, or agentic AI analytics pipelines.
 
-*Ready to unlock your industrial data? Check out the* [*EMQX Neuron OPC UA Documentation*](https://docs.emqx.com/en/neuronex/latest/configuration/south-devices/opc-ua/overview.html) *or explore our step-by-step guide on* [*Bridging OPC UA Data to MQTT for IIoT*](https://www.emqx.com/en/blog/bridging-opc-ua-data-to-mqtt-for-iiot-a-step-by-step-tutorial)*.*
+*Ready to unlock your industrial data? Check out the* [*EMQX Neuron OPC UA Documentation*](https://docs.emqx.com/en/neuronex/latest/configuration/south-devices/opc-ua/overview.html) *or explore our step-by-step guide on* [*Bridging OPC UA Data to MQTT for IIoT*](https://www.emqx.com/en/blog/bridging-opc-ua-data-to-mqtt-for-iiot)*.*
 
 ## **Conclusion**
 
