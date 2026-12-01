@@ -7,6 +7,7 @@
 ## [Product](https://www.emqx.com/en/blog/category/product)
 EMQ products including EMQX, EMQX Cloud, Neuron, NanoMQ, MQTTX and more.
 
+- [Designing a Message History Table: Decisions to Make Before the First Write](https://www.emqx.com/en/blog/designing-message-history-table) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/designing-message-history-table.md))
 - [From Live MQTT Streams to Queryable Equipment History with EMQX Tables](https://www.emqx.com/en/blog/queryable-equipment-history-emqx-tables) ([Edit](https://github.com/emqx/blog/edit/main/en/202611/queryable-equipment-history-emqx-tables.md))
 - [Dynamic Multi-Tenant Authentication Routing in EMQX 6.3](https://www.emqx.com/en/blog/dynamic-multi-tenant-authentication-routing-in-emqx-6-3) ([Edit](https://github.com/emqx/blog/edit/main/en/202611/dynamic-multi-tenant-authentication-routing-in-emqx-6-3.md))
 - [EMQX Agents Now Commercially Available](https://www.emqx.com/en/blog/emqx-agents-now-commercially-available) ([Edit](https://github.com/emqx/blog/edit/main/en/202611/emqx-agents-now-commercially-available.md))
@@ -654,6 +655,7 @@ Learn MQTT protocol from beginner to advanced, including tutorials, clients, pro
 ## [Integration](https://www.emqx.com/en/blog/category/integration)
 Integrate MQTT with databases, message queues, cloud services and more.
 
+- [Connecting ESP32 Devices to AI Agents with Device Agent: From Hardware Control to Voice Interaction](https://www.emqx.com/en/blog/device-agent-esp32-voice-interaction) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/device-agent-esp32-voice-interaction.md))
 - [From MQTT to Data Lakehouse: Building Time-Series Pipelines with S3 Tables](https://www.emqx.com/en/blog/from-mqtt-to-data-lakehouse) ([Edit](https://github.com/emqx/blog/edit/main/en/202511/from-mqtt-to-data-lakehouse.md))
 - [Streaming IoT Data to Snowflake with EMQX 6.0 Connector](https://www.emqx.com/en/blog/stream-iot-data--to-snowflake-with-emqx-6-0) ([Edit](https://github.com/emqx/blog/edit/main/en/202511/stream-iot-data--to-snowflake-with-emqx-6-0.md))
 - [AWS MQTT: Managing IoT Communication in AWS (with Tutorial)](https://www.emqx.com/en/blog/aws-mqtt-managing-iot-communication-in-aws) ([Edit](https://github.com/emqx/blog/edit/main/en/202511/aws-mqtt-managing-iot-communication-in-aws.md))
@@ -756,6 +758,7 @@ Real-world IoT solutions and industry applications powered by EMQ.
 ## [AI](https://www.emqx.com/en/blog/category/ai)
 Empower IoT with AI and LLM capabilities.
 
+- [Connecting ESP32 Devices to AI Agents with Device Agent: From Hardware Control to Voice Interaction](https://www.emqx.com/en/blog/device-agent-esp32-voice-interaction) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/device-agent-esp32-voice-interaction.md))
 - [From Event Time to Desk Time: Bringing Event-Driven AI to Manufacturing](https://www.emqx.com/en/blog/claude-for-manufacturing-event-driven-ai) ([Edit](https://github.com/emqx/blog/edit/main/en/202611/claude-for-manufacturing-event-driven-ai.md))
 - [Human-in-the-Loop Multi-Agent Workflows for IoT Operations](https://www.emqx.com/en/blog/human-in-the-loop-multi-agent-workflows-for-iot-operations) ([Edit](https://github.com/emqx/blog/edit/main/en/202611/human-in-the-loop-multi-agent-workflows-for-iot-operations.md))
 - [Why AI Agents Starve on Point-to-Point Architecture And How EMQX UNS Feeds Enterprise AI at Scale](https://www.emqx.com/en/blog/ai-agents-point-to-point-architecture-emqx-uns) ([Edit](https://github.com/emqx/blog/edit/main/en/202611/ai-agents-point-to-point-architecture-emqx-uns.md))
