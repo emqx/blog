@@ -7,6 +7,7 @@
 ## [Product](https://www.emqx.com/en/blog/category/product)
 EMQ products including EMQX, EMQX Cloud, Neuron, NanoMQ, MQTTX and more.
 
+- [MQTT Historical Data Analysis with EMQX Tables: A Practical Demo](https://www.emqx.com/en/blog/mqtt-historical-data-emqx-tables-demo) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/mqtt-historical-data-emqx-tables-demo.md))
 - [How to Migrate from HiveMQ Cloud Serverless to EMQX Cloud Serverless: A Tested Walkthrough](https://www.emqx.com/en/blog/migrate-hivemq-cloud-serverless-to-emqx-cloud) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/migrate-hivemq-cloud-serverless-to-emqx-cloud.md))
 - [Designing a Message History Table: Decisions to Make Before the First Write](https://www.emqx.com/en/blog/designing-message-history-table) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/designing-message-history-table.md))
 - [From Live MQTT Streams to Queryable Equipment History with EMQX Tables](https://www.emqx.com/en/blog/queryable-equipment-history-emqx-tables) ([Edit](https://github.com/emqx/blog/edit/main/en/202611/queryable-equipment-history-emqx-tables.md))
