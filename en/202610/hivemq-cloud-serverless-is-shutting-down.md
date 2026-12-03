@@ -108,7 +108,7 @@ Before making the switch, it's important to understand your current workload, ev
 
 This article is the first in our two-part series to help HiveMQ Cloud Serverless users transition to EMQX Cloud.
 
-While we've covered what you need to know and how to prepare, our upcoming **step-by-step migration guide** will walk through the technical process, including deployment setup, configuration examples, screenshots, and testing your MQTT connections.
+While we've covered what you need to know and how to prepare, our [**step-by-step migration guide**](https://www.emqx.com/en/blog/migrate-hivemq-cloud-serverless-to-emqx-cloud) will walk through the technical process, including deployment setup, configuration examples, screenshots, and testing your MQTT connections.
 
 ## Make the Move Before December 31
 

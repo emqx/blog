@@ -101,7 +101,7 @@ Stable identifiers work well as Tags because operators frequently filter and gro
 
 Using the timestamp from the payload preserves when the inverter produced the measurement, even if the device buffered it before publishing. Broker Received Time is more appropriate when the question is when the data entered EMQX Cloud.
 
-Mapping selected payload fields keeps the table focused on the questions the team needs to answer instead of copying every payload field.
+Mapping selected payload fields keeps the table focused on the questions the team needs to answer instead of copying every payload field. For the choices that are hard to change after the first write, including timestamp precision and what happens when the payload changes, see [Part 1 of the Message History series](https://www.emqx.com/en/blog/designing-message-history-table).
 
 ![image.png](https://assets.emqx.com/images/c0d3e61b471c9f3ec91bc0354ed2bd03.png)
 

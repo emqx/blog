@@ -759,6 +759,7 @@ Real-world IoT solutions and industry applications powered by EMQ.
 ## [AI](https://www.emqx.com/zh/blog/category/ai)
 Empower IoT with AI and LLM capabilities.
 
+- [Device Agent 如何重构工业设备运维和管理](https://www.emqx.com/zh/blog/device-agent-industrial-equipment-operations) ([Edit](https://github.com/emqx/blog/edit/main/zh/202612/device-agent-industrial-equipment-operations.md))
 - [用 Device Agent 为 ESP32 接入智能体：从硬件控制到语音交互](https://www.emqx.com/zh/blog/device-agent-esp32-voice-interaction) ([Edit](https://github.com/emqx/blog/edit/main/zh/202611/device-agent-esp32-voice-interaction.md))
 - [通过 A2A over MQTT 与 EMQX 构建物联网多 Agent 协作新模式](https://www.emqx.com/zh/blog/a2a-over-mqtt-with-emqx) ([Edit](https://github.com/emqx/blog/edit/main/zh/202611/a2a-over-mqtt-with-emqx.md))
 - [Microduck × Device Agent：为机器小鸭子增加云端大脑（下）](https://www.emqx.com/zh/blog/microduck-and-device-agent-part-2) ([Edit](https://github.com/emqx/blog/edit/main/zh/202609/microduck-and-device-agent-part-2.md))
@@ -825,6 +826,7 @@ Build reliable and efficient connected vehicle platforms with EMQ.
 ## [Industrial IoT](https://www.emqx.com/zh/blog/category/iiot)
 Industrial IoT solutions with Unified Namespace and Sparkplug.
 
+- [Device Agent 如何重构工业设备运维和管理](https://www.emqx.com/zh/blog/device-agent-industrial-equipment-operations) ([Edit](https://github.com/emqx/blog/edit/main/zh/202612/device-agent-industrial-equipment-operations.md))
 - [OPC DA 与 OPC UA 的比较与选择指南](https://www.emqx.com/zh/blog/opc-ua-vs-opc-da) ([Edit](https://github.com/emqx/blog/edit/main/zh/202607/opc-ua-vs-opc-da.md))
 - [OPC UA 协议：特性、工作原理及其与 MQTT 的结合](https://www.emqx.com/zh/blog/opc-ua-protocol) ([Edit](https://github.com/emqx/blog/edit/main/zh/202606/opc-ua-protocol.md))
 - [统一命名空间治理：EMQX 原生 MQTT 能力，守护你的数据质量](https://www.emqx.com/zh/blog/native-mqtt-governance-for-uns) ([Edit](https://github.com/emqx/blog/edit/main/zh/202606/native-mqtt-governance-for-uns.md))
