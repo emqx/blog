@@ -22,7 +22,7 @@
 
 包含版本 `开源版 v4.3.16` `开源版 v4.4.5` `企业版 v4.3.11` `企业版 v4.4.5`
 
-我们在消息重发布功能中引入保留消息和动态 QoS 支持，以满足用户特定的场景下的需求。其中保留消息需求来源于 [EMQX 问答社区](https://askemq.com/t/topic/1899)，旨在将客户端最新状态通过保留消息存储到 EMQX 中以便后续处理。
+我们在消息重发布功能中引入保留消息和动态 QoS 支持，以满足用户特定的场景下的需求。其中保留消息需求来源于 [EMQX 问答社区](https://github.com/emqx/emqx/discussions)，旨在将客户端最新状态通过保留消息存储到 EMQX 中以便后续处理。
 
 ![EMQX Dashboard](https://assets.emqx.com/images/96fc4029081f378263d40d700bca5ed6.png)
 

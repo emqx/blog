@@ -5,7 +5,7 @@
 同时，如果大家在使用 EMQX 的过程中遇到问题，欢迎通过以下方式进行解决：
 
 - 查阅 EMQX 产品文档与博客文章：[https://docs.emqx.com/zh/emqx/v5.0/](https://docs.emqx.com/zh/emqx/v5.0/)，[https://www.emqx.com/zh/blog/category/emqx](https://www.emqx.com/zh/blog/category/emqx)。
-- 如果在现有资料中未能查询到问题的解决办法，可以在问答社区中留言提问，我们会尽快解答您的问题：[https://askemq.com/](https://askemq.com/)  
+- 如果在现有资料中未能查询到问题的解决办法，可以在 GitHub Discussions 中留言提问，我们会尽快解答您的问题：[https://github.com/emqx/emqx/discussions](https://github.com/emqx/emqx/discussions)  
 
 ## Q：向 MQTT Broker 发布多条消息，MQTT Broker 向订阅者转发这些消息的时候能否保证原始顺序？
 
