@@ -694,6 +694,7 @@ Integrate MQTT with databases, message queues, cloud services and more.
 ## [Use Cases](https://www.emqx.com/zh/blog/category/use-cases)
 Real-world IoT solutions and industry applications powered by EMQ.
 
+- [从云平台绑定到多云部署：EMQX 助力出海车企全球车联网布局](https://www.emqx.com/zh/blog/emqx-global-connected-car-deployment) ([Edit](https://github.com/emqx/blog/edit/main/zh/202612/emqx-global-connected-car-deployment.md))
 - [光伏储能平台：从自建平台平滑迁移到 EMQX Cloud](https://www.emqx.com/zh/blog/solar-energy-storage-platform-migration-to-emqx-cloud) ([Edit](https://github.com/emqx/blog/edit/main/zh/202611/solar-energy-storage-platform-migration-to-emqx-cloud.md))
 - [解锁设备智能：EMQ 联合进迭时空打造工业 AI 解决方案](https://www.emqx.com/zh/blog/emqx-industrial-ai-solution) ([Edit](https://github.com/emqx/blog/edit/main/zh/202611/emqx-industrial-ai-solution.md))
 - [如何基于 EMQX 统一管理百万级水务基础设施终端](https://www.emqx.com/zh/blog/emqx-water-iot-management) ([Edit](https://github.com/emqx/blog/edit/main/zh/202608/emqx-water-iot-management.md))
@@ -796,6 +797,7 @@ Empower IoT with AI and LLM capabilities.
 ## [Internet of Vehicles](https://www.emqx.com/zh/blog/category/iov)
 Build reliable and efficient connected vehicle platforms with EMQ.
 
+- [从云平台绑定到多云部署：EMQX 助力出海车企全球车联网布局](https://www.emqx.com/zh/blog/emqx-global-connected-car-deployment) ([Edit](https://github.com/emqx/blog/edit/main/zh/202612/emqx-global-connected-car-deployment.md))
 - [2026 年 MQTT over QUIC 如何从 5 个关键维度重塑车联网通信](https://www.emqx.com/zh/blog/5-ways-mqtt-over-quic-revolutionizes-connected-cars) ([Edit](https://github.com/emqx/blog/edit/main/zh/202601/5-ways-mqtt-over-quic-revolutionizes-connected-cars.md))
 - [应邀演讲：横跨日韩两大汽车软件盛会，实战解析软件定义汽车的开源安全与落地](https://www.emqx.com/zh/blog/oss-sdv-safety-and-deployment-in-japan-korea-summits) ([Edit](https://github.com/emqx/blog/edit/main/zh/202510/oss-sdv-safety-and-deployment-in-japan-korea-summits.md))
 - [驶向智能未来：车载 MCP 服务与边缘计算驱动的驾驶数据交互新体验](https://www.emqx.com/zh/blog/mcp-over-mqtt-for-intelligent-vehicle-data-insights) ([Edit](https://github.com/emqx/blog/edit/main/zh/202505/mcp-over-mqtt-for-intelligent-vehicle-data-insights.md))
