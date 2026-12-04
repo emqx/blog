@@ -497,6 +497,7 @@ EMQ products including EMQX, EMQX Cloud, Neuron, NanoMQ, MQTTX and more.
 ## [MQTT](https://www.emqx.com/en/blog/category/mqtt)
 Learn MQTT protocol from beginner to advanced, including tutorials, clients, programming and security.
 
+- [Introduction to the MQTT Publish-Subscribe Pattern](https://www.emqx.com/en/blog/mqtt-5-introduction-to-publish-subscribe-model) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/mqtt-5-introduction-to-publish-subscribe-model.md))
 - [What Is MQTT? A Beginner's Guide to MQTT Protocol and Usage](https://www.emqx.com/en/blog/the-easiest-guide-to-getting-started-with-mqtt) ([Edit](https://github.com/emqx/blog/edit/main/en/202611/the-easiest-guide-to-getting-started-with-mqtt.md))
 - [Mosquitto MQTT Broker: Pros/Cons, Tutorial, and Alternative](https://www.emqx.com/en/blog/mosquitto-mqtt-broker-pros-cons-tutorial-and-modern-alternatives) ([Edit](https://github.com/emqx/blog/edit/main/en/202607/mosquitto-mqtt-broker-pros-cons-tutorial-and-modern-alternatives.md))
 - [Zigbee2MQTT in 2026: Local Smart-Home Control over MQTT](https://www.emqx.com/en/blog/zigbee2mqtt-in-2026) ([Edit](https://github.com/emqx/blog/edit/main/en/202607/zigbee2mqtt-in-2026.md))
@@ -625,7 +626,6 @@ Learn MQTT protocol from beginner to advanced, including tutorials, clients, pro
 - [Securing MQTT with Username & Password Authentication](https://www.emqx.com/en/blog/securing-mqtt-with-username-and-password-authentication) ([Edit](https://github.com/emqx/blog/edit/main/en/202303/securing-mqtt-with-username-and-password-authentication.md))
 - [Shaping the Future of IoT: 7 MQTT Technology Trends in 2023](https://www.emqx.com/en/blog/7-mqtt-trends-in-2023) ([Edit](https://github.com/emqx/blog/edit/main/en/202303/7-mqtt-trends-in-2023.md))
 - [Understanding MQTT Security: A Comprehensive Overview](https://www.emqx.com/en/blog/understanding-mqtt-security-a-comprehensive-overview) ([Edit](https://github.com/emqx/blog/edit/main/en/202303/understanding-mqtt-security-a-comprehensive-overview.md))
-- [Introduction to MQTT Publish-Subscribe Pattern](https://www.emqx.com/en/blog/mqtt-5-introduction-to-publish-subscribe-model) ([Edit](https://github.com/emqx/blog/edit/main/en/202303/mqtt-5-introduction-to-publish-subscribe-model.md))
 - [MQTT Persistent Session and Clean Session Explained](https://www.emqx.com/en/blog/mqtt-session) ([Edit](https://github.com/emqx/blog/edit/main/en/202212/mqtt-session.md))
 - [How to Set Parameters When Establishing an MQTT Connection?](https://www.emqx.com/en/blog/how-to-set-parameters-when-establishing-an-mqtt-connection) ([Edit](https://github.com/emqx/blog/edit/main/en/202211/how-to-set-parameters-when-establishing-an-mqtt-connection.md))
 - [How to Use the MQTT Plug-in in JMeter](https://www.emqx.com/en/blog/how-to-use-the-mqtt-plugin-in-jmeter) ([Edit](https://github.com/emqx/blog/edit/main/en/202211/how-to-use-the-mqtt-plugin-in-jmeter.md))
