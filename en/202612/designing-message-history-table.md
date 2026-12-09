@@ -77,7 +77,7 @@ Broker Received Time always uses milliseconds, but if you use a numeric timestam
 
 [*A payload timestamp selected as the Timestamp Source, with Time Precision set to match its unit.*]{.block .text-center}
 
-A wrong precision doesn't always show up as an error. In testing, a timestamp in seconds configured as milliseconds counted as a Success, but it was read as a date in January 1970, outside the table's 30-day TTL, and no query ever returned the row. After the first write, check the timestamps in Data Explorer as well as the metrics.
+A wrong precision doesn't always show up as an error. In testing, a timestamp in seconds configured as milliseconds counted as a Success, but it was read as a date in January 1970, outside the table's 30-day time to live (TTL), the period it keeps data, and no query ever returned the row. After the first write, check the timestamps in Data Explorer as well as the metrics.
 
 Message History also accepts RFC 3339 timestamp strings such as `2026-09-23T08:00:00Z`, but only when the example payload uses one: paste an example with the string, select that field as the Timestamp Source, and include the `Z` or a UTC offset. Because a mapping built from a numeric timestamp rejects RFC 3339 strings, pick one format and keep every device on it. A field selected as the Timestamp Source is also removed from Tags and Fields and can't use a custom conversion expression, so the payload has to send it in a usable format.
 
@@ -117,9 +117,9 @@ When the wizard creates a new connector, the tables it creates use the TTL you s
 
 ## Next in the Series
 
-This is Part 1 of the Message History series. Part 2 puts the table to work with SQL, going beyond the basic queries to trends and gaps in device data.
+This is Part 1 of the Message History series. [Part 2](https://www.emqx.com/en/blog/querying-message-history-sql) puts the table to work with SQL, going beyond the basic queries to trends and gaps in device data.
 
-Want to see these decisions in a real setup? Join the Message History webinar on Thursday, December 17, to watch a mapping built and queried end to end, and bring your questions. [Register for the webinar](https://www.emqx.com/en/events/emqx-cloud-message-history).
+Have questions about your own table design? Join the Message History webinar on Thursday, December 17, to see how Message History works and how to set it up. Bring your questions for the live Q&A. [Register for the webinar](https://www.emqx.com/en/events/emqx-cloud-message-history).
 
 Message History is available on EMQX Cloud Dedicated and Dedicated Flex deployments running EMQX 6.1.4 or later. New to EMQX Tables? [Explore EMQX Tables](https://www.emqx.com/en/cloud/emqx-tables) and start a 14-day trial. On Dedicated Flex? [Request a free month](https://go.emqx.com/mqtt-message-history) while the offer runs. Already on Dedicated or Dedicated Flex? [Create your first mapping](https://docs.emqx.com/en/cloud/latest/deployments/message_history.html).
 
