@@ -716,6 +716,7 @@ Integrate MQTT with databases, message queues, cloud services and more.
 ## [Use Cases](https://www.emqx.com/en/blog/category/use-cases)
 Real-world IoT solutions and industry applications powered by EMQ.
 
+- [How Device Agent Is Transforming Industrial Equipment O&M](https://www.emqx.com/en/blog/device-agent-industrial-equipment-om) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/device-agent-industrial-equipment-om.md))
 - [Scaling Cloud Connectivity for Building Automation Devices with Enterprise MQTT Infrastructure](https://www.emqx.com/en/blog/enterprise-mqtt-building-automation) ([Edit](https://github.com/emqx/blog/edit/main/en/202609/enterprise-mqtt-building-automation.md))
 - [Managing Millions of Always-On Broadband Devices with Scalable MQTT Infrastructure](https://www.emqx.com/en/blog/scalable-mqtt-infrastructure) ([Edit](https://github.com/emqx/blog/edit/main/en/202609/scalable-mqtt-infrastructure.md))
 - [Unifying Large-Scale Water Infrastructure Endpoints with MQTT and Industrial Protocol Conversion](https://www.emqx.com/en/blog/mqtt-water-infrastructure) ([Edit](https://github.com/emqx/blog/edit/main/en/202607/mqtt-water-infrastructure.md))
@@ -761,6 +762,7 @@ Real-world IoT solutions and industry applications powered by EMQ.
 ## [AI](https://www.emqx.com/en/blog/category/ai)
 Empower IoT with AI and LLM capabilities.
 
+- [How Device Agent Is Transforming Industrial Equipment O&M](https://www.emqx.com/en/blog/device-agent-industrial-equipment-om) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/device-agent-industrial-equipment-om.md))
 - [Connecting ESP32 Devices to AI Agents with Device Agent: From Hardware Control to Voice Interaction](https://www.emqx.com/en/blog/device-agent-esp32-voice-interaction) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/device-agent-esp32-voice-interaction.md))
 - [From Event Time to Desk Time: Bringing Event-Driven AI to Manufacturing](https://www.emqx.com/en/blog/claude-for-manufacturing-event-driven-ai) ([Edit](https://github.com/emqx/blog/edit/main/en/202611/claude-for-manufacturing-event-driven-ai.md))
 - [Human-in-the-Loop Multi-Agent Workflows for IoT Operations](https://www.emqx.com/en/blog/human-in-the-loop-multi-agent-workflows-for-iot-operations) ([Edit](https://github.com/emqx/blog/edit/main/en/202611/human-in-the-loop-multi-agent-workflows-for-iot-operations.md))
@@ -832,6 +834,7 @@ Build reliable and efficient connected vehicle platforms with EMQ.
 ## [Industrial IoT](https://www.emqx.com/en/blog/category/iiot)
 Industrial IoT solutions with Unified Namespace and Sparkplug.
 
+- [How Device Agent Is Transforming Industrial Equipment O&M](https://www.emqx.com/en/blog/device-agent-industrial-equipment-om) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/device-agent-industrial-equipment-om.md))
 - [Why AI Agents Starve on Point-to-Point Architecture And How EMQX UNS Feeds Enterprise AI at Scale](https://www.emqx.com/en/blog/ai-agents-point-to-point-architecture-emqx-uns) ([Edit](https://github.com/emqx/blog/edit/main/en/202611/ai-agents-point-to-point-architecture-emqx-uns.md))
 - [The Brownfield Path: Adding a Unified Namespace Without Ripping Out Your Historian](https://www.emqx.com/en/blog/brownfield-unified-namespace-without-replacing-historian) ([Edit](https://github.com/emqx/blog/edit/main/en/202609/brownfield-unified-namespace-without-replacing-historian.md))
 - [From Connected Machines to Intelligent Operations: Building AI Agents for the Industrial Floor](https://www.emqx.com/en/blog/building-ai-agents-for-the-industrial-floor) ([Edit](https://github.com/emqx/blog/edit/main/en/202609/building-ai-agents-for-the-industrial-floor.md))
