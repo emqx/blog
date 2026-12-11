@@ -94,7 +94,7 @@ The query flags any stretch longer than 30 minutes between readings, which at a 
 
 press-12 has no stored readings for a little over seven hours. The query shows where the gap occurred, but not why. The device may have stopped producing data, or its messages may never have reached the table. Because the table uses the device's own timestamp, readings a device buffers and publishes late still land in their original time slots, so a gap that remains is one no delayed message has filled.
 
-The query only sees gaps inside its window, so a gap that started before the window begins doesn't show up at all, because the first reading inside the window has no earlier reading to compare with. It also finds only gaps that have ended. A device that's still silent has no next reading, so it won't appear. Part 3 covers that case: finding the device that went quiet and working out what happened.
+The query only sees gaps inside its window, so a gap that started before the window begins doesn't show up at all, because the first reading inside the window has no earlier reading to compare with. It also finds only gaps that have ended. A device that's still silent has no next reading, so it won't appear. [Part 3](https://www.emqx.com/en/blog/mqtt-device-went-quiet) covers that case: finding the device that went quiet and working out what happened.
 
 ![The gap query returns one stretch of 430 minutes without a stored reading.](https://assets.emqx.com/images/4f1aeb7187b037913545e8fe69e6984e.png)
 
@@ -122,7 +122,7 @@ ORDER BY device_id;
 | press-17 | Dec 7, 23:42 | 75.8 | 118.5 |
 | press-21 | Dec 7, 17:42 | 70.6 | 117.4 |
 
-Each value comes from that device's own latest row, so the result works as a fleet status table. In the demo data, it shows press-21 six hours behind the rest. The time filter keeps the scan to recent data, but it also means a device that's been silent longer than the window drops out of the result entirely. On a fleet of four, a missing row is easy to spot. On a fleet of hundreds, finding silent devices takes a comparison with a wider window or a known device list, which Part 3 covers.
+Each value comes from that device's own latest row, so the result works as a fleet status table. In the demo data, it shows press-21 six hours behind the rest. The time filter keeps the scan to recent data, but it also means a device that's been silent longer than the window drops out of the result entirely. On a fleet of four, a missing row is easy to spot. On a fleet of hundreds, finding silent devices takes a comparison with a wider window or a known device list, which [Part 3](https://www.emqx.com/en/blog/mqtt-device-went-quiet) covers.
 
 ![One row per device, each with its own latest values.](https://assets.emqx.com/images/b91fd1e9cac12146516affb5a9155236.png)
 
@@ -163,12 +163,12 @@ The same pattern compares any two back-to-back periods, such as this week agains
 
 - **Bound every query in time.** Every query above filters on `"timestamp"`. A tight window limits how much data each query reads, which matters more as the table grows.
 - **Windows can't reach past the table's time to live (TTL).** A 90-day comparison needs a table whose TTL was set long enough when it was created (see [Part 1](https://www.emqx.com/en/blog/designing-message-history-table)).
-- **Daily windows follow the session time zone.** With `ALIGN '1d'`, each window starts at midnight in the time zone of the session running the query, so clients in different time zones can get different daily rows. The results in this post were captured in UTC. To set the day boundaries yourself, add a TO origin with a UTC offset, as in ALIGN '1d' TO '2026-12-01T00:00:00-08:00' BY (device_id), which starts each day at midnight Pacific Standard Time. Data Explorer shows timestamps in your browser's time zone. Click the timestamp column header to switch between a readable time and epoch milliseconds.
+- **Daily windows follow the session time zone.** With `ALIGN '1d'`, each window starts at midnight in the time zone of the session running the query, so clients in different time zones can get different daily rows. The results in this post were captured in UTC. To set the day boundaries yourself, add a `TO` origin with a UTC offset, as in `ALIGN '1d' TO '2026-12-01T00:00:00-08:00' BY (device_id)`, which starts each day at midnight Pacific Standard Time. Data Explorer shows timestamps in your browser's time zone. Click the timestamp column header to switch between a readable time and epoch milliseconds.
 - **Check a slow query with Explain.** Data Explorer's Explain Query shows the plan for any query, with the time spent in each step.
 
 ## Next in the Series
 
-This is Part 2 of the Message History series. Part 3 puts these queries to work on a real problem: a device that went quiet, and how to tell whether the device, the network, or the pipeline is responsible.
+This is Part 2 of the Message History series. [Part 3](https://www.emqx.com/en/blog/mqtt-device-went-quiet) puts these queries to work on a real problem: a device that went quiet, and how to tell whether the device, the network, or the pipeline is responsible.
 
 Have questions about querying your own data? Join the Message History webinar on Thursday, December 17, to see how Message History works and how teams query their stored MQTT data. Bring your questions for the live Q&A. [Register for the webinar](https://www.emqx.com/en/events/emqx-cloud-message-history).
 
