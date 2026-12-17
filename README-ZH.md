@@ -695,6 +695,7 @@ Integrate MQTT with databases, message queues, cloud services and more.
 ## [Use Cases](https://www.emqx.com/zh/blog/category/use-cases)
 Real-world IoT solutions and industry applications powered by EMQ.
 
+- [对话即配置：用 Device Agent 将设备上云从数周压缩到分钟级](https://www.emqx.com/zh/blog/device-agent-conversational-configuration) ([Edit](https://github.com/emqx/blog/edit/main/zh/202612/device-agent-conversational-configuration.md))
 - [从云平台绑定到多云部署：EMQX 助力出海车企全球车联网布局](https://www.emqx.com/zh/blog/emqx-global-connected-car-deployment) ([Edit](https://github.com/emqx/blog/edit/main/zh/202612/emqx-global-connected-car-deployment.md))
 - [光伏储能平台：从自建平台平滑迁移到 EMQX Cloud](https://www.emqx.com/zh/blog/solar-energy-storage-platform-migration-to-emqx-cloud) ([Edit](https://github.com/emqx/blog/edit/main/zh/202611/solar-energy-storage-platform-migration-to-emqx-cloud.md))
 - [解锁设备智能：EMQ 联合进迭时空打造工业 AI 解决方案](https://www.emqx.com/zh/blog/emqx-industrial-ai-solution) ([Edit](https://github.com/emqx/blog/edit/main/zh/202611/emqx-industrial-ai-solution.md))
@@ -829,6 +830,7 @@ Build reliable and efficient connected vehicle platforms with EMQ.
 ## [Industrial IoT](https://www.emqx.com/zh/blog/category/iiot)
 Industrial IoT solutions with Unified Namespace and Sparkplug.
 
+- [对话即配置：用 Device Agent 将设备上云从数周压缩到分钟级](https://www.emqx.com/zh/blog/device-agent-conversational-configuration) ([Edit](https://github.com/emqx/blog/edit/main/zh/202612/device-agent-conversational-configuration.md))
 - [Device Agent 如何重构工业设备运维和管理](https://www.emqx.com/zh/blog/device-agent-industrial-equipment-operations) ([Edit](https://github.com/emqx/blog/edit/main/zh/202612/device-agent-industrial-equipment-operations.md))
 - [OPC DA 与 OPC UA 的比较与选择指南](https://www.emqx.com/zh/blog/opc-ua-vs-opc-da) ([Edit](https://github.com/emqx/blog/edit/main/zh/202607/opc-ua-vs-opc-da.md))
 - [OPC UA 协议：特性、工作原理及其与 MQTT 的结合](https://www.emqx.com/zh/blog/opc-ua-protocol) ([Edit](https://github.com/emqx/blog/edit/main/zh/202606/opc-ua-protocol.md))
