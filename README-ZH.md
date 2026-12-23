@@ -7,6 +7,7 @@
 ## [Product](https://www.emqx.com/zh/blog/category/product)
 EMQ products including EMQX, EMQX Cloud, Neuron, NanoMQ, MQTTX and more.
 
+- [金融级消息中间件替代白皮书发布，Kafka 替代如何选型？](https://www.emqx.com/zh/blog/financial-kafka-middleware-selection) ([Edit](https://github.com/emqx/blog/edit/main/zh/202612/financial-kafka-middleware-selection.md))
 - [HiveMQ Cloud Serverless 即将停服：迁移至 EMQX Cloud 的实用指南](https://www.emqx.com/zh/blog/migrate-hivemq-cloud-serverless-to-emqx-cloud) ([Edit](https://github.com/emqx/blog/edit/main/zh/202612/migrate-hivemq-cloud-serverless-to-emqx-cloud.md))
 - [FlowMQ AMQP：兼容 RabbitMQ 的高可用队列与多协议融合解决方案](https://www.emqx.com/zh/blog/flowmq-amqp) ([Edit](https://github.com/emqx/blog/edit/main/zh/202611/flowmq-amqp.md))
 - [EMQX 6.3 ESSENTIAL 模式：轻量级高可用边缘 MQTT Broker 部署方案](https://www.emqx.com/zh/blog/emqx-6.3-essential-mode) ([Edit](https://github.com/emqx/blog/edit/main/zh/202611/emqx-6.3-essential-mode.md))
@@ -695,6 +696,7 @@ Integrate MQTT with databases, message queues, cloud services and more.
 ## [Use Cases](https://www.emqx.com/zh/blog/category/use-cases)
 Real-world IoT solutions and industry applications powered by EMQ.
 
+- [金融级消息中间件替代白皮书发布，Kafka 替代如何选型？](https://www.emqx.com/zh/blog/financial-kafka-middleware-selection) ([Edit](https://github.com/emqx/blog/edit/main/zh/202612/financial-kafka-middleware-selection.md))
 - [对话即配置：用 Device Agent 将设备上云从数周压缩到分钟级](https://www.emqx.com/zh/blog/device-agent-conversational-configuration) ([Edit](https://github.com/emqx/blog/edit/main/zh/202612/device-agent-conversational-configuration.md))
 - [从云平台绑定到多云部署：EMQX 助力出海车企全球车联网布局](https://www.emqx.com/zh/blog/emqx-global-connected-car-deployment) ([Edit](https://github.com/emqx/blog/edit/main/zh/202612/emqx-global-connected-car-deployment.md))
 - [光伏储能平台：从自建平台平滑迁移到 EMQX Cloud](https://www.emqx.com/zh/blog/solar-energy-storage-platform-migration-to-emqx-cloud) ([Edit](https://github.com/emqx/blog/edit/main/zh/202611/solar-energy-storage-platform-migration-to-emqx-cloud.md))
