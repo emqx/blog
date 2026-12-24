@@ -500,6 +500,7 @@ EMQ products including EMQX, EMQX Cloud, Neuron, NanoMQ, MQTTX and more.
 ## [MQTT](https://www.emqx.com/en/blog/category/mqtt)
 Learn MQTT protocol from beginner to advanced, including tutorials, clients, programming and security.
 
+- [Preparing MQTT Infrastructure for the Post-Quantum Era: A Practical Guide with EMQX](https://www.emqx.com/en/blog/mqtt-post-quantum-cryptography-emqx-guide) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/mqtt-post-quantum-cryptography-emqx-guide.md))
 - [Introduction to the MQTT Publish-Subscribe Pattern](https://www.emqx.com/en/blog/mqtt-5-introduction-to-publish-subscribe-model) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/mqtt-5-introduction-to-publish-subscribe-model.md))
 - [MQTT Topics and Wildcards: A Beginner's Guide](https://www.emqx.com/en/blog/advanced-features-of-mqtt-topics) ([Edit](https://github.com/emqx/blog/edit/main/en/202611/advanced-features-of-mqtt-topics.md))
 - [MQTT Connection Parameters Explained: A Practical Guide](https://www.emqx.com/en/blog/how-to-set-parameters-when-establishing-an-mqtt-connection) ([Edit](https://github.com/emqx/blog/edit/main/en/202611/how-to-set-parameters-when-establishing-an-mqtt-connection.md))
