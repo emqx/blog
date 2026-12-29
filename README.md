@@ -765,6 +765,7 @@ Real-world IoT solutions and industry applications powered by EMQ.
 ## [AI](https://www.emqx.com/en/blog/category/ai)
 Empower IoT with AI and LLM capabilities.
 
+- [From Asset Trees to Equipment Knowledge Graphs: Enabling Smarter Industrial AI](https://www.emqx.com/en/blog/device-knowledge-graph-ai) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/device-knowledge-graph-ai.md))
 - [From Weeks to Minutes: Configuring Industrial Devices Through Conversation with Device Agent](https://www.emqx.com/en/blog/device-agent-industrial-device-configuration) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/device-agent-industrial-device-configuration.md))
 - [How Device Agent Is Transforming Industrial Equipment O&M](https://www.emqx.com/en/blog/device-agent-industrial-equipment-om) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/device-agent-industrial-equipment-om.md))
 - [Connecting ESP32 Devices to AI Agents with Device Agent: From Hardware Control to Voice Interaction](https://www.emqx.com/en/blog/device-agent-esp32-voice-interaction) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/device-agent-esp32-voice-interaction.md))
@@ -838,6 +839,7 @@ Build reliable and efficient connected vehicle platforms with EMQ.
 ## [Industrial IoT](https://www.emqx.com/en/blog/category/iiot)
 Industrial IoT solutions with Unified Namespace and Sparkplug.
 
+- [From Asset Trees to Equipment Knowledge Graphs: Enabling Smarter Industrial AI](https://www.emqx.com/en/blog/device-knowledge-graph-ai) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/device-knowledge-graph-ai.md))
 - [From Weeks to Minutes: Configuring Industrial Devices Through Conversation with Device Agent](https://www.emqx.com/en/blog/device-agent-industrial-device-configuration) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/device-agent-industrial-device-configuration.md))
 - [How Device Agent Is Transforming Industrial Equipment O&M](https://www.emqx.com/en/blog/device-agent-industrial-equipment-om) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/device-agent-industrial-equipment-om.md))
 - [Why AI Agents Starve on Point-to-Point Architecture And How EMQX UNS Feeds Enterprise AI at Scale](https://www.emqx.com/en/blog/ai-agents-point-to-point-architecture-emqx-uns) ([Edit](https://github.com/emqx/blog/edit/main/en/202611/ai-agents-point-to-point-architecture-emqx-uns.md))

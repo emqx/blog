@@ -764,6 +764,7 @@ Real-world IoT solutions and industry applications powered by EMQ.
 ## [AI](https://www.emqx.com/zh/blog/category/ai)
 Empower IoT with AI and LLM capabilities.
 
+- [从设备关系到智能排查：设备知识图谱让 AI 更懂你的工厂](https://www.emqx.com/zh/blog/device-knowledge-graph-ai) ([Edit](https://github.com/emqx/blog/edit/main/zh/202612/device-knowledge-graph-ai.md))
 - [Device Agent 如何重构工业设备运维和管理](https://www.emqx.com/zh/blog/device-agent-industrial-equipment-operations) ([Edit](https://github.com/emqx/blog/edit/main/zh/202612/device-agent-industrial-equipment-operations.md))
 - [用 Device Agent 为 ESP32 接入智能体：从硬件控制到语音交互](https://www.emqx.com/zh/blog/device-agent-esp32-voice-interaction) ([Edit](https://github.com/emqx/blog/edit/main/zh/202611/device-agent-esp32-voice-interaction.md))
 - [通过 A2A over MQTT 与 EMQX 构建物联网多 Agent 协作新模式](https://www.emqx.com/zh/blog/a2a-over-mqtt-with-emqx) ([Edit](https://github.com/emqx/blog/edit/main/zh/202611/a2a-over-mqtt-with-emqx.md))
@@ -832,6 +833,7 @@ Build reliable and efficient connected vehicle platforms with EMQ.
 ## [Industrial IoT](https://www.emqx.com/zh/blog/category/iiot)
 Industrial IoT solutions with Unified Namespace and Sparkplug.
 
+- [从设备关系到智能排查：设备知识图谱让 AI 更懂你的工厂](https://www.emqx.com/zh/blog/device-knowledge-graph-ai) ([Edit](https://github.com/emqx/blog/edit/main/zh/202612/device-knowledge-graph-ai.md))
 - [对话即配置：用 Device Agent 将设备上云从数周压缩到分钟级](https://www.emqx.com/zh/blog/device-agent-conversational-configuration) ([Edit](https://github.com/emqx/blog/edit/main/zh/202612/device-agent-conversational-configuration.md))
 - [Device Agent 如何重构工业设备运维和管理](https://www.emqx.com/zh/blog/device-agent-industrial-equipment-operations) ([Edit](https://github.com/emqx/blog/edit/main/zh/202612/device-agent-industrial-equipment-operations.md))
 - [OPC DA 与 OPC UA 的比较与选择指南](https://www.emqx.com/zh/blog/opc-ua-vs-opc-da) ([Edit](https://github.com/emqx/blog/edit/main/zh/202607/opc-ua-vs-opc-da.md))
