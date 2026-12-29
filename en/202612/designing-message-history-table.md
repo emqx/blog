@@ -119,7 +119,9 @@ When the wizard creates a new connector, the tables it creates use the TTL you s
 
 This is Part 1 of the Message History series. [Part 2](https://www.emqx.com/en/blog/querying-message-history-sql) puts the table to work with SQL, going beyond the basic queries to trends and gaps in device data.
 
-Have questions about your own table design? Join the Message History webinar on Thursday, December 17, to see how Message History works and how to set it up. Bring your questions for the live Q&A. [Register for the webinar](https://www.emqx.com/en/events/emqx-cloud-message-history).
+
+Prefer to see it in action? [Watch the webinar replay](https://www.emqx.com/en/events/emqx-cloud-message-history), which goes from a first mapping to troubleshooting with SQL.
+
 
 Message History is available on EMQX Cloud Dedicated and Dedicated Flex deployments running EMQX 6.1.4 or later. New to EMQX Tables? [Explore EMQX Tables](https://www.emqx.com/en/cloud/emqx-tables) and start a 14-day trial. On Dedicated Flex? [Request a free month](https://go.emqx.com/mqtt-message-history) while the offer runs. Already on Dedicated or Dedicated Flex? [Create your first mapping](https://docs.emqx.com/en/cloud/latest/deployments/message_history.html).
 

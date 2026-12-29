@@ -159,9 +159,9 @@ Each piece of that investigation lives inside EMQX Cloud. Message History stores
 
 ## Next in the Series
 
-This is Part 3 of the Message History series. The fleet check in step 4 worked because every press goes through one mapping, with a rule and action that Message History creates and maintains. Many teams already store telemetry through a rule and action they built and maintain themselves. Part 4 covers moving that kind of pipeline to a mapping: running the two side by side, comparing what each one stores, and deciding when to switch off the old rule.
+This is Part 3 of the Message History series. Part 4 puts these checks on a Grafana dashboard, with alerts for devices that go quiet or start to run warm. If you already store telemetry through a rule and action you built yourself, Part 5 covers moving that pipeline to a mapping.
 
-Have questions about troubleshooting your own devices? Join the Message History webinar on Thursday, December 17, to see how Message History works and how teams use the stored data to troubleshoot devices. Bring your questions for the live Q&A. [Register for the webinar](https://www.emqx.com/en/events/emqx-cloud-message-history).
+Prefer to see it in action? [Watch the webinar replay](https://www.emqx.com/en/events/emqx-cloud-message-history), which goes from a first mapping to troubleshooting with SQL.
 
 Message History is available on EMQX Cloud Dedicated and Dedicated Flex deployments running EMQX 6.1.4 or later. New to EMQX Tables? [Explore EMQX Tables](https://www.emqx.com/en/cloud/emqx-tables) and start a 14-day trial. On Dedicated Flex? [Request a free month](https://go.emqx.com/mqtt-message-history) while the offer runs. Already on Dedicated or Dedicated Flex? [Create your first mapping](https://docs.emqx.com/en/cloud/latest/deployments/message_history.html).
 

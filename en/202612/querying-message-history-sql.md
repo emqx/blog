@@ -2,7 +2,7 @@
 
 Run each query in Data Explorer, in the EMQX Tables deployment linked to your mapping, with the `public` database selected. They use the `sensor_history` table from the launch article, where `factory/+/telemetry` maps `device_id` as a Tag, `temperature` and `pressure` as Float Fields, and the device's own `recorded_at` value as the timestamp.
 
-Data Explorer is the quickest way in because it's built into the console, but EMQX Tables is a database, and the same queries run anywhere you can send SQL. Applications can query it through MySQL- or PostgreSQL-compatible drivers or the HTTP API, client tools such as DBeaver connect the same way, and visualization tools such as Grafana can chart the results on a dashboard. The [EMQX Tables integration guide](https://docs.emqx.com/en/cloud/latest/emqx_tables/integration/emqx_tables_integration_guide.html) covers each option.
+Data Explorer is the quickest way in because it's built into the console, but EMQX Tables is a database, so you can also query it from other tools, although some need small changes to the SQL. Applications can query it through MySQL- or PostgreSQL-compatible drivers or the HTTP API, client tools such as DBeaver connect the same way, and visualization tools such as Grafana can chart the results on a dashboard. The [EMQX Tables integration guide](https://docs.emqx.com/en/cloud/latest/emqx_tables/integration/emqx_tables_integration_guide.html) covers each option.
 
 The results come from generated demo data: four presses reporting every 10 minutes for a week, with one press running gradually hotter, one missing several hours of readings, and one going quiet. All results were captured in a single run. Your numbers will differ, but you can adapt each query to another Message History table.
 
@@ -170,7 +170,7 @@ The same pattern compares any two back-to-back periods, such as this week agains
 
 This is Part 2 of the Message History series. [Part 3](https://www.emqx.com/en/blog/mqtt-device-went-quiet) puts these queries to work on a real problem: a device that went quiet, and how to tell whether the device, the network, or the pipeline is responsible.
 
-Have questions about querying your own data? Join the Message History webinar on Thursday, December 17, to see how Message History works and how teams query their stored MQTT data. Bring your questions for the live Q&A. [Register for the webinar](https://www.emqx.com/en/events/emqx-cloud-message-history).
+Prefer to see it in action? [Watch the webinar replay](https://www.emqx.com/en/events/emqx-cloud-message-history), which goes from a first mapping to troubleshooting with SQL.
 
 Message History is available on EMQX Cloud Dedicated and Dedicated Flex deployments running EMQX 6.1.4 or later. New to EMQX Tables? [Explore EMQX Tables](https://www.emqx.com/en/cloud/emqx-tables) and start a 14-day trial. On Dedicated Flex? [Request a free month](https://go.emqx.com/mqtt-message-history) while the offer runs. Already on Dedicated or Dedicated Flex? [Create your first mapping](https://docs.emqx.com/en/cloud/latest/deployments/message_history.html).
 
