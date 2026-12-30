@@ -131,12 +131,14 @@ By following these steps, you will successfully install the PubSubClient library
    // MQTT Broker
    const char *mqtt_broker = "broker.emqx.io";
    const char *topic = "emqx/esp32";
-   const char *mqtt_username = "emqx";
+   // broker.emqx.io gives each username its own topic space. Use this
+   // username in every client that should exchange messages with this one.
+   char mqtt_username[22];  // "emqx-" + 16 random hex characters, set after Wi-Fi is up
    const char *mqtt_password = "public";
    const int mqtt_port = 1883;
    ```
 
-3. Open a serial connection to display program results and establish a connection to the Wi-Fi network.
+3. Open a serial connection to display program results, establish a connection to the Wi-Fi network, and then generate and print a random MQTT username.
 
    ```c
    // Set software serial baud to 115200;
@@ -147,6 +149,10 @@ By following these steps, you will successfully install the PubSubClient library
        delay(500);
        Serial.println("Connecting to WiFi..");
    }
+   // Generate the username once Wi-Fi is up, so that esp_random() is truly random
+   snprintf(mqtt_username, sizeof(mqtt_username), "emqx-%08lx%08lx",
+            (unsigned long)esp_random(), (unsigned long)esp_random());
+   Serial.printf("Username: %s\n", mqtt_username);
    ```
 
 4. Utilize PubSubClient to establish a connection with the MQTT broker.
@@ -253,7 +259,9 @@ const char *password = "xxxxx";  // Enter Wi-Fi password
 // MQTT Broker
 const char *mqtt_broker = "broker.emqx.io";
 const char *topic = "emqx/esp32";
-const char *mqtt_username = "emqx";
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+char mqtt_username[22];  // "emqx-" + 16 random hex characters, set after Wi-Fi is up
 const char *mqtt_password = "public";
 const int mqtt_port = 1883;
 
@@ -270,6 +278,10 @@ void setup() {
         Serial.println("Connecting to WiFi..");
     }
     Serial.println("Connected to the Wi-Fi network");
+    // Generate the username once Wi-Fi is up, so that esp_random() is truly random
+    snprintf(mqtt_username, sizeof(mqtt_username), "emqx-%08lx%08lx",
+             (unsigned long)esp_random(), (unsigned long)esp_random());
+    Serial.printf("Username: %s\n", mqtt_username);
     //connecting to a mqtt broker
     client.setServer(mqtt_broker, mqtt_port);
     client.setCallback(callback);
@@ -320,11 +332,11 @@ void loop() {
    6. Once the code is uploaded, disconnect the ESP32 from the computer.
    7. Power on the ESP32 by connecting it to a suitable power source.
 
-2. Open the serial monitor and set the baud rate to 115200. Then, check the connection status of the ESP32 by monitoring the output in the serial monitor.
+2. Open the serial monitor and set the baud rate to 115200. Then, check the connection status of the ESP32 by monitoring the output in the serial monitor. The ESP32 also prints its MQTT username, for example `Username: emqx-3f9c2a7b1d4e6f80`.
 
    ![ESP32 serial monitor](https://assets.emqx.com/images/b3092b5bc576e59e3d964020cd73598f.png)
 
-3. Use the MQTTX client to establish a connection with the MQTT broker and publish messages such as `Hi, I'm MQTTX` to the ESP32.
+3. Use the MQTTX client to establish a connection with the MQTT broker and publish messages such as `Hi, I'm MQTTX` to the ESP32. The ESP32 prints its username to the serial monitor when it starts. Enter the same username in the MQTTX connection settings, so that MQTTX and the ESP32 share one topic space on broker.emqx.io.
 
    > [MQTTX](https://mqttx.app/) is an elegant cross-platform [MQTT 5.0](https://www.emqx.com/en/blog/introduction-to-mqtt-5) desktop client that runs on macOS, Linux, and Windows. Its user-friendly chat-style interface enables users to easily create multiple MQTT/MQTTS connections and subscribe/publish MQTT messages.
 

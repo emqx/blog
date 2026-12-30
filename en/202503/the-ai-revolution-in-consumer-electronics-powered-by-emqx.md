@@ -267,6 +267,7 @@ After successful execution, the Agent will connect to EMQX, subscribe to the cor
  * Receive device commands via the MQTT protocol, process them using AI, and return the processed results.
  */
 const axios = require('axios');
+const crypto = require('crypto');
 const mqtt = require('mqtt');
 // ================ Configuration ================
 // API Configuration
@@ -284,9 +285,13 @@ const CONFIG = {
 }
 // MQTT Configuration
 const MQTT_BROKER = 'mqtt://broker.emqx.io:1883';
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+const MQTT_USERNAME = `emqx-${crypto.randomBytes(8).toString('hex')}`;
+console.log(`Username: ${MQTT_USERNAME}`);
 const MQTT_OPTIONS = {
   clientId: 'ai-agent-' + Math.random().toString(16).substring(2, 8),
-  username: '',
+  username: MQTT_USERNAME,
   password: '',
   reconnectPeriod: 5000 // Reconnect interval(ms)
 };
@@ -516,16 +521,18 @@ process.on('SIGINT', () => {
 
 ### Demo Testing
 
+The Agent prints its username when it starts. Replace `<your-username>` in the MQTTX CLI commands below with that username, so that MQTTX CLI and the Agent share one topic space on broker.emqx.io.
+
 After completing the code setup and installing MQTTX CLI, use the following command to subscribe to the `Demo_down/#` topic. This topic represents where different devices in the demo receive interaction commands sent from the cloud:
 
 ```
-mqttx sub -t "Demo_down/#" -h broker.emqx.io
+mqttx sub -t "Demo_down/#" -h broker.emqx.io -u <your-username>
 ```
 
 Next, simulate natural language commands by publishing messages using the MQTTX CLI `publish` command:
 
 ```
-mqttx pub -h broker.emqx.io -t "smarthome/control/1" -m '{  "cmd": "@washingMachine Laundry complete && door opened" }'
+mqttx pub -h broker.emqx.io -u <your-username> -t "smarthome/control/1" -m '{  "cmd": "@washingMachine Laundry complete && door opened" }'
 ```
 
 In this context, `@{device}` indicates that the message is published by that type of device. The AI model will identify the interaction requirements and generate commands based on this role information. For the above command, the demo will send a "lower" command to the clothes hanger:

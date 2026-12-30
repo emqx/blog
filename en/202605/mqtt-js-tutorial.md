@@ -144,6 +144,12 @@ const url = 'ws://broker.emqx.io:8083/mqtt'
  */
 // const url = 'mqtt://broker.emqx.io:1883'
 
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+const username =
+  'emqx-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('')
+console.log(`Username: ${username}`)
+
 // Create an MQTT client instance
 const options = {
   // Clean session
@@ -151,7 +157,7 @@ const options = {
   connectTimeout: 4000,
   // Authentication
   clientId: 'emqx_test',
-  username: 'emqx_test',
+  username,
   password: 'emqx_test',
 }
 const client  = mqtt.connect(url, options)
@@ -181,13 +187,15 @@ After installing MQTT.js globally, we can use the command-line tool to subscribe
 Example: connect to `broker.emqx.io` and subscribe to the `testtopic/#` topic:
 
 ```bash
-mqtt sub -t 'testtopic/#' -h 'broker.emqx.io' -v
+mqtt sub -t 'testtopic/#' -h 'broker.emqx.io' -u '<your-username>' -v
 ```
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 Example: connect to `broker.emqx.io` and send a message to the `testtopic/hello` topic
 
 ```bash
-mqtt pub -t 'testtopic/hello' -h 'broker.emqx.io' -m 'from MQTT.js'
+mqtt pub -t 'testtopic/hello' -h 'broker.emqx.io' -u '<your-username>' -m 'from MQTT.js'
 ```
 
 If you require a more comprehensive MQTT command-line tool, you can refer to [MQTTX CLI](https://mqttx.app/cli).
@@ -585,7 +593,7 @@ DEBUG=mqttjs* node index.js
 mqttjs connecting to an MQTT broker... +0ms
 mqttjs:client MqttClient :: options.protocol mqtt +0ms
 mqttjs:client MqttClient :: options.protocolVersion 4 +0ms
-mqttjs:client MqttClient :: options.username emqx_test +1ms
+mqttjs:client MqttClient :: options.username emqx-3f9c2a7b1d4e6f80 +1ms
 mqttjs:client MqttClient :: options.keepalive 60 +0ms
 mqttjs:client MqttClient :: options.reconnectPeriod 1000 +0ms
 mqttjs:client MqttClient :: options.rejectUnauthorized undefined +0ms

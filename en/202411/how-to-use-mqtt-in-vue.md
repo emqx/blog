@@ -64,9 +64,18 @@ Here's the code to establish a connection:
 You can set a client ID, username, and password with the following code. The client ID should be unique.
 
 ```javascript
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+const username =
+  "emqx-" +
+  Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) =>
+    b.toString(16).padStart(2, "0")
+  ).join("");
+console.log(`Username: ${username}`);
+
 const connection = reactive({
   clientId: "emqx_vue3_" + Math.random().toString(16).substring(2, 8),
-  username: "emqx_test",
+  username,
   password: "emqx_test",
   // ...other connection options
 });
@@ -183,6 +192,8 @@ The complete code for this project: [MQTT-Client-Examples/mqtt-client-Vue.js at 
 ![vueui.png](https://assets.emqx.com/images/b6563b0eb66eb51a2a02776889016a18.png)
 
 Use [MQTT 5.0 client tool - MQTTX](https://mqttx.app/) as another client to test messaging.
+
+The app prints its username when it starts. Enter the same username in the MQTTX connection settings, so that MQTTX and the app share one topic space on broker.emqx.io.
 
 ![vuemqttx.png](https://assets.emqx.com/images/2013cbab1bdffcae69b817bfebb4a33f.png)
 

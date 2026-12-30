@@ -78,7 +78,7 @@ First, open `http://host:1880` in your browser, creating a default `Flow 1`. Nex
 
 1.1. **Add MQTT-in Node:** Drag an `mqtt-in` node from the palette onto the central canvas and double-click it to open the configuration page.
 
-1.2. **Configure MQTT Broker:** Click the edit button next to the "Server" field to add a new MQTT broker, enter the broker address `broker.emqx.io` and other connection details, and click Add to save the broker configuration.
+1.2. **Configure MQTT Broker:** Click the edit button next to the "Server" field to add a new MQTT broker, enter the broker address `broker.emqx.io` and other connection details. On the **Security** tab, set **Username** to a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages. Click Add to save the broker configuration.
 
 ![Configure MQTT Broker](https://assets.emqx.com/images/f8fa66022aa1f0491b177e84a4245b07.png)
 
@@ -104,7 +104,7 @@ First, open `http://host:1880` in your browser, creating a default `Flow 1`. Nex
 
 3.2. **Verify Connection:** After deploying, you should see a "connected" status under each node, indicating a successful connection to the MQTT broker.
 
-3.3. **Test with MQTTX Client:** Use [MQTTX](https://mqttx.app/) as an [MQTT client](https://www.emqx.com/en/blog/mqtt-client-tools) to test the setup. Publish a message to the test/node_red/in topic and subscribe to the test/node_red/out topic to verify the message is received.
+3.3. **Test with MQTTX Client:** Use [MQTTX](https://mqttx.app/) as an [MQTT client](https://www.emqx.com/en/blog/mqtt-client-tools) to test the setup. Publish a message to the test/node_red/in topic and subscribe to the test/node_red/out topic to verify the message is received. In the MQTTX connection, use the same username as in the Node-RED broker configuration.
 
 ![Test with MQTTX Client](https://assets.emqx.com/images/ea54db1af038429058dce11a315e6410.png)
 

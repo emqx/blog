@@ -7,8 +7,10 @@ In [MQTT](https://www.emqx.com/en/blog/the-easiest-guide-to-getting-started-with
 First, we use [Wireshark](https://www.wireshark.org/) to capture a real MQTT subscription request and response. Here we use the [MQTTX CLI](https://mqttx.app/) to initiate a subscription request to the [Public MQTT Server](https://www.emqx.com/en/mqtt/public-mqtt5-broker). The following command will create a subscription with the topic `demo` and maximum QoS set to 2:
 
 ```
- mqttx sub --hostname broker.emqx.io --mqtt-version 5 --topic demo --qos 2
+ mqttx sub --hostname broker.emqx.io --username <your-username> --mqtt-version 5 --topic demo --qos 2
 ```
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 The following is the SUBSCRIBE and SUBACK packet captured by Wireshark:
 

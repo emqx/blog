@@ -86,12 +86,14 @@ This entire pipeline is simple, direct, and features excellent decoupling and sc
 #include <stdio.h>
 #include "freertos/FreeRTOS.h"
 #include "esp_log.h"
+#include "esp_random.h"
 #include "esp_system.h"
 #include "nvs_flash.h"
 #include "mcp.h"
 #include "mcp_server.h"
 #include "radio.h"
 #include "wifi.h"
+#define MQTT_USERNAME "" // the username printed by agent.py, or "" to generate one
 const char *set_volume(int n_args, property_t *args)
 {
     if (n_args < 1) {
@@ -127,9 +129,17 @@ void app_main(void)
     max98357_set_volume_percent(50);
     wifi_station_init("wifi_ssid", "wifi_password");
     vTaskDelay(pdMS_TO_TICKS(1000));
+    // broker.emqx.io gives each username its own topic space. Use this
+    // username in every client that should exchange messages with this one.
+    static char username[64] = MQTT_USERNAME;
+    if (username[0] == '\0') {
+        snprintf(username, sizeof(username), "emqx-%08lx%08lx",
+                 (unsigned long)esp_random(), (unsigned long)esp_random());
+    }
+    ESP_LOGI("mcp server", "Username: %s", username);
     mcp_server_t *server = mcp_server_init(
         "ESP32 Demo Server", "A demo server for ESP32 using MCP over MQTT",
-        "mqtt://broker.emqx.io", "esp32-demo-server-client", NULL, NULL, NULL);
+        "mqtt://broker.emqx.io", "esp32-demo-server-client", username, NULL, NULL);
     mcp_tool_t tools[] = {
         { .name           = "set_volume",
           .description    = "Set the volume of the device, range 0 to 100",
@@ -157,6 +167,7 @@ import asyncio
 import anyio
 import logging
 import os
+import secrets
 from typing import List, Optional, Union, cast
 from dataclasses import dataclass
 import mcp.client.mqtt as mcp_mqtt
@@ -169,6 +180,10 @@ from llama_index.core.tools import BaseTool, FunctionTool
 from llama_index.core.settings import Settings
 configure_logging(level="DEBUG")
 logger = logging.getLogger(__name__)
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+username = os.environ.get("MQTT_USERNAME") or f"emqx-{secrets.token_hex(8)}"
+print(f"Username: {username}")
 async def on_mcp_server_discovered(client: mcp_mqtt.MqttTransportClient, server_name):
     logger.info(f"Discovered {server_name}, connecting ...")
     await client.initialize_mcp_server(server_name)
@@ -305,6 +320,7 @@ async def main():
             on_mcp_disconnect=on_mcp_disconnect,
             mqtt_options=mcp_mqtt.MqttOptions(
                 host="broker.emqx.io",
+                username=username,
             )
         ) as mcp_client:
             await mcp_client.start()
@@ -351,6 +367,8 @@ Next, the code encapsulates the tools registered in the MCP Server into callable
 LlamaIndex already has many large model integrations. Refer to the [LlamaIndex Supported LLMs documentation](https://docs.llamaindex.ai/en/stable/api_reference/llms/) for more information.
 
 ### ESP32 Program Run and Deployment
+
+The ESP32 and `agent.py` each print their username when they start (`Username: emqx-...`). They must use the same username to exchange messages on broker.emqx.io: start the agent with the username printed by the ESP32, for example `MQTT_USERNAME=<username> uv run agent.py`, or set `MQTT_USERNAME` in the ESP32 code to the username printed by the agent.
 
 ```shell
 # Compile and flash the ESP32 program

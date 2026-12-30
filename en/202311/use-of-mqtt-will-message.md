@@ -134,6 +134,8 @@ Install and open [MQTTX](https://mqttx.app/), we first initiate a client connect
 
 ![MQTTX](https://assets.emqx.com/images/e9873d7e2e2bbeb2faea074e220cf724.png)
 
+Set **Username** to a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
+
 Create a new client connection, connect to the Public [MQTT server](https://www.emqx.com/en/blog/the-ultimate-guide-to-mqtt-broker-comparison), and then subscribe to the topic mqttx_c7f95fdf/status to receive the Will Message:
 
 ![new mqtt subscription](https://assets.emqx.com/images/56361c0032b7b6ca8f0b6d4ef4b7c15f.png)
@@ -156,12 +158,14 @@ First, initiate the connection in the first terminal window and subscribe to the
 $ client_id="mqttx_"`date | sha256sum | base64 | head -c 8`
 $ echo ${client_id}
 mqttx_YzFjZmVj
-$ mqttx sub -h broker.emqx.io --topic ${client_id}"/status"
+$ mqttx sub -h broker.emqx.io -u '<your-username>' --topic ${client_id}"/status"
 …  Connecting...
 ✔  Connected
 …  Subscribing to mqttx_YzFjZmVj/status...
 ✔  Subscribed to mqttx_YzFjZmVj/status
 ```
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 Then, in the second terminal window, establish a client connection that specifies the Will Message, and set the Will Delay Interval to 10 seconds, and the Session Expiry Interval to 300 seconds.
 
@@ -169,7 +173,7 @@ After the connection is successful, enter Ctrl+C to exit, which will cause the c
 
 ```
 $ client_id="mqttx_YzFjZmVj"
-$ mqttx conn -h broker.emqx.io --client-id ${client_id} --will-topic ${client_id}"/status" --will-message "offline" --will-delay-interval 10 --session-expiry-interval 300
+$ mqttx conn -h broker.emqx.io -u '<your-username>' --client-id ${client_id} --will-topic ${client_id}"/status" --will-message "offline" --will-delay-interval 10 --session-expiry-interval 300
 …  Connecting...
 ✔  Connected
 ^C
@@ -178,7 +182,7 @@ $ mqttx conn -h broker.emqx.io --client-id ${client_id} --will-topic ${client_id
 Run the following command to reconnect within 10 seconds:
 
 ```
-$ mqttx conn -h broker.emqx.io --client-id ${client_id} --no-clean --session-expiry-interval 300
+$ mqttx conn -h broker.emqx.io -u '<your-username>' --client-id ${client_id} --no-clean --session-expiry-interval 300
 ```
 
 The subscriber in the first terminal window will not receive the Will Message.

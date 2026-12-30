@@ -108,8 +108,10 @@ Subscribing with curl keeps the connection open and outputs incoming messages to
 
 ```
 # Subscribe to the "curl/test" topic on the public EMQX broker
-curl -N mqtt://broker.emqx.io/curl/test
+curl -N -u "your-username:" mqtt://broker.emqx.io/curl/test
 ```
+
+Replace `your-username` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages. The trailing `:` sends an empty password, so curl does not ask for one.
 
 The `-N` flag disables output buffering, ensuring messages appear immediately as they arrive. Without it, curl buffers the output and you won't see anything until the buffer fills or the connection closes.
 
@@ -117,7 +119,7 @@ The `-N` flag disables output buffering, ensuring messages appear immediately as
 
 ```
 # Subscribe over TLS
-curl -N mqtts://broker.emqx.io/curl/test
+curl -N -u "your-username:" mqtts://broker.emqx.io/curl/test
 ```
 
 ### Subscription with Authentication
@@ -136,7 +138,7 @@ To display messages in a readable format, pipe curl's output through a parser.
 **Bash one-liner:**
 
 ```shell
-curl -sN mqtt://broker.emqx.io/curl/test | \
+curl -sN -u "your-username:" mqtt://broker.emqx.io/curl/test | \
   while IFS= read -r -d $'\0' d; \
     do \
       [ -n "$d" ] && \
@@ -151,7 +153,7 @@ This splits on null bytes (the first byte of the 2-byte topic length for topics 
 
 ```shell
 # Save raw output to file (Ctrl+C to stop)
-curl -sN mqtt://broker.emqx.io/curl/test > messages.bin
+curl -sN -u "your-username:" mqtt://broker.emqx.io/curl/test > messages.bin
 
 # View with hexdump to see the structure
 hexdump -C messages.bin
@@ -167,7 +169,7 @@ mqtt_subscribe() {
 }
 
 # Usage
-mqtt_subscribe "mqtt://broker.emqx.io/curl/test"
+mqtt_subscribe "mqtt://your-username@broker.emqx.io/curl/test"
 ```
 
 > **Note:** For production use or complex parsing needs, consider [MQTTX CLI](https://mqttx.app/cli) which provides properly formatted output and full [MQTT 5.0](https://www.emqx.com/en/blog/introduction-to-mqtt-5) support.
@@ -180,14 +182,14 @@ To publish, use curl's `-d` (data) flag with the message payload.
 
 ```shell
 # Publish "Hello from curl" to the "curl/test" topic
-curl -v -d "Hello from curl" mqtt://broker.emqx.io/curl/test
+curl -v -u "your-username:" -d "Hello from curl" mqtt://broker.emqx.io/curl/test
 ```
 
 ### Secure Publish with MQTTS (curl ≥8.19.0)
 
 ```shell
 # Publish over TLS
-curl -v -d "Secure message from curl" mqtts://broker.emqx.io/curl/test
+curl -v -u "your-username:" -d "Secure message from curl" mqtts://broker.emqx.io/curl/test
 ```
 
 ### Publishing JSON Payloads
@@ -196,7 +198,7 @@ For IoT sensor data, JSON is a common format:
 
 ```shell
 # Publish a JSON temperature reading
-curl -v -d '{"sensor_id": "temp-001", "value": 23.5, "unit": "celsius"}' \
+curl -v -u "your-username:" -d '{"sensor_id": "temp-001", "value": 23.5, "unit": "celsius"}' \
   mqtt://broker.emqx.io/sensors/temperature
 ```
 
@@ -250,13 +252,13 @@ curl --cacert /etc/ssl/certs/ca.crt \
 Verify your MQTT broker is reachable (DNS resolution, TCP connection) using verbose mode:
 
 ```shell
-curl -v mqtt://broker.emqx.io/test
+curl -v -u "your-username:" mqtt://broker.emqx.io/test
 ```
 
 Example output showing successful connection:
 
 ```shell
-curl -v mqtt://broker.emqx.io:1883/curl/test
+curl -v -u "your-username:" mqtt://broker.emqx.io:1883/curl/test
 * Host broker.emqx.io:1883 was resolved.
 * IPv6: (none)
 * IPv4: 34.243.217.54, 35.172.255.228, 44.232.241.40
@@ -279,13 +281,17 @@ Simulate a temperature sensor publishing readings every 5 seconds:
 
 BROKER="mqtt://broker.emqx.io"
 TOPIC="sensors/room1/temperature"
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+USERNAME="${MQTT_USERNAME:-emqx-$(openssl rand -hex 8)}"
+echo "Username: $USERNAME"
 
 while true; do
   # Generate random temperature between 20-30°C
   TEMP=$(awk -v min=20 -v max=30 'BEGIN{srand(); print min+rand()*(max-min)}')
   PAYLOAD="{\"temperature\": $TEMP, \"timestamp\": $(date +%s)}"
   
-  curl -s -d "$PAYLOAD" "$BROKER/$TOPIC"
+  curl -s -u "$USERNAME:" -d "$PAYLOAD" "$BROKER/$TOPIC"
   echo "Published: $PAYLOAD"
   
   sleep 5

@@ -59,11 +59,18 @@ This article will use the [free public MQTT broker](https://www.emqx.com/en/mqtt
 First, import the MQTT client library.
 
 ```python
+import secrets
+
 from hbmqtt.client import MQTTClient
+
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+username = f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 client = MQTTClient()
 # Connect to the broker
-client.connect('mqtt://broker.emqx.io/')
+client.connect(f'mqtt://{username}@broker.emqx.io/')
 # Disconnect
 client.disconnect()
 ```
@@ -73,7 +80,7 @@ The asynchronous function is written as follows:
 ```python
 async def test_pub():
     client = MQTTClient()
-    await client.connect('mqtt://broker.emqx.io/')
+    await client.connect(f'mqtt://{username}@broker.emqx.io/')
     await client.disconnect()
 ```
 
@@ -94,7 +101,7 @@ The asynchronous function is written as follows:
 ```
 async def test_pub():
     client = MQTTClient()
-    await Client.connect('mqtt://broker.emqx.io/')
+    await Client.connect(f'mqtt://{username}@broker.emqx.io/')
     await asyncio.gather(
         client.publish('a/b', b'TEST MESSAGE WITH QOS_0', qos=QOS_0),
         client.publish('a/b', b'TEST MESSAGE WITH QOS_1', qos=QOS_1),
@@ -130,7 +137,7 @@ The asynchronous function is written as follows:
 ```python
 async def test_sub():
     client = MQTTClient()
-    await client.connect('mqtt://broker.emqx.io/')
+    await client.connect(f'mqtt://{username}@broker.emqx.io/')
     await client.subscribe([
             ('a/b', QOS_1),
          ])
@@ -161,14 +168,21 @@ Finally, the program will wait 10 times for receiving messages and then closes t
 
 import asyncio
 import logging
+import os
+import secrets
 
 from hbmqtt.client import MQTTClient
 from hbmqtt.mqtt.constants import QOS_1
 
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
+
 
 async def test_sub():
     client = MQTTClient()
-    await client.connect('mqtt://broker.emqx.io/')
+    await client.connect(f'mqtt://{username}@broker.emqx.io/')
     await client.subscribe([
         ('a/b', QOS_1),
     ])
@@ -195,15 +209,22 @@ if __name__ == '__main__':
 
 import asyncio
 import logging
+import os
+import secrets
 
 from hbmqtt.client import MQTTClient
 from hbmqtt.mqtt.constants import QOS_0, QOS_1, QOS_2
+
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 
 async def test_pub():
     client = MQTTClient()
 
-    await client.connect('mqtt://broker.emqx.io/')
+    await client.connect(f'mqtt://{username}@broker.emqx.io/')
     await asyncio.gather(
         client.publish('a/b', b'TEST MESSAGE WITH QOS_0', qos=QOS_0),
         client.publish('a/b', b'TEST MESSAGE WITH QOS_1', qos=QOS_1),
@@ -224,6 +245,8 @@ if __name__ == '__main__':
 
 ## Tests
 
+Both scripts print their username when they start. They read it from the `MQTT_USERNAME` environment variable and generate a new one when it is not set, for example `MQTT_USERNAME=<username> python3 sub.py`. Enter the same username in the MQTTX connection settings, so that MQTTX and the scripts share one topic space on broker.emqx.io.
+
 ### Publish messages
 
 Execute the MQTT message publishing code and we will see that the client connected successfully and published the message successfully.
@@ -241,7 +264,7 @@ Executing the MQTT message subscription code, we will see that the client is suc
 
 ![running_sub_py.png](https://assets.emqx.com/images/48740199e70903cc21f24360d5101a6a.png)
 
-Use the MQTTX client to connect to broker.emqx.io and then send a message 10 times to topic a/b.
+Use the MQTTX client to connect to broker.emqx.io with the username printed by `sub.py` and then send a message 10 times to topic a/b.
 
 ![pub_from_mqttx.png](https://assets.emqx.com/images/2d3c9a2fc3fb320b643b47f119141ec0.png)
 

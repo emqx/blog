@@ -24,6 +24,7 @@ For this tutorial, we will use the free public **EMQX Broker**, known for its sc
 | **Broker Address** | `broker.emqx.io`                               |
 | **TCP Port**       | `1883`                                         |
 | **Client ID**      | A unique string (e.g., `Paho_C_Tutorial_1234`) |
+| **Username**       | A unique, random string (e.g., `emqx-3f9c2a7b1d4e6f80`) |
 
 > **Pro Tip:** For production environments requiring security, high concurrency (up to 100 million connections), and enterprise features, consider using **[EMQX Cloud](https://www.emqx.com/en/cloud)** or **[EMQX Enterprise](https://www.emqx.com/en/products/emqx)**.
 
@@ -62,6 +63,7 @@ Here is the complete code. We will break down each function call below.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 // EMQX Connection Details
 #define ADDRESS     "tcp://broker.emqx.io:1883"
@@ -83,7 +85,15 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTClient_mess
 int main(int argc, char* argv[]) {
     MQTTClient client;
     MQTTClient_connectOptions conn_opts = MQTTClient_connectOptions_initializer;
+    char username[22];
     int rc;
+
+    // broker.emqx.io gives each username its own topic space. Use this
+    // username in every client that should exchange messages with this one.
+    srand((unsigned)time(NULL));
+    snprintf(username, sizeof(username), "emqx-%04x%04x%04x%04x",
+             rand() & 0xffff, rand() & 0xffff, rand() & 0xffff, rand() & 0xffff);
+    printf("Username: %s\n", username);
 
     // --- Step 1: Create the Client ---
     MQTTClient_create(&client, ADDRESS, CLIENTID,
@@ -95,6 +105,7 @@ int main(int argc, char* argv[]) {
     // --- Step 2: Configure Connection Options ---
     conn_opts.keepAliveInterval = 20; // Send PINGREQ every 20 seconds
     conn_opts.cleansession = 1;       // Start a new session every time
+    conn_opts.username = username;
 
     // --- Step 3: Connect to the Broker ---
     printf("Attempting to connect to EMQX Broker...\n");
@@ -160,6 +171,8 @@ int main(int argc, char* argv[]) {
    ```
 
 You will see the client connect, publish, and then listen for any messages published to the same topic.
+
+The program prints its username when it starts. To publish to it from another client, such as MQTTX, enter the same username in that client's connection settings, so that both clients share one topic space on broker.emqx.io.
 
 ## Advanced MQTT C & EMQX Integration
 

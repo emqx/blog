@@ -74,12 +74,19 @@ Let's take an example of programming with JavaScript, using the [MQTT.js](https:
 When connecting, we set the User Properties in the properties options and add the type and region properties. After the connection is successful, the MQTT Broker will receive this user-defined message.
 
 ```javascript
+const crypto = require('crypto')
+
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+const username = `emqx-${crypto.randomBytes(8).toString('hex')}`
+console.log(`Username: ${username}`)
+
 // connect options
 const OPTIONS = {
   clientId: 'mqtt_test',
   clean: true,
   connectTimeout: 4000,
-  username: 'emqx',
+  username,
   password: 'public',
   reconnectPeriod: 1000,
   protocolVersion: 5,

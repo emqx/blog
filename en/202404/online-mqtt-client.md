@@ -107,7 +107,7 @@ These steps ensure you can deploy MQTTX Web in a manner that best fits your proj
 
    ![Open the Web Page](https://assets.emqx.com/images/d4e5fee5875cf6d1e930a2c345b767c9.png)
 
-2. **Create a Connection**: Use the default `broker.emqx.io` or your broker's address. 
+2. **Create a Connection**: Use the default `broker.emqx.io` or your broker's address. If you use `broker.emqx.io`, set **Username** to a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
    ![Create a Connection](https://assets.emqx.com/images/fd6c0d4a549c809c0dee6e7e9c8f44be.png)
 

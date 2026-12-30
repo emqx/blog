@@ -46,7 +46,7 @@ First, the camera needs to pick a unique *file id*. Assuming it has access to a 
 Then, using the same MQTT connection that it uses for telemetry data, the camera publishes a command to start the transfer:
 
 ```
-$ mqttx-cli pub -h broker.emqx.io \
+$ mqttx-cli pub -h broker.emqx.io -u '<your-username>' \
     --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/init' \
     --qos 1 \
     -m '{
@@ -55,6 +55,8 @@ $ mqttx-cli pub -h broker.emqx.io \
     "user_data": {"pipeline": "QA42"}
 }'
 ```
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 Here the camera sends a JSON payload with metadata about the file, such as its name, size, and additional user data it wants to associate with the transfer. The only required field is the file name. The rest are optional. EMQX will store this metadata and make it available later to anyone interested once the transfer is complete.
 
@@ -69,11 +71,11 @@ The broker will eventually respond with a `PUBACK` packet with a Reason Code of 
 Having a 1.2 MiB large file, the camera decides to split it into 10 segments of 128 KiB each. It then sends each segment as a separate command.
 
 ```
-$ mqttx-cli pub -h broker.emqx.io --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/0' --qos 1 -m '<bytes 0-131072>'
-$ mqttx-cli pub -h broker.emqx.io --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/131072' --qos 1 -m '<bytes 131072-262144>'
-$ mqttx-cli pub -h broker.emqx.io --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/262144' --qos 1 -m '<bytes 262144-393216>'
+$ mqttx-cli pub -h broker.emqx.io -u '<your-username>' --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/0' --qos 1 -m '<bytes 0-131072>'
+$ mqttx-cli pub -h broker.emqx.io -u '<your-username>' --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/131072' --qos 1 -m '<bytes 131072-262144>'
+$ mqttx-cli pub -h broker.emqx.io -u '<your-username>' --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/262144' --qos 1 -m '<bytes 262144-393216>'
 ...
-$ mqttx-cli pub -h broker.emqx.io --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/1179648' --qos 1 -m '<bytes 1179648-1234567>'
+$ mqttx-cli pub -h broker.emqx.io -u '<your-username>' --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/1179648' --qos 1 -m '<bytes 1179648-1234567>'
 ```
 
 The topic name for each command contains the offset of the segment into the file, and the message payload is simply the segment itself. The broker should eventually respond with a `PUBACK` packet with a Reason Code of `0` for each command which means that it saved the corresponding segment successfully.
@@ -83,10 +85,10 @@ The camera may even decide to change the size of the segments in the middle of t
 Here, after reconnection, the camera decides to send the remaining segments in 32 KiB chunks instead.
 
 ```
-$ mqttx-cli pub -h broker.emqx.io --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/262144' --qos 1 -m '<bytes 262144-294912>'
-$ mqttx-cli pub -h broker.emqx.io --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/294912' --qos 1 -m '<bytes 294912-327680>'
+$ mqttx-cli pub -h broker.emqx.io -u '<your-username>' --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/262144' --qos 1 -m '<bytes 262144-294912>'
+$ mqttx-cli pub -h broker.emqx.io -u '<your-username>' --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/294912' --qos 1 -m '<bytes 294912-327680>'
 ...
-$ mqttx-cli pub -h broker.emqx.io --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/1179648' --qos 1 -m '<bytes 1212416-1234567>'
+$ mqttx-cli pub -h broker.emqx.io -u '<your-username>' --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/1179648' --qos 1 -m '<bytes 1212416-1234567>'
 ```
 
 As before, the broker will respond with `PUBACK`s containing `0` Reason Code.
@@ -96,7 +98,7 @@ As before, the broker will respond with `PUBACK`s containing `0` Reason Code.
 Once all the chunks are sent, the camera sends a final command to indicate that the transfer is complete:
 
 ```
-$ mqttx-cli pub -h broker.emqx.io \
+$ mqttx-cli pub -h broker.emqx.io -u '<your-username>' \
     --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/fin/1234567/1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef' \
     --qos 1 \
     -m ''

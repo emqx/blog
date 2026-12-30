@@ -177,7 +177,10 @@ Northbound applications are used to send collected data to external systems.
    - **Server Address**: `broker.emqx.io` (public MQTT Broker)
    - **Server Port**: `1883`
    - **Client ID**: `neuron-client-001` (or default)
-   - **Username/Password**: Leave blank (public broker requires no authentication)
+   - **Username**: `<your-username>`
+   - **Password**: Leave blank (public broker requires no authentication)
+
+   Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 2. Click **Submit**
 
 The application status will change to **Running**.
@@ -203,6 +206,7 @@ Use MQTTX client to verify that data is successfully published to the MQTT Broke
    - **Name**: `Test Connection`
    - **Host**: `broker.emqx.io`
    - **Port**: `1883`
+   - **Username**: the same username as in EMQX Neuron (`<your-username>`)
 
 2. Add subscription:
 
@@ -284,6 +288,7 @@ WHERE values.temperature > 80
 In the **Actions** module, click **Add** and select "MQTT":
 
 - **Server Address**: `broker.emqx.io:1883`
+- **Username**: `<your-username>` (the same username as above)
 - **Topic**: `factory/alerts/high-temperature`
 - **Data Template**:
 

@@ -189,12 +189,15 @@ To make the behavior clear, we'll use MQTTX and MQTTX CLI.
    - Session Expiry Interval: `300` seconds
    - Client ID: Use a unique, fixed Client ID
    - Broker: Connect to the [EMQX Public MQTT Broker](https://www.emqx.com/en/mqtt/public-mqtt5-broker)
+   - Username: `<your-username>`
+
+   Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
    After connecting, subscribe to the Topic `mqttx_demo/test` with QoS 1.
 
    ![](https://assets.emqx.com/images/5660827b20aff1f249f7090a80bd905a.png)
 
-3. Create another client connection named `pub`. Publish messages to `mqttx_demo/test` with QoS 1. The `sub` client should receive them.
+3. Create another client connection named `pub` with the same username. Publish messages to `mqttx_demo/test` with QoS 1. The `sub` client should receive them.
 
 4. Disconnect the `sub` client while keeping the `pub` client connected. Continue publishing messages to `mqttx_demo/test` with QoS 1.
 
@@ -215,7 +218,7 @@ The same behavior can be demonstrated using [MQTTX CLI](https://mqttx.app/cli).
 First, subscribe to the Topic using MQTT 5.0, a fixed Client ID, and a Session Expiry Interval of 300 seconds:
 
 ```
-mqttx sub -h 'broker.emqx.io' --mqtt-version 5 --client-id mqttx_290c747e \
+mqttx sub -h 'broker.emqx.io' -u '<your-username>' --mqtt-version 5 --client-id mqttx_290c747e \
 --session-expiry-interval 300 --topic mqttx_290c747e/test --qos 1
 ```
 
@@ -224,14 +227,14 @@ After the subscription is successful, press `Ctrl+C` to disconnect the client. B
 Next, publish a QoS 1 message to the same Topic:
 
 ```
-mqttx pub -h 'broker.emqx.io' --mqtt-version 5 \
+mqttx pub -h 'broker.emqx.io' -u '<your-username>' --mqtt-version 5 \
 --topic mqttx_290c747e/test --message "hello world" --qos 1
 ```
 
 Finally, reconnect the subscriber using the same Client ID and the `--no-clean` option, which sets Clean Start to `0`:
 
 ```
-mqttx sub -h 'broker.emqx.io' --mqtt-version 5 --client-id mqttx_290c747e \
+mqttx sub -h 'broker.emqx.io' -u '<your-username>' --mqtt-version 5 --client-id mqttx_290c747e \
 --no-clean --session-expiry-interval 300 --topic mqttx_290c747e/test --qos 1
 ```
 

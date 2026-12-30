@@ -42,11 +42,13 @@ For the server, however, doesn't know the meaning of the Content Type value, so 
 
 1. Access [MQTTX Web](https://mqttx.app/web-client/) on a Web browser.
 
-2. Create an MQTT connection named `pub` for publishing messages, and connect it to the [Free Public MQTT Server](https://www.emqx.com/en/mqtt/public-mqtt5-broker):
+2. Create an MQTT connection named `pub` for publishing messages, set **Username** to `<your-username>`, and connect it to the [Free Public MQTT Server](https://www.emqx.com/en/mqtt/public-mqtt5-broker):
+
+   Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
    ![MQTTX Web](https://assets.emqx.com/images/58b7f6ae09e33b1589965d2b017713a2.png)
 
-3. Create a client connection named `sub` in the same way and subscribe to the topic `mqttx_89e3d55e/test` using the Client ID as a prefix:
+3. Create a client connection named `sub` in the same way, with the same username, and subscribe to the topic `mqttx_89e3d55e/test` using the Client ID as a prefix:
 
    ![MQTTX new sub](https://assets.emqx.com/images/8873fccfce53b08c8bf34d743bb279c4.png)
 
@@ -71,13 +73,13 @@ For the server, however, doesn't know the meaning of the Content Type value, so 
 In the terminal, we can also use the command line tool [MQTTX CLI](https://mqttx.app/cli) to accomplish the above, and we can subscribe to topics using the following command:
 
 ```
-mqttx sub -h 'broker.emqx.io' -p 1883 -t 'random-string/demo' --output-mode clean
+mqttx sub -h 'broker.emqx.io' -p 1883 -u '<your-username>' -t 'random-string/demo' --output-mode clean
 ```
 
 Then use the following commands to set the Payload Format Indicator and Content Type properties when you publish the message:
 
 ```
-mqttx pub -h 'broker.emqx.io' -p 1883 -t 'random-string/demo' \
+mqttx pub -h 'broker.emqx.io' -p 1883 -u '<your-username>' -t 'random-string/demo' \
 --payload-format-indicator \
 --content-type 'application/json' \
 -m '{"msg": "hello"}'

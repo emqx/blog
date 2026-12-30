@@ -4,16 +4,18 @@ If we want to use MQTT for communication, the first step must be to establish an
 
 ## Sample Packets
 
-We use [MQTTX CLI](https://mqttx.app/) to initiate a connection to a [Public MQTT server](https://www.emqx.com/en/mqtt/public-mqtt5-broker). In this connection, we set the protocol version to [MQTT 5.0](https://www.emqx.com/en/blog/introduction-to-mqtt-5), Clean Start to 1, Session Expiry Interval to 300 seconds, Keep Alive to 60, and the username and password to admin and public respectively. The corresponding MQTTX CLI command is:
+We use [MQTTX CLI](https://mqttx.app/) to initiate a connection to a [Public MQTT server](https://www.emqx.com/en/mqtt/public-mqtt5-broker). In this connection, we set the protocol version to [MQTT 5.0](https://www.emqx.com/en/blog/introduction-to-mqtt-5), Clean Start to 1, Session Expiry Interval to 300 seconds, Keep Alive to 60, the username to `<your-username>`, and the password to `public`. The corresponding MQTTX CLI command is:
 
 ```
 mqttx conn --hostname broker.emqx.io --mqtt-version 5 \
-  --session-expiry-interval 300 --keepalive 60 --username admin --password public
+  --session-expiry-interval 300 --keepalive 60 --username <your-username> --password public
 ```
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 Below is the CONNECT packet sent out by MQTTX CLI captured using the Wireshark tool:
 
-The following is the CONNECT packet sent by MQTTX CLI captured using [Wireshark](https://www.wireshark.org/). In Linux, you can use [tcpdump](https://en.wikipedia.org/wiki/Tcpdump) to capture the packet first, and then import it to Wireshark for viewing:
+The following is the CONNECT packet sent by MQTTX CLI captured using [Wireshark](https://www.wireshark.org/). In Linux, you can use [tcpdump](https://en.wikipedia.org/wiki/Tcpdump) to capture the packet first, and then import it to Wireshark for viewing. This capture was made with the username `admin`. With your own username, the username field and the packet length differ:
 
 ```
 10 2f 00 04 4d 51 54 54 05 c2 00 3c 05 11 00 00 01 2c 00 0e 6d

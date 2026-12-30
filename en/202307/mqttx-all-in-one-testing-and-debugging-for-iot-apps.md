@@ -53,6 +53,10 @@ Use this info when configuring the MQTT broker:
 >SSL/TLS Port: `8883`
 >
 >Secure WebSocket Port: `8084`
+>
+>Username: `<your-username>`
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 <section class="promotion">
     <div>

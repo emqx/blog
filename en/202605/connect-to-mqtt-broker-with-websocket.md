@@ -136,10 +136,16 @@ For simplicity, we will implement this directly in the browser by creating a bas
 </body>
 <script>
 	const clientId = 'mqttjs_' + Math.random().toString(16).substring(2, 10)
+	// broker.emqx.io gives each username its own topic space. Use this
+	// username in every client that should exchange messages with this one.
+	const username =
+	  'emqx-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('')
+	console.log(`Username: ${username}`)
 	const host = 'ws://broker.emqx.io:8083/mqtt'
 	const options = {
 	  keepalive: 60,
 	  clientId: clientId,
+	  username: username,
 	  protocolId: 'MQTT',
 	  protocolVersion: 5,
 	  clean: true,
@@ -265,6 +271,8 @@ Let's test our setup by opening the HTML file we created in a web browser. We ca
    ![WebSocket MQTT Demo](https://assets.emqx.com/images/bc98a964995202fdfcf363062ba363fd.png)
 
 2. Connect to the same address in the demo using MQTTX and send a message "Hello from MQTTX" to the subscribed topic.
+
+   The demo prints its username in the browser console. Enter the same username in the MQTTX connection settings, so that MQTTX and the demo share one topic space on broker.emqx.io.
 
    ![MQTTX](https://assets.emqx.com/images/b87c8ee484061f0be7703458970db92b.png)
 

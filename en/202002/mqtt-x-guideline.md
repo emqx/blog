@@ -16,7 +16,10 @@ If there is a network problem resulting in a slow network speed or a jam in the 
 Broker Address: broker.emqx.io
 Broker TCP Port: 1883
 Broker SSL Port: 8883
+Username: <your-username>
 ```
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 - If you plan to deploy MQTT Broker locally, we recommend that you  [download  EMQX](https://github.com/emqx/emqx/releases) for installation and use. EMQX is a fully open source, highly available, low latency, million-level distributed IoT [MQTT 5.0](https://www.emqx.com/en/blog/introduction-to-mqtt-5) message server.
 

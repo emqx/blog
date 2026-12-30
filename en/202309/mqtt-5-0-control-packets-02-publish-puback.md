@@ -11,8 +11,10 @@ We use [MQTTX CLI](https://mqttx.app/) to publish three messages with different 
 The following are the MQTTX CLI commands used in this example. In order to display the Properties of the PUBLISH packet, the commands also set the Message Expiry Interval and Response Topic properties:
 
 ```
-mqttx pub --hostname broker.emqx.io --mqtt-version 5 \  --topic request --qos 0 --message "This is a QoS 0 message" \  --message-expiry-interval 300 --response-topic response
+mqttx pub --hostname broker.emqx.io --username <your-username> --mqtt-version 5 \  --topic request --qos 0 --message "This is a QoS 0 message" \  --message-expiry-interval 300 --response-topic response
 ```
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 The following is the PUBLISH packet with QoS 0 captured by Wireshark:
 

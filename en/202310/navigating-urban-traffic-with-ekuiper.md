@@ -14,8 +14,10 @@ To install eKuiper, follow the official [installation guide](https://ekuiper.org
 
 ```
 docker pull lfedge/ekuiper:latest
-docker run -p 9081:9081 -d --name kuiper -e MQTT_SOURCE__DEFAULT__SERVER="tcp://broker.emqx.io:1883" lfedge/ekuiper:latest
+docker run -p 9081:9081 -d --name kuiper -e MQTT_SOURCE__DEFAULT__SERVER="tcp://broker.emqx.io:1883" -e MQTT_SOURCE__DEFAULT__USERNAME="<your-username>" lfedge/ekuiper:latest
 ```
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 ### Preparing the Datasource in eKuiper
 
@@ -213,6 +215,7 @@ We can calculate the bike availability at each station and then forward the anal
     },
     "mqtt": {
         "server": "broker.emqx.io:1883",
+        "username": "<your-username>",
         "topic": "bike/availability",
         "protocolVersion": "3.1.1",
         "qos": 0,
@@ -231,7 +234,7 @@ You can check the running status of your rule with the following command
 
 Then we can use an [MQTT client](https://www.emqx.com/en/blog/mqtt-client-tools) tool to subscribe to the topic and view the analyzed data, for example, [MQTTX](https://mqttx.app/). 
 
-Launch MQTTX, click **Add a New Connection**, and set it as follows, then click the **Connect** button to build the connection. 
+Launch MQTTX, click **Add a New Connection**, and set it as follows, then click the **Connect** button to build the connection. Set **Username** to the same username as in the rule above.
 
 ![Add a New Connection](https://assets.emqx.com/images/14d1f8cde8be20b173aa3ccef85bac42.png)
 

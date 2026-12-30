@@ -94,6 +94,8 @@ This part of the example demonstrates subscribing to and publishing MQTT message
 
    ```rust
    use rumqttc::{Client, LastWill, MqttOptions, QoS};
+   use std::collections::hash_map::RandomState;
+   use std::hash::{BuildHasher, Hasher};
    use std::thread;
    use std::time::Duration;
    
@@ -109,6 +111,11 @@ This part of the example demonstrates subscribing to and publishing MQTT message
    
        // Set MQTT connection options and last will message
        let mut mqttoptions = MqttOptions::new("test-1", "broker.emqx.io", 1883);
+       // broker.emqx.io gives each username its own topic space. Use this
+       // username in every client that should exchange messages with this one.
+       let username = format!("emqx-{:016x}", RandomState::new().build_hasher().finish());
+       println!("Username: {username}");
+       mqttoptions.set_credentials(username, "");
        let will = LastWill::new("hello/world", "good bye", QoS::AtMostOnce, false);
        mqttoptions
            .set_keep_alive(Duration::from_secs(5))
@@ -166,6 +173,7 @@ This part of the example demonstrates subscribing to and publishing MQTT message
 
    ```shell
    $ ./target/debug/syncpubsub
+   Username: emqx-3f9c2a7b1d4e6f80
    0. Notification = Incoming(ConnAck(ConnAck { session_present: false, code: Success }))
    1. Notification = Outgoing(Subscribe(1))
    2. Notification = Outgoing(Publish(2))
@@ -207,7 +215,9 @@ This part of the example demonstrates subscribing to and publishing MQTT message
    use tokio::{task, time};
    
    use rumqttc::{AsyncClient, MqttOptions, QoS};
+   use std::collections::hash_map::RandomState;
    use std::error::Error;
+   use std::hash::{BuildHasher, Hasher};
    use std::time::Duration;
    
    /*
@@ -228,6 +238,11 @@ This part of the example demonstrates subscribing to and publishing MQTT message
    
        // Set MQTT connection options
        let mut mqttoptions = MqttOptions::new("test-1", "broker.emqx.io", 1883);
+       // broker.emqx.io gives each username its own topic space. Use this
+       // username in every client that should exchange messages with this one.
+       let username = format!("emqx-{:016x}", RandomState::new().build_hasher().finish());
+       println!("Username: {username}");
+       mqttoptions.set_credentials(username, "");
        mqttoptions.set_keep_alive(Duration::from_secs(5));
    
        // Created an asynchronous MQTT client and event loop
@@ -304,6 +319,7 @@ This part of the example demonstrates subscribing to and publishing MQTT message
 
    ```shell
    $ ./target/debug/asyncpubsub
+   Username: emqx-3f9c2a7b1d4e6f80
    Event = Incoming(ConnAck(ConnAck { session_present: false, code: Success }))
    Event = Outgoing(Subscribe(1))
    Event = Outgoing(Publish(2))

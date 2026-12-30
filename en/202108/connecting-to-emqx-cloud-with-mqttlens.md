@@ -26,6 +26,9 @@ This article will use [Free Public MQTT Broker](https://www.emqx.com/en/mqtt/pub
 - Broker: **broker.emqx.io**
 - TCP Port: **1883**
 - SSL/TLS Port: **8883**
+- Username: `<your-username>`
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 For more details, please visit [EMQX Cloud website](https://www.emqx.com/en/cloud) or check [EMQX Cloud documentation](https://docs.emqx.com/en/cloud/latest/).
 
@@ -45,7 +48,7 @@ After entering the main interface of the application, we click the `Connections`
 
 #### Create a connection
 
-After clicking the button to add a new connection, a pop-up box for filling in MQTT related configuration will appear. Fill in `Connection name`, `Hostname`, `Port`, select connection protocol and other necessary MQTT related configuration information, and click `CREATE CONNECTION` button at the bottom to instantly create a connection client.
+After clicking the button to add a new connection, a pop-up box for filling in MQTT related configuration will appear. Fill in `Connection name`, `Hostname`, `Port`, `Username`, select connection protocol and other necessary MQTT related configuration information, and click `CREATE CONNECTION` button at the bottom to instantly create a connection client.
 
 MQTTLens also supports the configuration of [will messages](https://www.emqx.com/en/blog/use-of-mqtt-will-message). At the bottom of the pop-up box, click `Last-Will` to configure related configurations.
 

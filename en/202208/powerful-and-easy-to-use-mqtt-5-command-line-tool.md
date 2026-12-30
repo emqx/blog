@@ -104,15 +104,17 @@ We can use the command line to connect to the MQTT server and publish or subscri
 **Subscribe**
 
 ```
-mqttx sub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883
+mqttx sub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883 -u '<your-username>'
 ```
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 Next, let’s try publishing a message to the topic we just subscribed to. Leave the listening subscriber running and create a new terminal window, then enter the command below.
 
 **Publish**
 
 ```
-mqttx pub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883 -m 'hello from MQTTX CLI!'
+mqttx pub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883 -u '<your-username>' -m 'hello from MQTTX CLI!'
 ```
 
 At this point, we can see a message that was just posted in the window of the Subscribe to Topic command.
@@ -124,12 +126,12 @@ At this point, we can see a message that was just posted in the window of the Su
 The MQTTX CLI also supports a pub command to publish multiple messages, just add an -M parameter and an -s parameter to the command in the editor and separate each entry with a newline.
 
 ```
-mqttx pub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883 -s -M
+mqttx pub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883 -u '<your-username>' -s -M
 ```
 
 ![Publishing multiple messages](https://assets.emqx.com/images/3d565168651086abf2540de4a826af55.png)
 
-Finally, we test and verify the functionality of the MQTTX CLI by using the MQTTX desktop client to connect to the same MQTT service as the MQTTX CLI. We use the MQTTX CLI to publish a message, receive it through the MQTTX desktop client, and then reverse the process by using the MQTTX desktop client to send a message to the MQTTX CLI. At this point, we can see that both sides have received their respective incoming and outgoing messages.
+Finally, we test and verify the functionality of the MQTTX CLI by using the MQTTX desktop client to connect to the same MQTT service, with the same username, as the MQTTX CLI. We use the MQTTX CLI to publish a message, receive it through the MQTTX desktop client, and then reverse the process by using the MQTTX desktop client to send a message to the MQTTX CLI. At this point, we can see that both sides have received their respective incoming and outgoing messages.
 
 ![MQTTX desktop client ](https://assets.emqx.com/images/2a79737764ec04f5a1344ad84a06c3e5.png)
 

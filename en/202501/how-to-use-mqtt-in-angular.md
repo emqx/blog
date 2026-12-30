@@ -66,6 +66,15 @@ import type { Subscription } from 'rxjs'
 import { IClientSubscribeOptions } from 'mqtt-browser'
 import { IMqttMessage, IPublishOptions } from 'ngx-mqtt'
 
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+const username =
+  'emqx-' +
+  Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) =>
+    b.toString(16).padStart(2, '0')
+  ).join('')
+console.log(`Username: ${username}`)
+
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -86,7 +95,7 @@ export class AppComponent {
     reconnectPeriod: 4000, // Reconnect period
     // Authentication information
     clientId: 'mqttx_597046f4',
-    username: 'emqx_test',
+    username,
     password: 'emqx_test',
     protocol: 'ws',
   }
@@ -207,6 +216,8 @@ For previous Angular versions code example, see: [Angular MQTT Example](https://
 ![Angular MQTTT APP](https://assets.emqx.com/images/5fbd7272ef81de85e2cd498762d52b63.png)
 
 Use [MQTT 5.0 client tool - MQTTX](https://mqttx.app/) as another client to test message sending & receiving.
+
+The app prints its username when it starts. Enter the same username in the MQTTX connection settings, so that MQTTX and the app share one topic space on broker.emqx.io.
 
 ![MQTT Client](https://assets.emqx.com/images/1d5c27483ba0a80800ea3f43bc4e04ed.png)
 

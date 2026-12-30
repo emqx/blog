@@ -27,10 +27,12 @@ Thanks to EMQX’s standard MQTT protocol support, eKuiper can connect to any ve
 We can install eKuiper on the edge or cloud side. We can use `Docker` to quickly install it.
 
 ```
-docker run -p 9081:9081 -d --name kuiper -e MQTT_SOURCE__DEFAULT__SERVER=tcp://broker.emqx.io:1883 lfedge/ekuiper:1.10.0
+docker run -p 9081:9081 -d --name kuiper -e MQTT_SOURCE__DEFAULT__SERVER=tcp://broker.emqx.io:1883 -e MQTT_SOURCE__DEFAULT__USERNAME="<your-username>" lfedge/ekuiper:1.10.0
 ```
 
-By this command, we can pull eKuiper 1.10.0 version docker image and start running it. We set the REST API port to 9081, and we will use this API to manage eKuiper in this tutorial. We also set the default MQTT broker address to EMQX Cloud cluster by the environment variable.
+By this command, we can pull eKuiper 1.10.0 version docker image and start running it. We set the REST API port to 9081, and we will use this API to manage eKuiper in this tutorial. We also set the default MQTT broker address to EMQX Cloud cluster and the username by the environment variables.
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 For other installation methods, please check the [installation guide](https://ekuiper.org/docs/en/latest/installation.html) to install eKuiper.
 
@@ -108,7 +110,7 @@ The `actions` property defines the actions to perform after the rule is triggere
 
 #### Test the Rule
 
-We can use [MQTTX](https://mqttx.app/) or any other [MQTT client](https://www.emqx.com/en/blog/mqtt-client-tools) to publish MQTT data to the `demo/sensor` topic. Those data will be processed by the rule. For example, we publish the following data on the topic:
+We can use [MQTTX](https://mqttx.app/) or any other [MQTT client](https://www.emqx.com/en/blog/mqtt-client-tools) to publish MQTT data to the `demo/sensor` topic. Connect the client with the same username that you set for eKuiper. Those data will be processed by the rule. For example, we publish the following data on the topic:
 
 ```
 {"temperature": 25.5, "humidity": 60.5}
@@ -144,6 +146,7 @@ Content-Type: application/json
   "actions": [{
     "mqtt": {
       "server": "tcp://broker.emqx.io:1883",
+      "username": "<your-username>",
       "topic": "result/aggregation",
       "sendSingle": true
     }

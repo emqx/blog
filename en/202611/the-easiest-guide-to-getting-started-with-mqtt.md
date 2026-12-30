@@ -220,9 +220,11 @@ In this tutorial, we will use [MQTTX Web Client](https://mqttx.app/web-client), 
 
 5. Set the port to `8083` and select the WebSocket transport.
 
-6. Select a supported MQTT version and configure any required connection parameters.
+6. Set **Username** to a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
-7. Click **Connect**.
+7. Select a supported MQTT version and configure any required connection parameters.
+
+8. Click **Connect**.
 
 When the connection succeeds, MQTTX will show the connected status.
 
@@ -244,7 +246,7 @@ The subscription will match topics such as `sensor/1/temperature` and `sensor/2/
 
 
 
-Create two additional MQTTX connections named `Sensor 1` and `Sensor 2`. Connect both to the same broker.
+Create two additional MQTTX connections named `Sensor 1` and `Sensor 2`. Connect both to the same broker, with the same username as `Simple Demo`.
 
 ![image.png](https://assets.emqx.com/images/2610e40207f719f25c6632cea8371314.png)
 
@@ -297,10 +299,19 @@ pip install paho-mqtt
 The following example connects to the public broker over TCP and publishes a message:
 
 ```python
+import os
+import secrets
+
 import paho.mqtt.client as mqtt
+
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+username = os.environ.get("MQTT_USERNAME") or f"emqx-{secrets.token_hex(8)}"
+print(f"Username: {username}")
 
 # Initialize client and connect
 client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="Python_Client_Demo")
+client.username_pw_set(username)
 client.connect("broker.emqx.io", 1883, 60)
 
 # Publish a test payload
@@ -308,6 +319,8 @@ client.publish("sensor/1/temperature", '{"msg": "17.2"}')
 print("Message published successfully!")
 
 ```
+
+The example prints its username when it starts. To receive its message in the `Simple Demo` connection, save the code as `publish.py` and run it with the username you set in MQTTX: `MQTT_USERNAME=<your-username> python3 publish.py`.
 
 This is a minimal demonstration, not a production-ready client. It assumes the broker is reachable and does not implement authentication, TLS, application-level validation, or automatic reconnection.
 

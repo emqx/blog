@@ -119,13 +119,15 @@ To better demonstrate the effect of shared subscriptions, we will use the [MQTTX
 Start three terminal windows and use the following commands to create three clients connected to the [Free Public MQTT Broker](https://www.emqx.com/en/mqtt/public-mqtt5-broker) and subscribe to the topics `$share/consumer1/sport/+`, `$share/consumer1/sport/+` and `$share/consumer2/sport/+`, respectively:
 
 ```
-mqttx sub -h 'broker.emqx.io' --topic '$share/consumer1/sport/+'
+mqttx sub -h 'broker.emqx.io' -u '<your-username>' --topic '$share/consumer1/sport/+'
 ```
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 Then start a new terminal window and use the following command to publish 6 messages to the topic `sport/tennis`. Here we use the `--multiline` option to send multiple messages each time we hit enter:
 
 ```
-mqttx pub -h 'broker.emqx.io' --topic sport/tennis -s --stdin --multiline
+mqttx pub -h 'broker.emqx.io' -u '<your-username>' --topic sport/tennis -s --stdin --multiline
 ```
 
 The default load balancing strategy for shared subscriptions in EMQX is **Round Robin**, so we will see the two subscribers within the `consumer1` group alternately receiving the messages we publish, while there is only one subscriber in the shared subscription group `consumer2`, so it will receive all the messages:

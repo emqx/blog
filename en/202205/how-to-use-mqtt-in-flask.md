@@ -54,6 +54,8 @@ We will adopt the [Free public MQTT broker](https://www.emqx.com/en/mqtt/public-
 Import the Flask library and Flask-MQTT extension, and create the Flask application.
 
 ```
+import secrets
+
 from flask import Flask, request, jsonify
 from flask_mqtt import Mqtt
 
@@ -65,7 +67,10 @@ app = Flask(__name__)
 ```
 app.config['MQTT_BROKER_URL'] = 'broker.emqx.io'
 app.config['MQTT_BROKER_PORT'] = 1883
-app.config['MQTT_USERNAME'] = ''  # Set this item when you need to verify username and password
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+app.config['MQTT_USERNAME'] = f'emqx-{secrets.token_hex(8)}'
+print(f"Username: {app.config['MQTT_USERNAME']}")
 app.config['MQTT_PASSWORD'] = ''  # Set this item when you need to verify username and password
 app.config['MQTT_KEEPALIVE'] = 5  # Set KeepAlive time in seconds
 app.config['MQTT_TLS_ENABLED'] = False  # If your server supports TLS, set it True
@@ -133,7 +138,7 @@ Now, we use the [MQTT client - MQTTX](https://mqttx.app) to connect, subscribe, 
 
 ### Receive message
 
-1. Create a connection in MQTTX and connect to the [MQTT server](https://www.emqx.com/en/blog/the-ultimate-guide-to-mqtt-broker-comparison).
+1. Create a connection in MQTTX and connect to the [MQTT server](https://www.emqx.com/en/blog/the-ultimate-guide-to-mqtt-broker-comparison). The Flask application prints its username when it starts. Enter the same username in the MQTTX connection settings, so that MQTTX and the application share one topic space on broker.emqx.io.
 
    ![MQTTX new connection](https://assets.emqx.com/images/0813905d4d732565476cdbf5275a65e2.png)
 
@@ -164,6 +169,8 @@ Now, we use the [MQTT client - MQTTX](https://mqttx.app) to connect, subscribe, 
 ### Complete code
 
 ```
+import secrets
+
 from flask import Flask, request, jsonify
 from flask_mqtt import Mqtt
 
@@ -171,7 +178,10 @@ app = Flask(__name__)
 
 app.config['MQTT_BROKER_URL'] = 'broker.emqx.io'
 app.config['MQTT_BROKER_PORT'] = 1883
-app.config['MQTT_USERNAME'] = ''  # Set this item when you need to verify username and password
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+app.config['MQTT_USERNAME'] = f'emqx-{secrets.token_hex(8)}'
+print(f"Username: {app.config['MQTT_USERNAME']}")
 app.config['MQTT_PASSWORD'] = ''  # Set this item when you need to verify username and password
 app.config['MQTT_KEEPALIVE'] = 5  # Set KeepAlive time in seconds
 app.config['MQTT_TLS_ENABLED'] = False  # If your broker supports TLS, set it True

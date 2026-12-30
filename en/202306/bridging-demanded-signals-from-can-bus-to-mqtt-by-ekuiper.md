@@ -121,6 +121,7 @@ For example, in the below rules, each parsed CAN frame signal will be bridged to
     {
       "mqtt": {
         "server": "tcp://broker.emqx.io:1883",
+        "username": "<your-username>",
         "topic": "can/{{.canId}}",
         "sendSingle": true
       }
@@ -128,6 +129,8 @@ For example, in the below rules, each parsed CAN frame signal will be bridged to
   ]
 }
 ```
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 eKuiper allows multiple rules to deal with a single stream. So users can create as many rules as needed to bridge all kinds of CAN bus data to MQTT with organized topics.
 

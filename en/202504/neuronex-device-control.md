@@ -43,7 +43,7 @@ Configure the ModbusTCP southbound driver **modbus1** in NeuronEX, with group na
 
 **2) Configure Northbound MQTT Plugin**
 
-Create a new northbound MQTT plugin in NeuronEX. In the plugin configuration, you can use the default **Write Request Topic** `/neuron/HgihrB/write/req` and **Write Response Topic** `/neuron/HgihrB/write/resp` to receive MQTT control commands, as shown below. In this example, we use EMQ's public MQTT server `broker.emqx.io` as the MQTT Broker.
+Create a new northbound MQTT plugin in NeuronEX. In the plugin configuration, you can use the default **Write Request Topic** `/neuron/HgihrB/write/req` and **Write Response Topic** `/neuron/HgihrB/write/resp` to receive MQTT control commands, as shown below. In this example, we use EMQ's public MQTT server `broker.emqx.io` as the MQTT Broker. Set **Username** to a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 ![image.png](https://assets.emqx.com/images/686f3bdf45807b66da065f27f8899ef0.png)
 
@@ -53,7 +53,7 @@ There is no need to deploy or configure EMQX separately since we are using EMQ's
 
 **4) MQTTX Configuration**
 
-Add a new connection in MQTTX to connect to the public MQTT server `broker.emqx.io`.
+Add a new connection in MQTTX to connect to the public MQTT server `broker.emqx.io`, with the same **Username** as in the NeuronEX MQTT plugin.
 
 ![image.png](https://assets.emqx.com/images/332a997a57a0fd72507abd2369c913cd.png)
 
