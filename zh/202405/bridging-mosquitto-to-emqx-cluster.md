@@ -76,7 +76,7 @@ connection emqx1
 address broker.emqx.io:1883
 bridge_protocol_version mqttv50
 remote_clientid emqx_c_5f9072a9
-remote_username emqx_u_5f9072a9
+remote_username <your-username>
 remote_password public
 topic sensor/# out 1  sen-local/ sen-remote/
 topic control/# in 1 cmd-local/ cmd-remote/
@@ -117,8 +117,10 @@ remote_clientid emqx_c_5f9072a9
 #### 配置远端节点用户名
 
 ```
-remote_username emqx_u_5f9072a9
+remote_username <your-username>
 ```
+
+请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 
 #### 配置远端节点密码
 
@@ -176,10 +178,10 @@ $ mosquitto -c mosquitto.conf
 
 两个 MQTT 客户端，分别连接本地(`127.0.0.1:1883`)的 Mosquitto 服务，和云端(`broker.emqx.io:1883`)的 EMQX 集群。
 
-客户端 `suber` 在远程 EMQX 上订阅 `sen-remote/sensor/#`主题，等待接收 Mosquitto 桥接上报的数据：
+订阅客户端在远程 EMQX 上订阅 `sen-remote/sensor/#`主题，等待接收 Mosquitto 桥接上报的数据。该客户端需使用与桥接配置中 `remote_username` 相同的用户名：
 
 ```shell
-$ mqttx-cli sub -u 'suber' -t 'sen-remote/sensor/#' -h broker.emqx.io -p 1883  
+$ mqttx-cli sub -u '<your-username>' -t 'sen-remote/sensor/#' -h broker.emqx.io -p 1883  
 [3/29/2024] [5:02:30 PM] › …  Connecting...
 [3/29/2024] [5:02:34 PM] › ✔  Connected
 [3/29/2024] [5:02:34 PM] › …  Subscribing to sen-remote/sensor/#...
@@ -219,7 +221,7 @@ $ mqttx-cli sub -u 'suber' -t 'cmd-local/control/#' -h 127.0.0.1 -p 1883
 在远程 EMQX 的 `cmd-remote/control/cmd` 主题上发布消息，消息将在 EMQX 集群中传递，同时桥接到 Mosquitto 本地：
 
 ```shell
-$ mqttx-cli pub -t "cmd-remote/control/cmd" -m '{"cmd": "refresh"}' -q 1 -h broker.emqx.io -p 1883
+$ mqttx-cli pub -u '<your-username>' -t "cmd-remote/control/cmd" -m '{"cmd": "refresh"}' -q 1 -h broker.emqx.io -p 1883
 [3/29/2024] [5:03:45 PM] › …  Connecting...
 [3/29/2024] [5:03:45 PM] › ✔  Connected
 [3/29/2024] [5:03:45 PM] › …  Message publishing...

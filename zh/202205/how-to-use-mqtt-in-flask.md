@@ -34,6 +34,8 @@ pip3 install flask-mqtt
 导入 Flask 库以及 Flask-MQTT 扩展，并创建 Flask 应用
 
 ```
+import secrets
+
 from flask import Flask, request, jsonify
 from flask_mqtt import Mqtt
 
@@ -45,7 +47,10 @@ app = Flask(__name__)
 ```
 app.config['MQTT_BROKER_URL'] = 'broker.emqx.io'
 app.config['MQTT_BROKER_PORT'] = 1883
-app.config['MQTT_USERNAME'] = ''  # 当你需要验证用户名和密码时，请设置该项
+# broker.emqx.io 为每个用户名提供独立的主题空间。
+# 所有需要互相收发消息的客户端都要使用这个用户名。
+app.config['MQTT_USERNAME'] = f'emqx-{secrets.token_hex(8)}'
+print(f"Username: {app.config['MQTT_USERNAME']}")
 app.config['MQTT_PASSWORD'] = ''  # 当你需要验证用户名和密码时，请设置该项
 app.config['MQTT_KEEPALIVE'] = 5  # 设置心跳时间，单位为秒
 app.config['MQTT_TLS_ENABLED'] = False  # 如果你的服务器支持 TLS，请设置为 True
@@ -113,7 +118,7 @@ if __name__ == '__main__':
 
 ### 测试消息接收
 
-1. 在 MQTTX 中创建链接并连接到服务器。
+1. 在 MQTTX 中创建链接并连接到服务器。Flask 应用启动时会打印它使用的用户名。请在 MQTTX 的连接设置中填写同一个用户名，这样 MQTTX 和 Flask 应用才会处于 broker.emqx.io 上的同一个主题空间。
 
    ![MQTTX 中创建链接](https://assets.emqx.com/images/0813905d4d732565476cdbf5275a65e2.png)
 
@@ -144,6 +149,8 @@ if __name__ == '__main__':
 ### 完整代码
 
 ```
+import secrets
+
 from flask import Flask, request, jsonify
 from flask_mqtt import Mqtt
 
@@ -151,7 +158,10 @@ app = Flask(__name__)
 
 app.config['MQTT_BROKER_URL'] = 'broker.emqx.io'
 app.config['MQTT_BROKER_PORT'] = 1883
-app.config['MQTT_USERNAME'] = ''  # 当你需要验证用户名和密码时，请设置该项
+# broker.emqx.io 为每个用户名提供独立的主题空间。
+# 所有需要互相收发消息的客户端都要使用这个用户名。
+app.config['MQTT_USERNAME'] = f'emqx-{secrets.token_hex(8)}'
+print(f"Username: {app.config['MQTT_USERNAME']}")
 app.config['MQTT_PASSWORD'] = ''  # 当你需要验证用户名和密码时，请设置该项
 app.config['MQTT_KEEPALIVE'] = 5  # 设置心跳时间，单位为秒
 app.config['MQTT_TLS_ENABLED'] = False  # 如果你的服务器支持 TLS，请设置为 True

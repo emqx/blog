@@ -119,6 +119,7 @@ SELECT CHANGED_COLS(EngineSpeed, DriverRequestTorqueStatus) FROM canDemo
   {
      "mqtt": {
        "server": "tcp://broker.emqx.io:1883",
+       "username": "<your-username>",
        "topic": "can/{{.canId}}",
        "sendSingle": true
     }
@@ -126,6 +127,8 @@ SELECT CHANGED_COLS(EngineSpeed, DriverRequestTorqueStatus) FROM canDemo
 ]
 }
 ```
+
+请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 
 eKuiper 允许多个规则处理同一个流。因此，用户可以根据需要创建多个规则，将 CAN Bus 数据桥接到不同的 MQTT 主题。
 

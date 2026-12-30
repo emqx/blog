@@ -62,10 +62,15 @@ import 'package:mqtt_client/mqtt_client.dart';
 要建立 MQTT 连接，需要设置连接地址、端口和客户端 ID。此外，我们还可以设置用户名、密码、keep alive 等参数。
 
 ```dart
+// broker.emqx.io 为每个用户名提供独立的主题空间。
+// 所有需要互相收发消息的客户端都要使用这个用户名。
+final random = Random.secure();
+final username = 'emqx-${List.generate(8, (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0')).join()}';
+print('Username: $username');
 MqttServerClient client = MqttServerClient.withPort('broker.emqx.io', 'flutter_client', 1883);
 client.keepAlivePeriod = 60;
 final connMessage = MqttConnectMessage()
-    .authenticateAs('username', 'password')
+    .authenticateAs(username, 'password')
     .withWillTopic('willtopic')
     .withWillMessage('Will message')
     .startClean()
@@ -80,7 +85,7 @@ MqttServerClient client = MqttServerClient.withPort('ws://broker.emqx.io', 'flut
 client.useWebSocket = true;
 client.keepAlivePeriod = 60;
 final connMessage = MqttConnectMessage()
-    .authenticateAs('username', 'password')
+    .authenticateAs(username, 'password')
     .withWillTopic('willtopic')
     .withWillMessage('Will message')
     .startClean()
@@ -205,6 +210,8 @@ client.updates!.listen((List<MqttReceivedMessage<MqttMessage?>>? c) {
 ### 完整代码
 
 ```dart
+import 'dart:math';
+
 import 'package:mqtt_client/mqtt_client.dart';
 import 'package:mqtt_client/mqtt_server_client.dart';
 
@@ -227,8 +234,13 @@ Future<MqttClient> connect() async {
 //  client.secure = true;
 //  client.securityContext = context;
 
+  // broker.emqx.io 为每个用户名提供独立的主题空间。
+  // 所有需要互相收发消息的客户端都要使用这个用户名。
+  final random = Random.secure();
+  final username = 'emqx-${List.generate(8, (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0')).join()}';
+  print('Username: $username');
   final connMess = MqttConnectMessage()
-      .authenticateAs("username", "password")
+      .authenticateAs(username, "password")
       .withWillTopic('willtopic')
       .withWillMessage('My Will message')
       .startClean() // Non persistent session for testing
@@ -299,6 +311,8 @@ void pong() {
 ![应用界面](https://assets.emqx.com/images/a450f294fee8b678abbaee592be403c7.png)
 
 使用 MQTTX 作为另一个客户端来发送和接收消息：
+
+应用在连接时会在调试控制台中打印它使用的用户名。请在 MQTTX 的连接设置中填写同一个用户名，这样 MQTTX 和应用才会处于 broker.emqx.io 上的同一个主题空间。
 
 ![MQTTX](https://assets.emqx.com/images/8ecc0746d065af953aef92fcc3ecf07a.png)
 

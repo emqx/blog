@@ -77,7 +77,7 @@ docker run -it -p 1880:1880 --name mynodered nodered/node-red
 
 1.1. **添加 MQTT-in 节点**：从调色板中拖拽 `mqtt-in` 节点到中央画布，然后双击该节点打开配置页面。
 
-1.2. **配置 MQTT Broker**：点击 `Server` 旁的编辑按钮，添加新的 MQTT Broker，输入 Broker 地址 `broker.emqx.io` 及其他连接详细信息，然后点击 `Add` 以保存 Broker 配置。
+1.2. **配置 MQTT Broker**：点击 `Server` 旁的编辑按钮，添加新的 MQTT Broker，输入 Broker 地址 `broker.emqx.io` 及其他连接详细信息。在 `Security` 标签页中，将 `Username` 设置为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。然后点击 `Add` 以保存 Broker 配置。
 
 ![Configure MQTT Broker](https://assets.emqx.com/images/f8fa66022aa1f0491b177e84a4245b07.png)
 
@@ -103,7 +103,7 @@ docker run -it -p 1880:1880 --name mynodered nodered/node-red
 
 3.2. **验证连接**：部署后，您应在每个节点下看到 `connected` 状态，表明已成功连接到 MQTT Broker。
 
-3.3. **使用 MQTTX 客户端测试**：使用 [MQTTX](https://mqttx.app/zh) 作为您的 [MQTT 客户端](https://www.emqx.com/zh/blog/mqtt-client-tools)进行测试。向 `test/node_red/in` 主题发布消息，并订阅 `test/node_red/out` 主题，以验证消息接收情况。
+3.3. **使用 MQTTX 客户端测试**：使用 [MQTTX](https://mqttx.app/zh) 作为您的 [MQTT 客户端](https://www.emqx.com/zh/blog/mqtt-client-tools)进行测试。向 `test/node_red/in` 主题发布消息，并订阅 `test/node_red/out` 主题，以验证消息接收情况。MQTTX 连接需使用与 Node-RED Broker 配置相同的用户名。
 
 ![Test with MQTTX Client](https://assets.emqx.com/images/ea54db1af038429058dce11a315e6410.png)
 

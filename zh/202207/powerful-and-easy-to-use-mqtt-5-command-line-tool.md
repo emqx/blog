@@ -106,15 +106,17 @@ $ mqttx -V
 **订阅**
 
 ```
-mqttx sub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883
+mqttx sub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883 -u '<your-username>'
 ```
+
+请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 
 在完成订阅后，我们再新建一个终端窗口，编辑一条发布到刚才订阅的主题的消息的命令。
 
 **发布**
 
 ```
-mqttx pub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883 -m 'hello from MQTTX CLI!'
+mqttx pub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883 -u '<your-username>' -m 'hello from MQTTX CLI!'
 ```
 
 此时我们可以在订阅主题命令的窗口内，看到一条刚才发布过来的消息。
@@ -126,12 +128,12 @@ mqttx pub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883 -m 'hello from MQTTX CLI!'
 MQTTX CLI 还支持一个 `pub` 命令可以发布多条消息的功能，只需要在编辑是在命令中添加一个  `-M` 参数和 `-s` 参数，每次输入完成后换行即可。
 
 ```
-mqttx pub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883 -s -M
+mqttx pub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883 -u '<your-username>' -s -M
 ```
 
 ![MQTT CLI](https://assets.emqx.com/images/549a31f8b062f099c0eac8c0c6047f35.png)
 
-最后，我们再通过使用 MQTTX 的桌面客户端来和 MQTTX CLI 来连接到同一个 MQTT 服务，来测试和验证 MQTTX CLI 的功能，我们使用 MQTTX CLI 发布一条消息，通过 MQTTX 桌面客户端来接收，再反向使用 MQTTX 桌面客户端来发送一条消息到 MQTTX CLI。此时，我们可以看到两边都收到了各自收发的消息。
+最后，我们再通过使用 MQTTX 的桌面客户端来和 MQTTX CLI 以同一个用户名连接到同一个 MQTT 服务，来测试和验证 MQTTX CLI 的功能，我们使用 MQTTX CLI 发布一条消息，通过 MQTTX 桌面客户端来接收，再反向使用 MQTTX 桌面客户端来发送一条消息到 MQTTX CLI。此时，我们可以看到两边都收到了各自收发的消息。
 
 ![MQTT 桌面客户端](https://assets.emqx.com/images/e8712613d23e472e642949c639d471ac.png)
 

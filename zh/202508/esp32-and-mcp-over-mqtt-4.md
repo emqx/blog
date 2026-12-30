@@ -359,8 +359,15 @@ pip install fastapi uvicorn httpx lameenc numpy openai pydantic
    const char *password = "your-wifi-password";
    // MQTT 配置
    const char *mqtt_broker = "broker.emqx.io";
-   const char *mqtt_username = "emqx";
+   char mqtt_username[22];  // 在 setup() 中生成
    const char *mqtt_password = "public";
+
+   // 在 setup() 中，WiFi 连接成功后：
+   // broker.emqx.io 为每个用户名提供独立的主题空间。
+   // 所有需要互相收发消息的客户端都要使用这个用户名。
+   snprintf(mqtt_username, sizeof(mqtt_username), "emqx-%08lx%08lx",
+            (unsigned long)esp_random(), (unsigned long)esp_random());
+   Serial.printf("Username: %s\n", mqtt_username);
    ```
 
 4. **Python 服务配置**

@@ -68,9 +68,15 @@ MQTT 是一种专为资源受限的环境设计的轻量级发布-订阅消息�
 // 可以选择使用 CDN 或 ES 模块导入方式。
 // 更多信息和选择，请访问：https://github.com/mqttjs/MQTT.js
 const mqtt = require('mqtt');
+const crypto = require('crypto');
+
+// broker.emqx.io 为每个用户名提供独立的主题空间。
+// 所有需要互相收发消息的客户端都要使用这个用户名。
+const username = `emqx-${crypto.randomBytes(8).toString('hex')}`;
+console.log(`Username: ${username}`);
 
 // 连接至 EMQ X 公共 MQTT Broker
-const client = mqtt.connect('mqtt://broker.emqx.io');
+const client = mqtt.connect('mqtt://broker.emqx.io', { username });
 
 // 成功连接后，发布消息以开启灯光
 client.on('connect', () => {

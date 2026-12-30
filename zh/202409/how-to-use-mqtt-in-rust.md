@@ -90,6 +90,8 @@ Websocket 端口：8083
 
    ```rust
    use rumqttc::{Client, LastWill, MqttOptions, QoS};
+   use std::collections::hash_map::RandomState;
+   use std::hash::{BuildHasher, Hasher};
    use std::thread;
    use std::time::Duration;
    
@@ -105,6 +107,11 @@ Websocket 端口：8083
    
        // 设置 MQTT 连接选项和遗嘱消息
        let mut mqttoptions = MqttOptions::new("test-1", "broker.emqx.io", 1883);
+       // broker.emqx.io 为每个用户名提供独立的主题空间。
+       // 所有需要互相收发消息的客户端都要使用这个用户名。
+       let username = format!("emqx-{:016x}", RandomState::new().build_hasher().finish());
+       println!("Username: {username}");
+       mqttoptions.set_credentials(username, "");
        let will = LastWill::new("hello/world", "good bye", QoS::AtMostOnce, false);
        mqttoptions
            .set_keep_alive(Duration::from_secs(5))
@@ -162,6 +169,7 @@ Websocket 端口：8083
 
    ```shell
    $ ./target/debug/syncpubsub
+   Username: emqx-3f9c2a7b1d4e6f80
    0. Notification = Incoming(ConnAck(ConnAck { session_present: false, code: Success }))
    1. Notification = Outgoing(Subscribe(1))
    2. Notification = Outgoing(Publish(2))
@@ -204,7 +212,9 @@ Websocket 端口：8083
    use tokio::{task, time};
    
    use rumqttc::{AsyncClient, MqttOptions, QoS};
+   use std::collections::hash_map::RandomState;
    use std::error::Error;
+   use std::hash::{BuildHasher, Hasher};
    use std::time::Duration;
    
    /*
@@ -225,6 +235,11 @@ Websocket 端口：8083
    
        // 设置 MQTT 连接选项
        let mut mqttoptions = MqttOptions::new("test-1", "broker.emqx.io", 1883);
+       // broker.emqx.io 为每个用户名提供独立的主题空间。
+       // 所有需要互相收发消息的客户端都要使用这个用户名。
+       let username = format!("emqx-{:016x}", RandomState::new().build_hasher().finish());
+       println!("Username: {username}");
+       mqttoptions.set_credentials(username, "");
        mqttoptions.set_keep_alive(Duration::from_secs(5));
    
        // 创建异步 MQTT 客户端和事件循环
@@ -298,6 +313,7 @@ Websocket 端口：8083
 
    ```shell
    $ ./target/debug/asyncpubsub
+   Username: emqx-3f9c2a7b1d4e6f80
    Event = Incoming(ConnAck(ConnAck { session_present: false, code: Success }))
    Event = Outgoing(Subscribe(1))
    Event = Outgoing(Publish(2))

@@ -62,11 +62,18 @@ npm install mqtt --save
 ```javascript
 const clientId = 'mqttjs_' + Math.random().toString(16).substr(2, 8)
 
+// broker.emqx.io 为每个用户名提供独立的主题空间。
+// 所有需要互相收发消息的客户端都要使用这个用户名。
+const username =
+  'emqx-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('')
+console.log(`Username: ${username}`)
+
 const host = 'ws://broker.emqx.io:8083/mqtt'
 
 const options = {
   keepalive: 60,
   clientId: clientId,
+  username: username,
   protocolId: 'MQTT',
   protocolVersion: 4,
   clean: true,

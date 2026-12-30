@@ -125,6 +125,8 @@
 
 ![MQTTX](https://assets.emqx.com/images/4db1f688f079ff7916b29fa4908aeff8.png)
 
+请将 **Username**（用户名）设置为一个唯一且难以猜测的值（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
+
 新建一个客户端连接，同样连接到公共 [MQTT 服务器](https://www.emqx.com/zh/blog/the-ultimate-guide-to-mqtt-broker-comparison)，然后订阅主题 `mqttx_c7f95fdf/status` 以接收遗嘱消息：
 
 ![新建一个客户端连接](https://assets.emqx.com/images/82410c0b7fae8b66fd1575d014aface7.png)
@@ -144,19 +146,21 @@
 首先，在第一个终端窗口中发起连接，并订阅遗嘱主题：
 
 ```
-$ client_id="mqttx_"`date | sha256sum | base64 | head -c 8` $ echo ${client_id} mqttx_YzFjZmVj $ mqttx sub -h broker.emqx.io --topic ${client_id}"/status" …  Connecting... ✔  Connected …  Subscribing to mqttx_YzFjZmVj/status... ✔  Subscribed to mqttx_YzFjZmVj/status
+$ client_id="mqttx_"`date | sha256sum | base64 | head -c 8` $ echo ${client_id} mqttx_YzFjZmVj $ mqttx sub -h broker.emqx.io -u '<your-username>' --topic ${client_id}"/status" …  Connecting... ✔  Connected …  Subscribing to mqttx_YzFjZmVj/status... ✔  Subscribed to mqttx_YzFjZmVj/status
 ```
+
+请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 
 然后在第二个终端窗口中建立一个指定了遗嘱消息的客户端连接，并将 Will Delay Interval 设置为 10 秒，Session Expiry Interval 则设置为 300 秒。连接成功后输入 Ctrl+C 退出，这会让客户端不发送 DISCONNECT 报文直接断开网络连接：
 
 ```
-$ client_id="mqttx_YzFjZmVj" $ mqttx conn -h broker.emqx.io --client-id ${client_id} --will-topic ${client_id}"/status" --will-message "offline" --will-delay-interval 10 --session-expiry-interval 300 …  Connecting... ✔  Connected ^C
+$ client_id="mqttx_YzFjZmVj" $ mqttx conn -h broker.emqx.io -u '<your-username>' --client-id ${client_id} --will-topic ${client_id}"/status" --will-message "offline" --will-delay-interval 10 --session-expiry-interval 300 …  Connecting... ✔  Connected ^C
 ```
 
 在 10 秒内运行以下命令重连：
 
 ```
-$ mqttx conn -h broker.emqx.io --client-id ${client_id} --no-clean --session-expiry-interval 300
+$ mqttx conn -h broker.emqx.io -u '<your-username>' --client-id ${client_id} --no-clean --session-expiry-interval 300
 ```
 
 第一个终端窗口中的订阅端将不会收到遗嘱消息。

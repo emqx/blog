@@ -53,6 +53,8 @@ MQTTX Web 同样使用了图形化页面，采用聊天界面形式来帮助您�
 
 点击页面中的的 **New Connection** 按钮，在页面里输入连接信息，点击右上角即可快速创建并连接到 MQTT 服务。
 
+请将 **Username** 设置为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
+
 ![MQTTX Web 创建连接](https://assets.emqx.com/images/14e2b3c420562d0075007ca874400fe1.png)
 
 ### 订阅管理
@@ -69,7 +71,7 @@ MQTTX Web 同样使用了图形化页面，采用聊天界面形式来帮助您�
 
 订阅主题所收到的消息将会显示在消息列表的左侧，可点击右上角的消息类型切换按钮只显示已接收或是已发送的消息。
 
-最后，我们再通过使用 MQTTX 的桌面客户端来和 MQTTX Web 连接到同一个 MQTT 服务，以测试和验证 MQTTX Web 的功能。首先使用 MQTTX Web 发布一条消息，通过 MQTTX 桌面客户端来接收，再反向使用 MQTTX 桌面客户端发送一条消息到 MQTTX Web。此时，我们可以看到两边都收到了各自收发的消息。
+最后，我们再通过使用 MQTTX 的桌面客户端来和 MQTTX Web 以同一个用户名连接到同一个 MQTT 服务，以测试和验证 MQTTX Web 的功能。首先使用 MQTTX Web 发布一条消息，通过 MQTTX 桌面客户端来接收，再反向使用 MQTTX 桌面客户端发送一条消息到 MQTTX Web。此时，我们可以看到两边都收到了各自收发的消息。
 
 ![MQTTX Web 消息收发](https://assets.emqx.com/images/57c69f0233d017a8cb2e82194f94116c.png)
 

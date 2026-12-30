@@ -13,7 +13,7 @@ LF Edge [eKuiper](https://ekuiper.org/zh) 是适合部署于资源受限的边�
 开始动手操作之前，需要准备以下环境：
 
 - [MQTT 服务器](https://www.emqx.com/zh/mqtt/public-mqtt5-broker)用于数据传输。
-   本教程使用位于 `tcp://broker.emqx.io:1883` 的 MQTT 服务器， `broker.emqx.io` 是一个由 [EMQX Cloud](https://www.emqx.com/zh/cloud) 提供的公共 MQTT 服务器。若本地运行 eKuiper，需要更改 `etc/mqtt_source.yaml`，配置项 server 改为"tcp://broker.emqx.io:1883"；若使用 docker 启动，应设置环境变量 MQTT_SOURCE__DEFAULT__SERVER="tcp://broker.emqx.io:1883"。
+   本教程使用位于 `tcp://broker.emqx.io:1883` 的 MQTT 服务器， `broker.emqx.io` 是一个由 [EMQX Cloud](https://www.emqx.com/zh/cloud) 提供的公共 MQTT 服务器。若本地运行 eKuiper，需要更改 `etc/mqtt_source.yaml`，配置项 server 改为"tcp://broker.emqx.io:1883"，配置项 username 改为 `<your-username>`；若使用 docker 启动，应设置环境变量 MQTT_SOURCE__DEFAULT__SERVER="tcp://broker.emqx.io:1883" 和 MQTT_SOURCE__DEFAULT__USERNAME="<your-username>"。请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 - 为了方便观察运行结果，我们需要安装一个 [MQTT 客户端](https://www.emqx.com/zh/blog/mqtt-client-tools)，例如 [MQTTX](https://mqttx.app/zh) 。
 
 ## 模式注册（Schema Registry）
@@ -62,6 +62,7 @@ message Book {
       "actions": [{
         "mqtt": {
           "server": "tcp://broker.emqx.io:1883",
+          "username": "<your-username>",
           "topic": "result/protobuf",
           "sendSingle": true
         }
@@ -73,7 +74,7 @@ message Book {
 
 4. 发送数据并查看结果：我们将使用 MQTTX 发送 Protobuf 编码后的二进制数据到 `protoDemo` 主题中，观察收到的结果是否是解码后的正确数据。
 
-   1. 打开 MQTTX，连接到云端 `tcp://broker.emqx.io:1883`。
+   1. 打开 MQTTX，连接到云端 `tcp://broker.emqx.io:1883`，用户名填写与 eKuiper 配置中相同的用户名。
 
    2. 订阅主题上文规则发送结果的主题 `result/protobuf`，便于观察结果。
 
@@ -99,7 +100,7 @@ message Book {
 
    1. 点击新建规则，输入自定义的 Rule ID 和名称，输入 SQL `SELECT * FROM demo`。
 
-   2. 点击动作右边的新建按钮，配置 MQTT 动作。其中，MQTT 服务器地址配置为云端 broker 地址，MQTT 主题为 `result/protobufOut`；数据按条发送配置为 true，确保收到的为单条数据以匹配格式配置；流格式配置为 `protobuf`，模式名称为第一节注册的 `schema1`，模式消息为 `Book`。该规则将读取 JSON 数据，然后按照 Book 的格式编码成二进制数据发往 `result/protobufOut` 主题。点击提交，完成动作配置。
+   2. 点击动作右边的新建按钮，配置 MQTT 动作。其中，MQTT 服务器地址配置为云端 broker 地址，用户名配置为同一个用户名，MQTT 主题为 `result/protobufOut`；数据按条发送配置为 true，确保收到的为单条数据以匹配格式配置；流格式配置为 `protobuf`，模式名称为第一节注册的 `schema1`，模式消息为 `Book`。该规则将读取 JSON 数据，然后按照 Book 的格式编码成二进制数据发往 `result/protobufOut` 主题。点击提交，完成动作配置。
 
        ![配置 MQTT 动作](https://assets.emqx.com/images/b63d361c197770c495d3588b5832e7a4.png)
 

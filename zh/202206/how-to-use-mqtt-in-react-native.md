@@ -48,6 +48,11 @@ const options = {
   path: '/testTopic',
   id: 'id_' + parseInt(Math.random()*100000)
 };
+// broker.emqx.io 为每个用户名提供独立的主题空间。
+// 所有需要互相收发消息的客户端都要使用这个用户名。
+const username =
+  'emqx-' + Array.from({ length: 16 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+console.log(`Username: ${username}`);
 client = new Paho.MQTT.Client(options.host, options.port, options.path);
 ```
 
@@ -60,6 +65,7 @@ client = new Paho.MQTT.Client(options.host, options.port, options.path);
       () => {
         client.connect({
           onSuccess: this.onConnect,
+          userName: username,
           useSSL: false,
           timeout: 3,
           onFailure: this.onFailure
@@ -118,7 +124,7 @@ npx react-native run-ios
 
 ## MQTT 连接测试
 
-这里使用 [MQTT 5.0 客户端工具 - MQTTX](https://mqttx.app/zh) 进行相关测试，创建一个名为 react-native-demo 的连接，所有配置项均使用默认值，点击连接按钮，连接成功后添加一个主题名称为 testTopic 的订阅，显示如下：
+这里使用 [MQTT 5.0 客户端工具 - MQTTX](https://mqttx.app/zh) 进行相关测试，创建一个名为 react-native-demo 的连接，将 **Username** 设置为应用启动时在控制台打印的用户名，这样 MQTTX 和应用才会处于 broker.emqx.io 上的同一个主题空间，其他配置项均使用默认值，点击连接按钮，连接成功后添加一个主题名称为 testTopic 的订阅，显示如下：
 
 ![MQTT 5.0 客户端工具 - MQTTX](https://assets.emqx.com/images/f4b8a59a025f95cf712c26e9482419d3.png)
 

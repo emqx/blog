@@ -136,7 +136,7 @@ EMQX 是一个可以「无限连接、任意集成、随处运行」的大规模
 
  
 
-我们在 `Name` 中输入 `Simple Demo`，然后点击右上角的 `Connect` 按钮，建立一个 MQTT 连接。如下图所示，表示连接成功。
+我们在 `Name` 中输入 `Simple Demo`，在 `Username` 中输入一个唯一且难以猜测的用户名（例如一串较长的随机字符），然后点击右上角的 `Connect` 按钮，建立一个 MQTT 连接。如下图所示，表示连接成功。
 
 ![MQTT 连接成功](https://assets.emqx.com/images/9583db03a552b24980cf49005e3dc668.png)
 
@@ -162,7 +162,7 @@ EMQX 是一个可以「无限连接、任意集成、随处运行」的大规模
 
 ### 发布 MQTT 消息
 
-接下来，我们点击左侧菜单上的 `+` 按钮创建两个连接，分别命名为 `Sensor 1` 和 `Sensor 2`，用来模拟两个温度传感器。
+接下来，我们点击左侧菜单上的 `+` 按钮创建两个连接，分别命名为 `Sensor 1` 和 `Sensor 2`，使用与 `Simple Demo` 相同的用户名（所有需要互相收发消息的客户端都要使用同一个用户名），用来模拟两个温度传感器。
 
 ![创建 MQTT 连接](https://assets.emqx.com/images/0c96ec70a51ecc605bad4972edd77fb1.png)
 

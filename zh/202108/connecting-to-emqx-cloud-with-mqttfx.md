@@ -66,6 +66,8 @@ MQTT.fx 1.0 Major 版本由 Jens Deters 使用[JavaFX](https://en.wikipedia.org/
 选择 Profile Type 为 MQTT Broker。Broker Address 填入 `broker-cn.emqx.io`，Broker Port 填入 `1883`，如下图所示：
 
 > broker-cn.emqx.io 为国内服务器，broker.emqx.io 为国外服务器，读者可自行选择一个进行连接。
+>
+> 连接 broker.emqx.io 时，请在 `User Credentials` 中将 `User Name` 设置为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 
 ![MQTT.fx 连接配置](https://assets.emqx.com/images/987021efd99c587008e00061c5abaabf.png)
 
@@ -126,7 +128,7 @@ function execute(action) {
 
 以 CA 自签名服务为例子，展示如何启用 SSL 协议连接到 EMQX Cloud。
 
-打开设置，和普通连接一样填写好 Broker Address 和 Broker Port（分别为 `broker.emqx.io` 和 `8883`），选择 `SSL/TLS` 项，选择 TLSv1.2 协议，勾选 CA signed server certficate，之后选择应用，如下图所示：
+打开设置，和普通连接一样填写好 Broker Address 和 Broker Port（分别为 `broker.emqx.io` 和 `8883`）以及上文所述的用户名，选择 `SSL/TLS` 项，选择 TLSv1.2 协议，勾选 CA signed server certficate，之后选择应用，如下图所示：
 
 ![MQTT.fx SSL/TLS](https://assets.emqx.com/images/f8f23d25ea6fba54837bea19e1076081.png)
 

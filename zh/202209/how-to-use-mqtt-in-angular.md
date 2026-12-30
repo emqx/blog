@@ -53,6 +53,15 @@ import {
 import { IClientSubscribeOptions } from 'mqtt-browser';
 import { Subscription } from 'rxjs';
 
+// broker.emqx.io 为每个用户名提供独立的主题空间。
+// 所有需要互相收发消息的客户端都要使用这个用户名。
+const username =
+  'emqx-' +
+  Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) =>
+    b.toString(16).padStart(2, '0')
+  ).join('');
+console.log(`Username: ${username}`);
+
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -72,7 +81,7 @@ export class AppComponent {
     reconnectPeriod: 4000, // 重连时间间隔
     // 认证信息
     clientId: 'mqttx_597046f4',
-    username: 'emqx_test',
+    username,
     password: 'emqx_test',
     protocol: 'ws',
     }
@@ -183,6 +192,8 @@ destroyConnection() {
 ![Angular MQTT Demo](https://assets.emqx.com/images/60a0b5943d2c96c1d66a96a68e671d22.png)
 
 使用 [MQTT 5.0 客户端工具 - MQTTX](https://mqttx.app/zh) 作为另一个客户端进行消息收发测试。
+
+应用启动时会打印它使用的用户名。请在 MQTTX 的连接设置中填写同一个用户名，这样 MQTTX 和应用才会处于 broker.emqx.io 上的同一个主题空间。
 
 ![MQTT 5.0 客户端工具](https://assets.emqx.com/images/409493dd7b27f7744a805e286a337329.png)
 

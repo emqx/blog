@@ -179,6 +179,8 @@ const mqttDisconnect = () => {
 
 使用 [MQTT 5.0 客户端工具 - MQTTX](https://mqttx.app/zh) 作为另一个客户端进行消息收发测试。
 
+在应用的连接表单中，将 **Username** 设置为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。请在 MQTTX 的连接设置中也填写这个用户名，这样 MQTTX 和应用才会处于 broker.emqx.io 上的同一个主题空间。
+
 ![reactmqttx.png](https://assets.emqx.com/images/621ba9544ea69f9ee7b24203846d0409.png)
 
 可以看到 MQTTX 可以正常接收来自浏览器端发送的消息，同样，使用 MQTTX 向该主题发送一条消息时，也可以看到浏览器端可以正常接收到该消息。

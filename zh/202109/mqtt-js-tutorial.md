@@ -93,6 +93,12 @@ const url = 'ws://broker.emqx.io:8083/mqtt'
  */
 // const url = 'mqtt://broker.emqx.io:1883'
 
+// broker.emqx.io 为每个用户名提供独立的主题空间。
+// 所有需要互相收发消息的客户端都要使用这个用户名。
+const username =
+  'emqx-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('')
+console.log(`Username: ${username}`)
+
 // 创建客户端实例
 const options = {
   // Clean session
@@ -100,7 +106,7 @@ const options = {
   connectTimeout: 4000,
   // 认证信息
   clientId: 'emqx_test',
-  username: 'emqx_test',
+  username,
   password: 'emqx_test',
 }
 const client = mqtt.connect(url, options)
@@ -130,13 +136,15 @@ client.on('message', function (topic, message) {
 示例连接到 `broker.emqx.io` 并订阅 `testtopic/#` 主题：
 
 ```shell
-mqtt sub -t 'testtopic/#' -h 'broker.emqx.io' -v
+mqtt sub -t 'testtopic/#' -h 'broker.emqx.io' -u '<your-username>' -v
 ```
+
+请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 
 示例连接到 `broker.emqx.io` 并向 `testtopic/hello` 主题发送消息
 
 ```shell
-mqtt pub -t 'testtopic/hello' -h 'broker.emqx.io' -m 'from MQTT.js'
+mqtt pub -t 'testtopic/hello' -h 'broker.emqx.io' -u '<your-username>' -m 'from MQTT.js'
 ```
 
 如需使用功能更加全面的 MQTT 命令行工具，可参考使用 [MQTTX CLI](https://mqttx.app/zh/cli)。
@@ -501,7 +509,7 @@ DEBUG=mqttjs* node index.js
 mqttjs connecting to an MQTT broker... +0ms
 mqttjs:client MqttClient :: options.protocol mqtt +0ms
 mqttjs:client MqttClient :: options.protocolVersion 4 +0ms
-mqttjs:client MqttClient :: options.username emqx_test +1ms
+mqttjs:client MqttClient :: options.username emqx-3f9c2a7b1d4e6f80 +1ms
 mqttjs:client MqttClient :: options.keepalive 60 +0ms
 mqttjs:client MqttClient :: options.reconnectPeriod 1000 +0ms
 mqttjs:client MqttClient :: options.rejectUnauthorized undefined +0ms

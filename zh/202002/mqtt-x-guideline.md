@@ -18,7 +18,10 @@
 Broker 地址: broker.emqx.io
 Broker TCP 端口: 1883
 Broker SSL 端口: 8883
+用户名: <your-username>
 ```
+
+请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 
 - 如果您打算本地部署 MQTT Broker，推荐您 [下载 EMQX](https://github.com/emqx/emqx/releases) 进行安装使用。EMQX 是一款完全开源，高可用低时延的百万级分布式物联网 MQTT 5.0 消息服务器。
 

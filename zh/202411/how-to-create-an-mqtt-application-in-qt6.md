@@ -95,9 +95,16 @@ cd examples/mqtt/simpleclient
 m_client = new QMqttClient(this);
 m_client->setHostname(ui->lineEditHost->text());
 m_client->setPort(static_cast<quint16>(ui->spinBoxPort->value()));
+// broker.emqx.io 为每个用户名提供独立的主题空间。
+// 所有需要互相收发消息的客户端都要使用这个用户名。
+const QString username = QString("emqx-%1").arg(QRandomGenerator::system()->generate64(), 16, 16, QChar('0'));
+m_client->setUsername(username);
+ui->editLog->insertPlainText(u"Username: "_s + username + u'\n');
 ```
 
 我们不设置客户端 ID，系统会自动生成。
+
+官方示例没有设置用户名。我们添加了上面代码的最后几行，并在 `mainwindow.cpp` 开头添加 `#include <QRandomGenerator>`，为客户端生成一个随机用户名。应用启动时会把它输出到日志窗口中。
 
 接下来，我们连接到 [QMqttClient::messageReceived](https://doc.qt.io/qt-6/qmqttclient.html#messageReceived)() 来接收来自代理的所有消息：
 

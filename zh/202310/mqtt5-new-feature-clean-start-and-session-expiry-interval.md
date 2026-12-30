@@ -101,11 +101,13 @@ MQTT 3.1.1 中的会话机制，在灵活性上远不如 5.0。因为 3.1.1 只�
 
    ![MQTTX](https://assets.emqx.com/images/c4468d62187f87ea1948ded7dc9cc6c1.png)
 
-2. 创建一个名为 `sub` 的客户端连接，将 MQTT Version 设置为 5.0，开启 Clean Start，Session Expiry Interval 设置为 300 秒，然后连接到免费的 [公共 MQTT 服务器](https://www.emqx.com/zh/mqtt/public-mqtt5-broker) 并订阅主题 `mqttx_290c747e/test`：
+2. 创建一个名为 `sub` 的客户端连接，将 MQTT Version 设置为 5.0，开启 Clean Start，Session Expiry Interval 设置为 300 秒，Username 设置为 `<your-username>`，然后连接到免费的 [公共 MQTT 服务器](https://www.emqx.com/zh/mqtt/public-mqtt5-broker) 并订阅主题 `mqttx_290c747e/test`：
+
+   请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 
    ![MQTTX 创建客户端](https://assets.emqx.com/images/9c71204115d54271f12cad3ca86e4e30.png)
 
-3. 创建一个名为 `pub` 的客户端连接向主题 `mqttx_290c747e/test` 发布消息，消息内容可以随意设置，我们将看到 `sub` 客户端收到这些消息。这时我们断开 `sub` 客户端的连接，然后继续通过 `pub` 客户端发布消息：
+3. 使用相同的用户名创建一个名为 `pub` 的客户端连接，向主题 `mqttx_290c747e/test` 发布消息，消息内容可以随意设置，我们将看到 `sub` 客户端收到这些消息。这时我们断开 `sub` 客户端的连接，然后继续通过 `pub` 客户端发布消息：
 
    ![创建一个名为 pub 的客户端](https://assets.emqx.com/images/2596d8ca90d3d83e3945a6f87cbbc430.png)
 
@@ -118,7 +120,7 @@ MQTT 3.1.1 中的会话机制，在灵活性上远不如 5.0。因为 3.1.1 只�
 以上就是 MQTT 会话为离线客户端缓存消息的能力。在终端界面，我们还可以使用命令行工具 [MQTTX CLI](https://mqttx.app/zh/cli) 来完成以上操作。我们首先使用以下命令订阅主题，订阅成功后在终端输入 Ctrl+C 断开此客户端连接：
 
 ```
-mqttx sub -h 'broker.emqx.io' --mqtt-version 5 --client-id mqttx_290c747e \
+mqttx sub -h 'broker.emqx.io' -u '<your-username>' --mqtt-version 5 --client-id mqttx_290c747e \
 --session-expiry-interval 300 --topic mqttx_290c747e/test
 …  Connecting...
 ✔  Connected
@@ -130,13 +132,13 @@ mqttx sub -h 'broker.emqx.io' --mqtt-version 5 --client-id mqttx_290c747e \
 然后使用以下命令向主题 `mqttx_290c747e/test` 发布一条消息：
 
 ```
-mqttx pub -h 'broker.emqx.io' --topic mqttx_290c747e/test --message "hello world"
+mqttx pub -h 'broker.emqx.io' -u '<your-username>' --topic mqttx_290c747e/test --message "hello world"
 ```
 
 发布成功后恢复订阅端的连接，注意我们在下面的命令中保持 Client ID 与之前相同，并且设置了 `--no-clean` 选项，我们将看到订阅端在连接成功后立刻收到了我们在连接之前发布的消息：
 
 ```
-mqttx sub -h 'broker.emqx.io' --mqtt-version 5 --client-id mqttx_290c747e \
+mqttx sub -h 'broker.emqx.io' -u '<your-username>' --mqtt-version 5 --client-id mqttx_290c747e \
 --no-clean --session-expiry-interval 300 --topic mqttx_290c747e/test
 …  Connecting... 
 ✔  Connected

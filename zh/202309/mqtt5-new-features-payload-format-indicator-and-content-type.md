@@ -38,11 +38,13 @@ Payload Format Indicator 和 Content Type 是否需要同时使用，主要取�
 
 1. 在 Web 浏览器上访问 [MQTTX Web](https://mqttx.app/web-client/)。
 
-2. 创建一个名为 `pub` 的客户端连接用于发布消息，并且连接到免费的 [公共 MQTT 服务器](https://www.emqx.com/zh/mqtt/public-mqtt5-broker)：
+2. 创建一个名为 `pub` 的客户端连接用于发布消息，将 Username 设置为 `<your-username>`，并且连接到免费的 [公共 MQTT 服务器](https://www.emqx.com/zh/mqtt/public-mqtt5-broker)：
+
+   请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 
    ![MQTTX 创建客户端](https://assets.emqx.com/images/3caf7341b589eb9c0f1ab86bf10006b0.png)
 
-3. 以相同的方法创建一个名为 `sub` 的客户端连接并使用 Client ID 作为前缀订阅主题 `mqttx_89e3d55e/test`：
+3. 以相同的方法、使用相同的用户名创建一个名为 `sub` 的客户端连接，并使用 Client ID 作为前缀订阅主题 `mqttx_89e3d55e/test`：
 
    ![MQTTX 创建名为 sub 的客户端](https://assets.emqx.com/images/7b14002dc798e92330d810385e190e95.png)
 
@@ -67,13 +69,13 @@ Payload Format Indicator 和 Content Type 是否需要同时使用，主要取�
 在终端界面，我们还可以使用命令行工具 [MQTTX CLI](https://mqttx.app/zh/cli) 来完成以上操作，我们可以使用以下命令订阅主题：
 
 ```
-mqttx sub -h 'broker.emqx.io' -p 1883 -t 'random-string/demo' --output-mode clean
+mqttx sub -h 'broker.emqx.io' -p 1883 -u '<your-username>' -t 'random-string/demo' --output-mode clean
 ```
 
 然后使用以下命令在发布消息时设置 Payload Format Indicator 和 Content Type 属性：
 
 ```
-mqttx pub -h 'broker.emqx.io' -p 1883 -t 'random-string/demo' \
+mqttx pub -h 'broker.emqx.io' -p 1883 -u '<your-username>' -t 'random-string/demo' \
 --payload-format-indicator \
 --content-type 'application/json' \
 -m '{"msg": "hello"}'

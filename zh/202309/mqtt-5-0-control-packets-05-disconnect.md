@@ -11,8 +11,10 @@
 以下命令将创建一个 Client ID 为 `mqtt-892324` 的客户端连接，为了避免 Client ID 与别人重复，建议将它改为其他随机字符串：
 
 ```
-mqttx conn --hostname broker.emqx.io --mqtt-version 5 --client-id mqtt-892324 \ --reconnect-period 0
+mqttx conn --hostname broker.emqx.io --username <your-username> --mqtt-version 5 --client-id mqtt-892324 \ --reconnect-period 0
 ```
+
+请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 
 在我们发起第二个连接后，Wireshark 将捕获到公共 [MQTT 服务器](https://www.emqx.com/zh/blog/the-ultimate-guide-to-mqtt-broker-comparison)返回给第一个连接的 DISCONNECT 报文：
 

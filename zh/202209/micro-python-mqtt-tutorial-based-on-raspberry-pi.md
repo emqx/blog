@@ -67,13 +67,18 @@ micropython -m upip install umqtt.simple
 
 ```
 # sub.py
+import binascii
+import os
 import time
 from umqtt.simple import MQTTClient
 
 # 定义 sub 客户端的连接信息
 SERVER="broker.emqx.io"
 ClientID = f'raspberry-sub-{time.time_ns()}'
-user = "emqx"
+# broker.emqx.io 为每个用户名提供独立的主题空间。
+# 所有需要互相收发消息的客户端都要使用这个用户名。
+user = os.getenv('MQTT_USERNAME') or 'emqx-' + binascii.hexlify(os.urandom(8)).decode()
+print(f'Username: {user}')
 password = "public"
 topic = "raspberry/mqtt"
 msg = b'{"msg":"hello"}'
@@ -109,13 +114,18 @@ if __name__ == "__main__":
 
 ```
 # pub.py
+import binascii
+import os
 import time
 from umqtt.simple import MQTTClient
 
 # 定义 pub 客户端的连接信息
 server="broker.emqx.io"
 ClientID = f'raspberry-pub-{time.time_ns()}'
-user = "emqx"
+# broker.emqx.io 为每个用户名提供独立的主题空间。
+# 所有需要互相收发消息的客户端都要使用这个用户名。
+user = os.getenv('MQTT_USERNAME') or 'emqx-' + binascii.hexlify(os.urandom(8)).decode()
+print(f'Username: {user}')
 password = "public"
 topic = "raspberry/mqtt"
 msg = b'{"msg":"hello"}'
@@ -154,6 +164,8 @@ while True:
 
 我们使用 [MQTT 5.0 客户端工具 - MQTTX](https://mqttx.app/zh) 进行以下测试。
 
+每个脚本启动时都会打印它使用的用户名。脚本会从环境变量 `MQTT_USERNAME` 读取用户名，未设置时会生成一个新的用户名。请在 MQTTX 的连接设置中填写同一个用户名，这样 MQTTX 和脚本才会处于 broker.emqx.io 上的同一个主题空间。
+
 ### 测试订阅消息
 
 运行 MicroPython 代码，并主动发送一个消息。
@@ -166,7 +178,7 @@ while True:
 
    ![运行订阅客户端](https://assets.emqx.com/images/0e20dafbe8acf5be38d66f91f97d9c2a.png)
 
-2. 使用 MQTTX 客户端与 MQTT 服务器建立连接，并向主题 raspberry/mqtt 发送消息 。
+2. 使用 MQTTX 客户端以 `sub.py` 打印的用户名与 MQTT 服务器建立连接，并向主题 raspberry/mqtt 发送消息 。
 
    ![MQTT 消息发布](https://assets.emqx.com/images/70f2482e232882d8ced2c526f87a0dc3.png)
 
@@ -179,10 +191,10 @@ while True:
 
 1. 在 MQTTX 客户端中订阅 `raspberry/mqtt` 主题 。
 
-2. 在终端运行 MicroPython 代码 ，发布消息。
+2. 使用与 MQTTX 相同的用户名在终端运行 MicroPython 代码 ，发布消息。
 
    ```
-   micropython pub.py
+   MQTT_USERNAME=<username> micropython pub.py
    ```
 
    ![MQTT 消息发布](https://assets.emqx.com/images/558d9410fbff971b58b148bf133ff29f.png)

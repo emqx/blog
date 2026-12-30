@@ -53,7 +53,7 @@ MQTT 反控允许任何支持 [MQTT 协议](https://www.emqx.com/zh/blog/the-eas
 
 1. **配置北向 MQTT 插件**
 
-   在 NeuronEX 新建北向 MQTT 插件，在插件配置项中，可使用默认写请求主题 `/neuron/HgihrB/write/req`和写响应主题 `/neuron/HgihrB/write/resp`，进行 MQTT 反控指令的接收。
+   在 NeuronEX 新建北向 MQTT 插件，在插件配置项中，可使用默认写请求主题 `/neuron/HgihrB/write/req`和写响应主题 `/neuron/HgihrB/write/resp`，进行 MQTT 反控指令的接收。将**用户名**设置为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 
    ![image.png](https://assets.emqx.com/images/0a2867a7fcb04fd6e0a72b98838b91b3.png)
 
@@ -63,7 +63,7 @@ MQTT 反控允许任何支持 [MQTT 协议](https://www.emqx.com/zh/blog/the-eas
 
 1. **MQTTX 配置**
 
-   在 MQTTX 中添加一个新的连接，接入公共 MQTT 服务器 `broker.emqx.io`。
+   在 MQTTX 中添加一个新的连接，接入公共 MQTT 服务器 `broker.emqx.io`，**用户名**与 NeuronEX MQTT 插件中的相同。
 
    ![image.png](https://assets.emqx.com/images/c072020489695e62d5a060a670b6d276.png)
 

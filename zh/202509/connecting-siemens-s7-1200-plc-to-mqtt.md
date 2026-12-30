@@ -94,7 +94,10 @@
    - **名称**：`emqx`
    - **服务器地址**： `broker.emqx.io` ([公共MQTT Broker](https://www.emqx.com/zh/mqtt/public-mqtt5-broker))
    - **端口**：`1883`
+   - **用户名**：`<your-username>`
    - 其他使用默认配置即可
+
+   请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 
 3. 单击「**创建**」。
 
@@ -112,7 +115,7 @@
 
 这是打通数据流的最后一步。
 
-1. 打开您的 MQTTX 客户端，新建连接到 `broker.emqx.io:1883`，订阅主题 `neuronex/s7-1200/data`。
+1. 打开您的 MQTTX 客户端，使用与 NeuronEX 中相同的用户名（`<your-username>`）新建连接到 `broker.emqx.io:1883`，订阅主题 `neuronex/s7-1200/data`。
 2. 您将看到 NeuronEX 采集到的 PLC 数据以标准的 JSON 格式持续推送到 MQTTX 中。
 
 ## **结语**

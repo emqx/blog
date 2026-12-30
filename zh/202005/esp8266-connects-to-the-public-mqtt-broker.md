@@ -43,12 +43,14 @@
    // MQTT Broker
    const char *mqtt_broker = "broker.emqx.io";
    const char *topic = "esp8266/test";
-   const char *mqtt_username = "emqx";
+   // broker.emqx.io 为每个用户名提供独立的主题空间。
+   // 所有需要互相收发消息的客户端都要使用这个用户名。
+   char mqtt_username[22];  // "emqx-" 加 16 位随机十六进制字符，在 Wi-Fi 连接后生成
    const char *mqtt_password = "public";
    const int mqtt_port = 1883;
    ```
 
-3. 打开一个串行连接，以便于输出程序的结果并且连接到 Wi-Fi 网络
+3. 打开一个串行连接，以便于输出程序的结果并且连接到 Wi-Fi 网络，连接成功后生成并打印一个随机的 MQTT 用户名
 
    ```c
    // Set software serial baud to 115200;
@@ -59,6 +61,10 @@
        delay(500);
        Serial.println("Connecting to WiFi..");
    }
+   // 在 Wi-Fi 连接后生成一次随机用户名
+   snprintf(mqtt_username, sizeof(mqtt_username), "emqx-%08lx%08lx",
+            (unsigned long)ESP.random(), (unsigned long)ESP.random());
+   Serial.printf("Username: %s\n", mqtt_username);
    ```
 
 4. 设置 MQTT 服务器，并编写回调函数，同时将连接信息打印到串口监视器上
@@ -127,7 +133,9 @@
    // MQTT Broker
    const char *mqtt_broker = "broker.emqx.io";
    const char *topic = "esp8266/test";
-   const char *mqtt_username = "emqx";
+   // broker.emqx.io 为每个用户名提供独立的主题空间。
+   // 所有需要互相收发消息的客户端都要使用这个用户名。
+   char mqtt_username[22];  // "emqx-" 加 16 位随机十六进制字符，在 Wi-Fi 连接后生成
    const char *mqtt_password = "public";
    const int mqtt_port = 1883;
    
@@ -144,6 +152,10 @@
            Serial.println("Connecting to WiFi..");
        }
        Serial.println("Connected to the WiFi network");
+       // 在 Wi-Fi 连接后生成一次随机用户名
+       snprintf(mqtt_username, sizeof(mqtt_username), "emqx-%08lx%08lx",
+                (unsigned long)ESP.random(), (unsigned long)ESP.random());
+       Serial.printf("Username: %s\n", mqtt_username);
        //connecting to a mqtt broker
        client.setServer(mqtt_broker, mqtt_port);
        client.setCallback(callback);
@@ -184,11 +196,11 @@
 
 ### 运行和测试
 
-1. 请使用 [Arduino IDE](https://www.arduino.cc/en/Main/Software) 将完整代码上传到 ESP8266，并打开串口监视器
+1. 请使用 [Arduino IDE](https://www.arduino.cc/en/Main/Software) 将完整代码上传到 ESP8266，并打开串口监视器。ESP8266 会打印它的 MQTT 用户名，例如 `Username: emqx-3f9c2a7b1d4e6f80`。
 
    ![esp_con.png](https://assets.emqx.com/images/d5632144ec7cf22977b53519f4411227.png)
 
-2. 建立 MQTTX 客户端 与 MQTT 服务器的连接, 并向 ESP8266 发送消息
+2. 建立 MQTTX 客户端 与 MQTT 服务器的连接, 并向 ESP8266 发送消息。ESP8266 启动时会在串口监视器中打印它使用的用户名。请在 MQTTX 的连接设置中填写同一个用户名，这样 MQTTX 和 ESP8266 才会处于 broker.emqx.io 上的同一个主题空间。
 
    ![mqttx_pub.png](https://assets.emqx.com/images/b8df461f137bc73aeb3aff1ae1126549.png)
 

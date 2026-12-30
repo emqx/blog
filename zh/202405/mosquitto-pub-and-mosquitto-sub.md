@@ -13,9 +13,11 @@ Mosquitto 特别提供了 `mosquitto_pub` 和 `mosquitto_sub` 两个命令行工
   **示例**：
 
   ```shell
-  mosquitto_sub -h broker.emqx.io -p 1883 -t 'testtopic/#'
-  mosquitto_pub -h broker.emqx.io -p 1883 -t 'testtopic/1' -m 'hello'
+  mosquitto_sub -h broker.emqx.io -p 1883 -u '<your-username>' -t 'testtopic/#'
+  mosquitto_pub -h broker.emqx.io -p 1883 -u '<your-username>' -t 'testtopic/1' -m 'hello'
   ```
+
+  请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 
 - **轻量且易于使用**：设计精巧，安装简便，非常适合快速开发场景。
 
@@ -103,7 +105,7 @@ MQTTX CLI 继承了 Mosquitto_pub/sub 的所有优点，并增加了以下高级
   **示例**：
 
   ```shell
-  mqttx conn -h 'broker.emqx.io' -p 1883 -u 'admin' -P 'public'
+  mqttx conn -h 'broker.emqx.io' -p 1883 -u '<your-username>' -P 'public'
   ```
 
   这个特定命令简化了验证 Broker 连接的流程，为开发者在进行更多 MQTT 操作之前快速确认配置是否正确提供了便利。
@@ -124,7 +126,7 @@ MQTTX CLI 继承了 Mosquitto_pub/sub 的所有优点，并增加了以下高级
   **示例**：
 
   ```shell
-  ❯ mqttx sub -h broker.emqx.io -p 1883 -t 'testtopic/#'
+  ❯ mqttx sub -h broker.emqx.io -p 1883 -u '<your-username>' -t 'testtopic/#'
   [3/1/2024] [3:59:44 PM] › …  Connecting...
   [3/1/2024] [3:59:45 PM] › ✔  Connected
   [3/1/2024] [3:59:45 PM] › …  Subscribing to testtopic/#...
@@ -184,7 +186,7 @@ MQTTX CLI 继承了 Mosquitto_pub/sub 的所有优点，并增加了以下高级
   **示例**：
 
   ```shell
-  mqttx sub -h broker.emqx.io -p 1883 -t 'testtopic/json/data' --format json
+  mqttx sub -h broker.emqx.io -p 1883 -u '<your-username>' -t 'testtopic/json/data' --format json
   ```
 
   这使得数据的解释和操作变得多样化，满足了广泛的物联网应用需求。

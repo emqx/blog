@@ -84,12 +84,14 @@ ESP32 开发板在 ESP32 平台上使用 MQTT 时非常重要。它为开发和�
    // MQTT Broker
    const char *mqtt_broker = "broker.emqx.io";
    const char *topic = "emqx/esp32";
-   const char *mqtt_username = "emqx";
+   // broker.emqx.io 为每个用户名提供独立的主题空间。
+   // 所有需要互相收发消息的客户端都要使用这个用户名。
+   char mqtt_username[22];  // "emqx-" 加 16 位随机十六进制字符，在 Wi-Fi 连接后生成
    const char *mqtt_password = "public";
    const int mqtt_port = 1883;
    ```
 
-3. 建立与 Wi-Fi 网络的连接，并打开串行连接以显示程序结果。
+3. 建立与 Wi-Fi 网络的连接，并打开串行连接以显示程序结果，然后生成并打印一个随机的 MQTT 用户名。
 
    ```c
    // Set software serial baud to 115200;
@@ -100,6 +102,10 @@ ESP32 开发板在 ESP32 平台上使用 MQTT 时非常重要。它为开发和�
        delay(500);
        Serial.println("Connecting to WiFi..");
    }
+   // 在 Wi-Fi 连接后生成用户名，此时 esp_random() 返回真随机数
+   snprintf(mqtt_username, sizeof(mqtt_username), "emqx-%08lx%08lx",
+            (unsigned long)esp_random(), (unsigned long)esp_random());
+   Serial.printf("Username: %s\n", mqtt_username);
    ```
 
 4. 使用 PubSubClient 与 MQTT Broker 建立连接。
@@ -202,7 +208,9 @@ const char *password = "xxxxx";  // Enter Wi-Fi password
 // MQTT Broker
 const char *mqtt_broker = "broker.emqx.io";
 const char *topic = "emqx/esp32";
-const char *mqtt_username = "emqx";
+// broker.emqx.io 为每个用户名提供独立的主题空间。
+// 所有需要互相收发消息的客户端都要使用这个用户名。
+char mqtt_username[22];  // "emqx-" 加 16 位随机十六进制字符，在 Wi-Fi 连接后生成
 const char *mqtt_password = "public";
 const int mqtt_port = 1883;
 
@@ -219,6 +227,10 @@ void setup() {
         Serial.println("Connecting to WiFi..");
     }
     Serial.println("Connected to the Wi-Fi network");
+    // 在 Wi-Fi 连接后生成用户名，此时 esp_random() 返回真随机数
+    snprintf(mqtt_username, sizeof(mqtt_username), "emqx-%08lx%08lx",
+             (unsigned long)esp_random(), (unsigned long)esp_random());
+    Serial.printf("Username: %s\n", mqtt_username);
     //connecting to a mqtt broker
     client.setServer(mqtt_broker, mqtt_port);
     client.setCallback(callback);
@@ -268,11 +280,11 @@ void loop() {
    5. 代码上传完成后，从计算机上断开 ESP32。
    6. 通过连接适当的电源来为 ESP32 供电。
 
-2. 打开串口监视器，并将波特率设置为 115200，然后通过监视器中的输出检查 ESP32 的连接状态。
+2. 打开串口监视器，并将波特率设置为 115200，然后通过监视器中的输出检查 ESP32 的连接状态。ESP32 还会打印它的 MQTT 用户名，例如 `Username: emqx-3f9c2a7b1d4e6f80`。
 
    ![ESP32 serial monitor](https://assets.emqx.com/images/b3092b5bc576e59e3d964020cd73598f.png)
 
-3. 使用 MQTTX 客户端与 MQTT Broker 建立连接，并向 ESP32 发布诸如“Hi, I'm MQTTX”之类的消息。
+3. 使用 MQTTX 客户端与 MQTT Broker 建立连接，并向 ESP32 发布诸如“Hi, I'm MQTTX”之类的消息。ESP32 启动时会在串口监视器中打印它使用的用户名。请在 MQTTX 的连接设置中填写同一个用户名，这样 MQTTX 和 ESP32 才会处于 broker.emqx.io 上的同一个主题空间。
 
    > [MQTTX](https://mqttx.app/zh) 是一个优雅的跨平台 [MQTT 5.0](https://www.emqx.com/zh/blog/introduction-to-mqtt-5) 桌面客户端，支持 macOS、Linux 和 Windows 操作系统。其简洁的聊天式界面让用户可以轻松创建多个 MQTT/MQTTS 连接并订阅/发布 MQTT 消息。
 

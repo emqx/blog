@@ -52,6 +52,7 @@ Neuron 和 eKuiper 都支持二进制安装包以及 Docker 容器化部署方�
        hostname: manager-ekuiper
        environment:
          MQTT_SOURCE__DEFAULT__SERVER: "tcp://broker.emqx.io:1883"
+         MQTT_SOURCE__DEFAULT__USERNAME: "<your-username>"
          KUIPER__BASIC__CONSOLELOG: "true"
          KUIPER__BASIC__IGNORECASE: "false"
        volumes:
@@ -70,6 +71,8 @@ Neuron 和 eKuiper 都支持二进制安装包以及 Docker 容器化部署方�
      nng-ipc:
     
    ```
+
+   请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 
 2. 在该文件所在目录，运行:
 

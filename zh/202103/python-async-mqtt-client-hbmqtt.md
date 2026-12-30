@@ -61,11 +61,18 @@ pip3 install -i https://pypi.doubanio.com/simple hbmqtt
 首先，导入 [MQTT 客户端](https://www.emqx.com/zh/blog/mqtt-client-tools)库。
 
 ```python
+import secrets
+
 from hbmqtt.client import MQTTClient
+
+# broker.emqx.io 为每个用户名提供独立的主题空间。
+# 所有需要互相收发消息的客户端都要使用这个用户名。
+username = f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 client = MQTTClient()
 # 连接服务器
-client.connect('mqtt://broker.emqx.io/')
+client.connect(f'mqtt://{username}@broker.emqx.io/')
 # 断开连接
 client.disconnect()
 ```
@@ -75,7 +82,7 @@ client.disconnect()
 ```python
 async def test_pub():
     client = MQTTClient()
-    await client.connect('mqtt://broker.emqx.io/')
+    await client.connect(f'mqtt://{username}@broker.emqx.io/')
     await client.disconnect()
 ```
 
@@ -96,7 +103,7 @@ client.publish('a/b', b'TEST MESSAGE WITH QOS_0', qos=QOS_0)
 ```
 async def test_pub():
     client = MQTTClient()
-    await Client.connect('mqtt://broker.emqx.io/')
+    await Client.connect(f'mqtt://{username}@broker.emqx.io/')
     await asyncio.gather(
         client.publish('a/b', b'TEST MESSAGE WITH QOS_0', qos=QOS_0),
         client.publish('a/b', b'TEST MESSAGE WITH QOS_1', qos=QOS_1),
@@ -132,7 +139,7 @@ client.unsubscribe([
 ```python
 async def test_sub():
     client = MQTTClient()
-    await client.connect('mqtt://broker.emqx.io/')
+    await client.connect(f'mqtt://{username}@broker.emqx.io/')
     await client.subscribe([
             ('a/b', QOS_1),
          ])
@@ -163,14 +170,21 @@ message = await client.deliver_message()
 
 import asyncio
 import logging
+import os
+import secrets
 
 from hbmqtt.client import MQTTClient
 from hbmqtt.mqtt.constants import QOS_1
 
+# broker.emqx.io 为每个用户名提供独立的主题空间。
+# 所有需要互相收发消息的客户端都要使用这个用户名。
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
+
 
 async def test_sub():
     client = MQTTClient()
-    await client.connect('mqtt://broker.emqx.io/')
+    await client.connect(f'mqtt://{username}@broker.emqx.io/')
     await client.subscribe([
         ('a/b', QOS_1),
     ])
@@ -197,15 +211,22 @@ if __name__ == '__main__':
 
 import asyncio
 import logging
+import os
+import secrets
 
 from hbmqtt.client import MQTTClient
 from hbmqtt.mqtt.constants import QOS_0, QOS_1, QOS_2
+
+# broker.emqx.io 为每个用户名提供独立的主题空间。
+# 所有需要互相收发消息的客户端都要使用这个用户名。
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 
 async def test_pub():
     client = MQTTClient()
 
-    await client.connect('mqtt://broker.emqx.io/')
+    await client.connect(f'mqtt://{username}@broker.emqx.io/')
     await asyncio.gather(
         client.publish('a/b', b'TEST MESSAGE WITH QOS_0', qos=QOS_0),
         client.publish('a/b', b'TEST MESSAGE WITH QOS_1', qos=QOS_1),
@@ -226,6 +247,8 @@ if __name__ == '__main__':
 
 ## 测试
 
+两个脚本启动时都会打印它们使用的用户名。脚本会从环境变量 `MQTT_USERNAME` 读取用户名，未设置时会生成一个新的用户名，例如 `MQTT_USERNAME=<username> python3 sub.py`。请在 MQTTX 的连接设置中填写同一个用户名，这样 MQTTX 和示例程序才会处于 broker.emqx.io 上的同一个主题空间。
+
 ### 消息发布
 
 运行 MQTT 消息发布代码，我们将看到客户端连接成功，并且成功发布消息。
@@ -243,7 +266,7 @@ if __name__ == '__main__':
 
 ![running_sub_py.png](https://assets.emqx.com/images/48740199e70903cc21f24360d5101a6a.png)
 
-使用 MQTTX 客户端连接 broker.emqx.io，然后向主题 a/b 发送 10 次消息
+使用 MQTTX 客户端以 `sub.py` 打印的用户名连接 broker.emqx.io，然后向主题 a/b 发送 10 次消息
 
 ![pub_from_mqttx.png](https://assets.emqx.com/images/2d3c9a2fc3fb320b643b47f119141ec0.png)
 

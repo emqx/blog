@@ -100,9 +100,11 @@ MCP 基于客户端-服务器架构设计，Host 应用（比如 Cursor、MQTTX 
 
 1. 在本地或云端部署 MQTTX MCP SSE 服务器。
 2. 按照上述方式在 MQTTX 中配置服务器。
-3. 在 Copilot 聊天框中，输入请求："连接到 mqtt://broker.emqx.io:1883 并向 testtopic/mcp 主题发布消息"。
-4. 在另一个 MQTTX 连接中，订阅相同的主题。
+3. 在 Copilot 聊天框中，输入请求："使用用户名 `<your-username>` 连接到 mqtt://broker.emqx.io:1883 并向 testtopic/mcp 主题发布消息"。
+4. 在另一个使用相同用户名的 MQTTX 连接中，订阅相同的主题。
 5. AI 将通过 MCP 调用发布的消息，并实时显示在您的订阅窗口中。
+
+请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 
 ![image.png](https://assets.emqx.com/images/0873eba7349d71f8db64c4d87a842c5b.png)
 

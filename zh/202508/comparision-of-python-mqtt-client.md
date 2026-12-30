@@ -89,7 +89,15 @@ pip install paho-mqtt
 这段代码展示了如何连接到 MQTT 服务器，订阅所有系统主题（`paho/test`），并打印收到的所有消息。`loop_forever()` 调用会阻塞程序，使客户端持续监听消息。
 
 ```python
+import os
+import secrets
+
 import paho.mqtt.client as mqtt
+
+# broker.emqx.io 为每个用户名提供独立的主题空间。
+# 所有需要互相收发消息的客户端都要使用这个用户名。
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 # The callback for when the client receives a CONNACK response from the server.
 def on_connect(client, userdata, flags, reason_code, properties):
@@ -109,6 +117,7 @@ def on_message(client, userdata, message):
 client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 client.on_connect = on_connect
 client.on_message = on_message
+client.username_pw_set(username)
 
 client.connect("broker.emqx.io", 1883, 60)
 
@@ -122,7 +131,15 @@ client.loop_forever()
 这段代码连接到 MQTT 服务器，并每秒发布一条简单的消息。
 
 ```python
+import os
+import secrets
+
 import paho.mqtt.client as mqtt
+
+# broker.emqx.io 为每个用户名提供独立的主题空间。
+# 所有需要互相收发消息的客户端都要使用这个用户名。
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 def on_publish(client, userdata, mid, reason_code, properties):
     # Called when message is published successfully
@@ -130,6 +147,7 @@ def on_publish(client, userdata, mid, reason_code, properties):
 
 client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 client.on_publish = on_publish
+client.username_pw_set(username)
 client.connect("broker.emqx.io", 1883, 60)
 
 # Start a background thread to handle network traffic
@@ -146,6 +164,8 @@ for i in range(5):
 client.loop_stop()
 client.disconnect()
 ```
+
+两个示例都从环境变量 `MQTT_USERNAME` 读取用户名，未设置时会生成一个新的用户名。请先运行订阅者，再使用订阅者打印的用户名启动发布者，例如 `MQTT_USERNAME=<username> python3 publisher.py`，这样两个客户端才会处于 broker.emqx.io 上的同一个主题空间。
 
 #### 优缺点总结
 
@@ -192,8 +212,14 @@ pip install gmqtt
 ```python
 import asyncio
 import signal
+import secrets
 import time
 from gmqtt import Client as MQTTClient
+
+# broker.emqx.io 为每个用户名提供独立的主题空间。
+# 所有需要互相收发消息的客户端都要使用这个用户名。
+username = f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 STOP = asyncio.Event()
 
@@ -220,6 +246,7 @@ async def main(broker_host):
     client.on_message = on_message
     client.on_disconnect = on_disconnect
     client.on_subscribe = on_subscribe
+    client.set_auth_credentials(username)
 
     await client.connect(broker_host)
 
@@ -289,12 +316,19 @@ pip install aiomqtt
 
 ```python
 import asyncio
+import secrets
+
 import aiomqtt
+
+# broker.emqx.io 为每个用户名提供独立的主题空间。
+# 所有需要互相收发消息的客户端都要使用这个用户名。
+username = f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 async def main():
     try:
         # The async with statement handles connection and disconnection automatically
-        async with aiomqtt.Client("broker.emqx.io") as client:
+        async with aiomqtt.Client("broker.emqx.io", username=username) as client:
             # Subscribe to a topic
             await client.subscribe("aiomqtt/test")
             # Publish a message
@@ -358,8 +392,14 @@ pip install amqtt
 ```python
 import asyncio
 import logging
+import secrets
 from amqtt.client import MQTTClient
 from amqtt.mqtt.constants import QOS_1
+
+# broker.emqx.io 为每个用户名提供独立的主题空间。
+# 所有需要互相收发消息的客户端都要使用这个用户名。
+username = f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 # Configure logging to see amqtt's internal messages
 # logging.basicConfig(level=logging.INFO)
@@ -368,7 +408,7 @@ async def main():
     client = MQTTClient()
     try:
         # Connect to the broker
-        await client.connect("mqtt://broker.emqx.io/")
+        await client.connect(f"mqtt://{username}@broker.emqx.io/")
         
         # Subscribe to a topic
         await client.subscribe([("amqtt/test", QOS_1)])
@@ -437,17 +477,24 @@ pip install fastapi-mqtt
 这个示例展示了一个最简化的 FastAPI 应用，它会在启动时连接到 MQTT broker，订阅一个主题，并提供一个 HTTP 接口用于发布消息。
 
 ```python
+import secrets
 from contextlib import asynccontextmanager
 from typing import Any
 from fastapi import FastAPI
 from gmqtt import Client as MQTTClient
 from fastapi_mqtt import FastMQTT, MQTTConfig
 
+# broker.emqx.io 为每个用户名提供独立的主题空间。
+# 所有需要互相收发消息的客户端都要使用这个用户名。
+username = f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
+
 # Configuration for the MQTT client
 mqtt_config = MQTTConfig(
     host="broker.emqx.io",
     port=1883,
-    keepalive=60
+    keepalive=60,
+    username=username,
 )
 
 fast_mqtt = FastMQTT(config=mqtt_config)

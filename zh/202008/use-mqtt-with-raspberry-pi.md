@@ -63,7 +63,14 @@ docker run -d --name emqx -p 1883:1883 -p 8083:8083 -p 8084:8084 -p 18083:18083 
 
 ```python
 # test_connect.py 
+import secrets
+
 import paho.mqtt.client as mqtt 
+
+# broker.emqx.io 为每个用户名提供独立的主题空间。
+# 所有需要互相收发消息的客户端都要使用这个用户名。
+username = f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 # 回调函数。当尝试与 MQTT broker 建立连接时，触发该函数。
 # client 是本次连接的客户端实例。
@@ -78,6 +85,7 @@ def on_connect(client, userdata, flags, rc):
         print(f"Connected fail with code {rc}")
 
 client = mqtt.Client() 
+client.username_pw_set(username)
 client.on_connect = on_connect 
 client.connect("broker.emqx.io", 1883, 60) 
 client.loop_forever() 
@@ -110,7 +118,15 @@ python3 test_connect.py
 
 ```python
 # subscriber.py
+import os
+import secrets
+
 import paho.mqtt.client as mqtt
+
+# broker.emqx.io 为每个用户名提供独立的主题空间。
+# 所有需要互相收发消息的客户端都要使用这个用户名。
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 def on_connect(client, userdata, flags, rc):
     print(f"Connected with result code {rc}")
@@ -123,6 +139,7 @@ def on_message(client, userdata, msg):
     print(f"{msg.topic} {msg.payload}")
     
 client = mqtt.Client()
+client.username_pw_set(username)
 client.on_connect = on_connect
 client.on_message = on_message
 
@@ -145,13 +162,22 @@ client.loop_forever()
 打开任意编辑器，输入下面的代码，并保存为 publisher.py 文件： 
 
 ```python
-import paho.mqtt.client as mqtt
+import os
+import secrets
 import time
+
+import paho.mqtt.client as mqtt
+
+# broker.emqx.io 为每个用户名提供独立的主题空间。
+# 所有需要互相收发消息的客户端都要使用这个用户名。
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 def on_connect(client, userdata, flags, rc):
     print(f"Connected with result code {rc}")
     
 client = mqtt.Client()
+client.username_pw_set(username)
 client.on_connect = on_connect
 client.connect("broker.emqx.io", 1883, 60)
 
@@ -173,6 +199,8 @@ client.loop_forever()
 
 我们使用 [MQTT 5.0 客户端工具 - MQTTX](https://mqttx.app/zh) 进行以下测试。 
 
+脚本启动时会打印它使用的用户名。脚本会从环境变量 `MQTT_USERNAME` 读取用户名，未设置时会生成一个新的用户名。请在 MQTTX 的连接设置中填写同一个用户名，这样 MQTTX 和脚本才会处于 broker.emqx.io 上的同一个主题空间。
+
 ### 测试订阅消息 
 
 运行 Python 代码，并主动发送一个消息。 
@@ -183,7 +211,7 @@ client.loop_forever()
    python3 subscriber.py
    ```
 
-2. 使用 MQTTX 客户端与 MQTT 服务器建立连接，并向主题 `raspberry/topic` 发送消息 。
+2. 使用 MQTTX 客户端以 `subscriber.py` 打印的用户名与 MQTT 服务器建立连接，并向主题 `raspberry/topic` 发送消息 。
 
    ![7B5ORTmqFbJJj6mM__thumbnail.png](https://assets.emqx.com/images/e3ae859641f45129c13bfe3ecc6d83d8.png)
 
@@ -195,7 +223,7 @@ client.loop_forever()
 
 1. 在 MQTTX 客户端中订阅 `raspberry/topic` 主题 。
 
-2. 在终端运行 Python 代码。
+2. 将 MQTTX 使用的用户名设置到环境变量 `MQTT_USERNAME` 中，在终端运行 Python 代码。
 
    ![k19xv59gQdqnpPog__thumbnail.png](https://assets.emqx.com/images/713e54f2afa1bbafafc8237fea0ccb90.png)
 

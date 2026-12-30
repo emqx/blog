@@ -61,6 +61,7 @@ MQTT 客户端整个生命周期的行为可以概括为：建立连接、订阅
 #include "stdio.h"
 #include "stdlib.h"
 #include "string.h"
+#include "time.h"
 
 #include "MQTTClient.h"
 
@@ -77,12 +78,21 @@ int main(int argc, char* argv[])
     MQTTClient_connectOptions conn_opts = MQTTClient_connectOptions_initializer;
     MQTTClient_message pubmsg = MQTTClient_message_initializer;
     MQTTClient_deliveryToken token;
+    char username[22];
     int rc;
+
+    // broker.emqx.io 为每个用户名提供独立的主题空间。
+    // 所有需要互相收发消息的客户端都要使用这个用户名。
+    srand((unsigned)time(NULL));
+    snprintf(username, sizeof(username), "emqx-%04x%04x%04x%04x",
+        rand() & 0xffff, rand() & 0xffff, rand() & 0xffff, rand() & 0xffff);
+    printf("Username: %s\n", username);
 
     MQTTClient_create(&client, ADDRESS, CLIENTID,
         MQTTCLIENT_PERSISTENCE_NONE, NULL);
   
     // Connection parameters
+    conn_opts.username = username;
     conn_opts.keepAliveInterval = 20;
     conn_opts.cleansession = 1;
 
@@ -142,6 +152,8 @@ import org.eclipse.paho.client.mqttv3.MqttException;
 import org.eclipse.paho.client.mqttv3.MqttMessage;
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 
+import java.security.SecureRandom;
+
 
 public class App {
     public static void main(String[] args) {
@@ -151,6 +163,10 @@ public class App {
         int qos = 2;
         String broker = "tcp://broker.emqx.io:1883";
         String clientId = "emqx_test";
+        // broker.emqx.io 为每个用户名提供独立的主题空间。
+        // 所有需要互相收发消息的客户端都要使用这个用户名。
+        String username = String.format("emqx-%016x", new SecureRandom().nextLong());
+        System.out.println("Username: " + username);
         MemoryPersistence persistence = new MemoryPersistence();
 
         try {
@@ -158,7 +174,7 @@ public class App {
 
             // Connection options
             MqttConnectOptions connOpts = new MqttConnectOptions();
-            connOpts.setUserName("emqx_test");
+            connOpts.setUserName(username);
             connOpts.setPassword("emqx_test_password".toCharArray());
             // Retain connection
             connOpts.setCleanSession(true);
@@ -247,6 +263,8 @@ go get github.com/eclipse/paho.mqtt.golang
 package main
 
 import (
+	"crypto/rand"
+	"encoding/hex"
 	"fmt"
 	"log"
 	"os"
@@ -263,7 +281,14 @@ var f mqtt.MessageHandler = func(client mqtt.Client, msg mqtt.Message) {
 func main() {
 	mqtt.DEBUG = log.New(os.Stdout, "", 0)
 	mqtt.ERROR = log.New(os.Stdout, "", 0)
+	// broker.emqx.io 为每个用户名提供独立的主题空间。
+	// 所有需要互相收发消息的客户端都要使用这个用户名。
+	b := make([]byte, 8)
+	rand.Read(b)
+	username := "emqx-" + hex.EncodeToString(b)
+	fmt.Println("Username:", username)
 	opts := mqtt.NewClientOptions().AddBroker("tcp://broker.emqx.io:1883").SetClientID("emqx_test_client")
+	opts.SetUsername(username)
 	
 	opts.SetKeepAlive(60 * time.Second)
 	// Message callback handler
@@ -371,13 +396,19 @@ npm i mqtt
 // const mqtt = require('mqtt')
 import mqtt from 'mqtt'
 
+// broker.emqx.io 为每个用户名提供独立的主题空间。
+// 所有需要互相收发消息的客户端都要使用这个用户名。
+const username =
+  'emqx-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('')
+console.log(`Username: ${username}`)
+
 // Connection option
 const options = {
   		clean: true, // Retain connection
       connectTimeout: 4000, // Timeout
       // Authtication
       clientId: 'emqx_test',
-      username: 'emqx_test',
+      username,
       password: 'emqx_test',
 }
 
@@ -417,8 +448,14 @@ pip install paho-mqtt
 代码样例：
 
 ```python
+import secrets
+
 import paho.mqtt.client as mqtt
 
+# broker.emqx.io 为每个用户名提供独立的主题空间。
+# 所有需要互相收发消息的客户端都要使用这个用户名。
+username = f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 # Successful Connection Callback
 def on_connect(client, userdata, flags, rc):
@@ -430,6 +467,7 @@ def on_message(client, userdata, msg):
     print(msg.topic+" "+str(msg.payload))
 
 client = mqtt.Client()
+client.username_pw_set(username)
 
 # Set callback handler
 client.on_connect = on_connect

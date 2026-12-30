@@ -98,13 +98,15 @@ MQTT 虽然允许一个共享订阅组内的会话使用不同的 QoS 等级，�
 启动三个终端窗口，使用以下命令创建三个连接至 [免费的公共 MQTT 服务器](https://www.emqx.com/zh/mqtt/public-mqtt5-broker) 的客户端并分别订阅主题 `$share/consumer1/sport/+`、`$share/consumer1/sport/+` 和 `$share/consumer2/sport/+`：
 
 ```
-mqttx sub -h 'broker.emqx.io' --topic '$share/consumer1/sport/+'
+mqttx sub -h 'broker.emqx.io' -u '<your-username>' --topic '$share/consumer1/sport/+'
 ```
+
+请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 
 然后启动一个新的终端窗口，使用以下命令向主题 `sport/tennis` 发布 6 条消息。这里我们使用了 `--multiline` 选项，以每次键入回车的方式发送多条消息：
 
 ```
-mqttx pub -h 'broker.emqx.io' --topic sport/tennis -s --stdin --multiline
+mqttx pub -h 'broker.emqx.io' -u '<your-username>' --topic sport/tennis -s --stdin --multiline
 ```
 
 EMQX 默认为共享订阅使用的负载均衡策略为 Round Robin，所以我们将看到 `consumer1` 组内的两个订阅端交替收到我们发布的消息，而共享订阅组 `consumer2` 中只有一个订阅端，所以它将收到所有消息：
