@@ -117,10 +117,16 @@ yarn add mqtt
 </body>
 <script>
     const clientId = 'mqttjs_' + Math.random().toString(16).substr(2, 8)
+    // broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+    // メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+    const username =
+      'emqx-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('')
+    console.log(`Username: ${username}`)
     const host = 'ws://broker.emqx.io:8083/mqtt'
     const options = {
       keepalive: 60,
       clientId: clientId,
+      username: username,
       protocolId: 'MQTT',
       protocolVersion: 4,
       clean: true,
@@ -246,6 +252,8 @@ const client = mqtt.connect(host, options)
    ![WebSocket MQTT Demo](https://assets.emqx.com/images/bc98a964995202fdfcf363062ba363fd.png)
 
 2. MQTTXを使用してデモの同じアドレスに接続し、サブスクライブしたトピックに「Hello from MQTTX」というメッセージを送信する。
+
+   デモはブラウザのコンソールにユーザー名を出力します。MQTTX の接続設定に同じユーザー名を入力してください。これにより、MQTTX とデモが broker.emqx.io 上の同じトピック空間を共有します。
 
    ![MQTTX](https://assets.emqx.com/images/b87c8ee484061f0be7703458970db92b.png)
 

@@ -37,13 +37,15 @@
    // MQTT Broker
    const char *mqtt_broker = "broker.emqx.io";
    const char *topic = "esp8266/test";
-   const char *mqtt_username = "emqx";
+   // broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+   // メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+   char mqtt_username[22];  // "emqx-" + ランダムな16桁の16進数。Wi-Fi 接続後に設定します
    const char *mqtt_password = "public";
    const int mqtt_port = 1883;
    
    ```
 
-3. プログラムの結果を出力し、Wi-Fiネットワークに接続するためのシリアル接続を開きます。
+3. プログラムの結果を出力し、Wi-Fiネットワークに接続するためのシリアル接続を開きます。Wi-Fi に接続したら、ランダムなMQTTユーザー名を生成して出力します。
 
    ```c
    // Set software serial baud to 115200;
@@ -54,6 +56,10 @@
        delay(500);
        Serial.println("Connecting to WiFi..");
    }
+   // Wi-Fi 接続後に、ランダムなユーザー名を一度だけ生成します
+   snprintf(mqtt_username, sizeof(mqtt_username), "emqx-%08lx%08lx",
+            (unsigned long)ESP.random(), (unsigned long)ESP.random());
+   Serial.printf("Username: %s\n", mqtt_username);
    ```
 
 4. MQTTブローカーを設定し、コールバック関数を書き、同時にシリアルモニターに接続情報を表示します。
@@ -121,7 +127,9 @@
    // MQTT Broker
    const char *mqtt_broker = "broker.emqx.io";
    const char *topic = "esp8266/test";
-   const char *mqtt_username = "emqx";
+   // broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+   // メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+   char mqtt_username[22];  // "emqx-" + ランダムな16桁の16進数。Wi-Fi 接続後に設定します
    const char *mqtt_password = "public";
    const int mqtt_port = 1883;
    
@@ -138,6 +146,10 @@
          Serial.println("Connecting to WiFi..");
      }
      Serial.println("Connected to the WiFi network");
+     // Wi-Fi 接続後に、ランダムなユーザー名を一度だけ生成します
+     snprintf(mqtt_username, sizeof(mqtt_username), "emqx-%08lx%08lx",
+              (unsigned long)ESP.random(), (unsigned long)ESP.random());
+     Serial.printf("Username: %s\n", mqtt_username);
      //connecting to a mqtt broker
      client.setServer(mqtt_broker, mqtt_port);
      client.setCallback(callback);
@@ -176,11 +188,11 @@
 
 ## 実行とテスト
 
-1. [Arduino IDE](https://www.arduino.cc/en/Main/Software)を使用してESP8266に完全なコードをアップロードし、シリアルモニターを開いてください。
+1. [Arduino IDE](https://www.arduino.cc/en/Main/Software)を使用してESP8266に完全なコードをアップロードし、シリアルモニターを開いてください。ESP8266 は MQTT ユーザー名も出力します（例: `Username: emqx-3f9c2a7b1d4e6f80`）。
 
    ![esp_con.png](https://assets.emqx.com/images/4c97b1546d31021cc22c64ae7ce4863b.png)
 
-2. MQTTXクライアントとMQTTブローカーとの接続を確立し、ESP8266にメッセージを送信します。
+2. MQTTXクライアントとMQTTブローカーとの接続を確立し、ESP8266にメッセージを送信します。ESP8266 は起動時にユーザー名をシリアルモニターに出力します。MQTTX の接続設定に同じユーザー名を入力してください。これにより、MQTTX と ESP8266 が broker.emqx.io 上の同じトピック空間を共有します。
 
    ![mqttx_pub.png](https://assets.emqx.com/images/daa2c401453155045f2c068bcd57d66a.png)
 

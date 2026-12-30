@@ -129,6 +129,8 @@ Will Messageの遅延パブリッシュとキャンセルにより、サブス�
 
 ![MQTTX](https://assets.emqx.com/images/e9873d7e2e2bbeb2faea074e220cf724.png)
 
+**Username** には、長いランダムな文字列など、一意で推測されにくいユーザー名を設定してください。メッセージをやり取りするすべてのクライアントで同じユーザー名を使用してください。
+
 新しいクライアント接続を作成し、Public MQTTサーバーに接続してから、トピックmqttx_c7f95fdf/statusをサブスクライブしてWill Messageを受信します：
 
 ![new mqtt subscription](https://assets.emqx.com/images/56361c0032b7b6ca8f0b6d4ef4b7c15f.png)
@@ -151,12 +153,14 @@ Will Delay Intervalが設定されているため、メッセージを送信し�
 $ client_id="mqttx_"`date | sha256sum | base64 | head -c 8`
 $ echo ${client_id}
 mqttx_YzFjZmVj
-$ mqttx sub -h broker.emqx.io --topic ${client_id}"/status"
+$ mqttx sub -h broker.emqx.io -u '<your-username>' --topic ${client_id}"/status"
 …  Connecting...
 ✔  Connected
 …  Subscribing to mqttx_YzFjZmVj/status...
 ✔  Subscribed to mqttx_YzFjZmVj/status
 ```
+
+`<your-username>` は、長いランダムな文字列など、一意で推測されにくいユーザー名に置き換えてください。メッセージをやり取りするすべてのクライアントで同じユーザー名を使用してください。
 
 次に、2番目のターミナルウィンドウでWill Messageを指定してクライアント接続を確立し、Will Delay Intervalを10秒、セッション有効期限を300秒に設定します。
 
@@ -164,7 +168,7 @@ $ mqttx sub -h broker.emqx.io --topic ${client_id}"/status"
 
 ```
 $ client_id="mqttx_YzFjZmVj"
-$ mqttx conn -h broker.emqx.io --client-id ${client_id} --will-topic ${client_id}"/status" --will-message "offline" --will-delay-interval 10 --session-expiry-interval 300
+$ mqttx conn -h broker.emqx.io -u '<your-username>' --client-id ${client_id} --will-topic ${client_id}"/status" --will-message "offline" --will-delay-interval 10 --session-expiry-interval 300
 …  Connecting...
 ✔  Connected
 ```
@@ -172,7 +176,7 @@ $ mqttx conn -h broker.emqx.io --client-id ${client_id} --will-topic ${client_id
 10秒以内に以下のコマンドを実行して再接続します：
 
 ```
-$ mqttx conn -h broker.emqx.io --client-id ${client_id} --no-clean --session-expiry-interval 300
+$ mqttx conn -h broker.emqx.io -u '<your-username>' --client-id ${client_id} --no-clean --session-expiry-interval 300
 ```
 
 最初のターミナルウィンドウのサブスクライバーはWill Messageを受信しません。

@@ -78,7 +78,7 @@ DockerでもnpmでもNode-REDの起動に成功すると、ブラウザを開い
 
 1.1. **MQTT-inノードの追加:** パレットから `mqtt-in` ノードを中央のキャンバスにドラッグし、ダブルクリックして設定ページを開きます。
 
-1.2. **MQTTブローカーの設定:** "Server" フィールドの横にある編集ボタンをクリックして新しいMQTTブローカーを追加し、ブローカーのアドレス `broker.emqx.io` やその他の接続詳細を入力し、Addをクリックしてブローカーの設定を保存します。
+1.2. **MQTTブローカーの設定:** "Server" フィールドの横にある編集ボタンをクリックして新しいMQTTブローカーを追加し、ブローカーのアドレス `broker.emqx.io` やその他の接続詳細を入力します。**Security** タブの **Username** には、長いランダムな文字列など、一意で推測されにくいユーザー名を設定してください。メッセージをやり取りするすべてのクライアントで同じユーザー名を使用してください。Addをクリックしてブローカーの設定を保存します。
 
 ![Configure MQTT Broker](https://assets.emqx.com/images/f8fa66022aa1f0491b177e84a4245b07.png)
 
@@ -104,7 +104,7 @@ DockerでもnpmでもNode-REDの起動に成功すると、ブラウザを開い
 
 3.2. **接続の確認:** デプロイ後、各ノードの下に "connected" というステータスが表示され、MQTTブローカーへの接続が成功したことを示します。
 
-3.3. **MQTTXクライアントでのテスト:** [MQTTX](https://mqttx.app/ja)を[MQTTクライアント](https://www.emqx.com/ja/blog/mqtt-client-tools)として使用してセットアップをテストします。test/node_red/inトピックにメッセージをパブリッシュし、test/node_red/outトピックをサブスクライブして、メッセージが受信されることを確認します。
+3.3. **MQTTXクライアントでのテスト:** [MQTTX](https://mqttx.app/ja)を[MQTTクライアント](https://www.emqx.com/ja/blog/mqtt-client-tools)として使用してセットアップをテストします。test/node_red/inトピックにメッセージをパブリッシュし、test/node_red/outトピックをサブスクライブして、メッセージが受信されることを確認します。MQTTX の接続には、Node-RED のブローカー設定と同じユーザー名を使用してください。
 
 ![Test with MQTTX Client](https://assets.emqx.com/images/ea54db1af038429058dce11a315e6410.png)
 

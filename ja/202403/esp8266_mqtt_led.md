@@ -70,7 +70,9 @@ const char *password = "YOUR_WIFI_PASSWORD";   // Wi-Fiのパスワードに置
 // MQTTブローカー設定
 const char *mqtt_broker = "broker.emqx.io";  // EMQXブローカーエンドポイント
 const char *mqtt_topic = "emqx/esp8266/led";  // MQTTトピック
-const char *mqtt_username = "emqx";  // 認証用のMQTTユーザー名（必要な場合）
+// broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+// メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+char mqtt_username[22];  // "emqx-" + ランダムな16桁の16進数。setup() で設定します
 const char *mqtt_password = "public";  // 認証用のMQTTパスワード（必要な場合）
 const int mqtt_port = 1883;  // MQTTポート（TCP）
 ```
@@ -165,7 +167,9 @@ const char *password = "WIFI_PASSWORD";   // Wi-Fiのパスワードに置き換
 // MQTTブローカー設定
 const char *mqtt_broker = "broker.emqx.io";  // EMQXブローカーエンドポイント
 const char *mqtt_topic = "emqx/esp8266";     // MQTTトピック
-const char *mqtt_username = "emqx";  // MQTT認証用ユーザー名
+// broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+// メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+char mqtt_username[22];  // "emqx-" + ランダムな16桁の16進数。setup() で設定します
 const char *mqtt_password = "public";  // MQTT認証用パスワード
 const int mqtt_port = 1883;  // MQTTポート（TCP）
 
@@ -181,6 +185,10 @@ void mqttCallback(char *topic, byte *payload, unsigned int length);
 void setup() {
     Serial.begin(115200);
     connectToWiFi();
+    // Wi-Fi 接続後に、ランダムなユーザー名を一度だけ生成します
+    snprintf(mqtt_username, sizeof(mqtt_username), "emqx-%08lx%08lx",
+             (unsigned long)ESP.random(), (unsigned long)ESP.random());
+    Serial.printf("Username: %s\n", mqtt_username);
     mqtt_client.setServer(mqtt_broker, mqtt_port);
     mqtt_client.setCallback(mqttCallback);
     connectToMQTTBroker();
@@ -249,13 +257,13 @@ void loop() {
 
 ### ESP8266へのコードのアップロード
 
-完全なコードをArduino IDEにコピーしてESP8266開発ボードにアップロードします。シリアルモニタを開いて、ボードがWi-Fiネットワークに接続し、次にMQTTサーバーに接続する様子を観察します。
+完全なコードをArduino IDEにコピーしてESP8266開発ボードにアップロードします。シリアルモニタを開いて、ボードがWi-Fiネットワークに接続し、次にMQTTサーバーに接続する様子を観察します。ボードは MQTT ユーザー名も出力します（例: `Username: emqx-3f9c2a7b1d4e6f80`）。
 
 ![Upload Code to ESP8266](https://assets.emqx.com/images/740140a58ef90f9adb26413e159cc301.png)
 
 ### MQTTXでLEDを制御する
 
-[MQTTX](https://mqttx.app/ja)クライアントを使用してMQTTサーバーに接続し、`emqx/esp8266/led`トピックをサブスクライブして、"on"メッセージを送信してLEDを点灯し、"off"メッセージを送信してLEDを消灯させます。
+[MQTTX](https://mqttx.app/ja)クライアントを使用してMQTTサーバーに接続し、`emqx/esp8266/led`トピックをサブスクライブして、"on"メッセージを送信してLEDを点灯し、"off"メッセージを送信してLEDを消灯させます。ESP8266 は起動時にユーザー名をシリアルモニターに出力します。MQTTX の接続設定に同じユーザー名を入力してください。これにより、MQTTX と ESP8266 が broker.emqx.io 上の同じトピック空間を共有します。
 
 ![MQTTX](https://assets.emqx.com/images/d99306b8e2735d185d94c0ca5a5132aa.png)
 

@@ -195,12 +195,21 @@ window.mqtt = mqtt
 ```javascript
 // renderer.js
 const clientId = 'mqttjs_' + Math.random().toString(16).substr(2, 8)
+// broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+// メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+const username =
+  'emqx-' +
+  Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) =>
+    b.toString(16).padStart(2, '0')
+  ).join('')
+console.log(`Username: ${username}`)
 
 const host = 'mqtt://broker.emqx.io:1883'
 
 const options = {
   keepalive: 30,
   clientId: clientId,
+  username: username,
   protocolId: 'MQTT',
   protocolVersion: 4,
   clean: true,
@@ -386,6 +395,8 @@ function onDisconnect() {
 ### クライアントのテスト
 
 この時点で、[MQTT 5.0クライアントツール - MQTTX](https://mqttx.app/ja)を使用して、クライアントとのメッセージ送受信をテストします。MQTTXもElectronで記述されています。
+
+アプリの接続フォームで、**Username** に長いランダムな文字列など、一意で推測されにくいユーザー名を設定してください。メッセージをやり取りするすべてのクライアントで同じユーザー名を使用してください。MQTTX の接続設定にも同じユーザー名を入力すると、MQTTX とアプリが broker.emqx.io 上の同じトピック空間を共有します。
 
 MQTTXを使用してクライアントにメッセージを送信すると、メッセージが適切に受信されていることがわかります。
 

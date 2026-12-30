@@ -109,6 +109,12 @@ const url = 'ws://broker.emqx.io:8083/mqtt'
     */
 // const url = 'mqtt://broker.emqx.io:1883'
 
+// broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+// メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+const username =
+  'emqx-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('')
+console.log(`Username: ${username}`)
+
 // Create an MQTT client instance
 const options = {
   // Clean session
@@ -116,7 +122,7 @@ const options = {
   connectTimeout: 4000,
   // Authentication
   clientId: 'emqx_test',
-  username: 'emqx_test',
+  username,
   password: 'emqx_test',
 }
 const client  = mqtt.connect(url, options)
@@ -146,13 +152,15 @@ MQTT.jsをグローバルにインストールした後、コマンドライン�
 例： `broker.emqx.io` に接続し、 `testtopic/#` のトピックを購読する：
 
 ```
-mqtt sub -t 'testtopic/#' -h 'broker.emqx.io' -v
+mqtt sub -t 'testtopic/#' -h 'broker.emqx.io' -u '<your-username>' -v
 ```
+
+`<your-username>` は、長いランダムな文字列など、一意で推測されにくいユーザー名に置き換えてください。メッセージをやり取りするすべてのクライアントで同じユーザー名を使用してください。
 
 例： `broker.emqx.io` に接続し、 `testtopic/hello` のトピックにメッセージを送信する。
 
 ```
-mqtt pub -t 'testtopic/hello' -h 'broker.emqx.io' -m 'from MQTT.js'
+mqtt pub -t 'testtopic/hello' -h 'broker.emqx.io' -u '<your-username>' -m 'from MQTT.js'
 ```
 
 より包括的なMQTTコマンドラインツールが必要な場合は、[MQTTX CLI](https://mqttx.app/cli)を参照することができます。
@@ -411,7 +419,7 @@ DEBUG=mqttjs* node index.js
 mqttjs connecting to an MQTT broker... +0ms
 mqttjs:client MqttClient :: options.protocol mqtt +0ms
 mqttjs:client MqttClient :: options.protocolVersion 4 +0ms
-mqttjs:client MqttClient :: options.username emqx_test +1ms
+mqttjs:client MqttClient :: options.username emqx-3f9c2a7b1d4e6f80 +1ms
 mqttjs:client MqttClient :: options.keepalive 60 +0ms
 mqttjs:client MqttClient :: options.reconnectPeriod 1000 +0ms
 mqttjs:client MqttClient :: options.rejectUnauthorized undefined +0ms

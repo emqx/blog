@@ -49,7 +49,7 @@ MQTTには柔軟性が高いことを考えると、これらのユースケー�
 その後、テレメトリデータに使用しているのと同じMQTT接続を使用して、カメラは転送を開始するコマンドをパブリッシュします。
 
 ```
-$ mqttx-cli pub -h broker.emqx.io \
+$ mqttx-cli pub -h broker.emqx.io -u '<your-username>' \
     --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/init' \
     --qos 1 \
     -m '{
@@ -58,6 +58,8 @@ $ mqttx-cli pub -h broker.emqx.io \
     "user_data": {"pipeline": "QA42"}
 }'
 ```
+
+`<your-username>` は、長いランダムな文字列など、一意で推測されにくいユーザー名に置き換えてください。メッセージをやり取りするすべてのクライアントで同じユーザー名を使用してください。
 
 ここで、カメラはファイルに関するメタデータ(ファイル名、サイズ、転送に関連付ける追加のユーザデータなど)を含むJSONペイロードを送信しています。必須のフィールドはファイル名のみです。それ以外はオプションです。EMQXは、このメタデータを保存し、転送が完了した後にそれに興味のある誰にでも利用可能にします。
 
@@ -72,11 +74,11 @@ EMQXはファイル名に任意のディレクトリ階層を許可せず、コ�
 1.2 MiBの大きなファイルを持っているカメラは、それを10セグメントの128 KiBに分割することにしました。その後、各セグメントを個別のコマンドとして送信します。
 
 ```
-$ mqttx-cli pub -h broker.emqx.io --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/0' --qos 1 -m '<bytes 0-131072>'
-$ mqttx-cli pub -h broker.emqx.io --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/131072' --qos 1 -m '<bytes 131072-262144>'
-$ mqttx-cli pub -h broker.emqx.io --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/262144' --qos 1 -m '<bytes 262144-393216>'
+$ mqttx-cli pub -h broker.emqx.io -u '<your-username>' --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/0' --qos 1 -m '<bytes 0-131072>'
+$ mqttx-cli pub -h broker.emqx.io -u '<your-username>' --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/131072' --qos 1 -m '<bytes 131072-262144>'
+$ mqttx-cli pub -h broker.emqx.io -u '<your-username>' --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/262144' --qos 1 -m '<bytes 262144-393216>'
 ...
-$ mqttx-cli pub -h broker.emqx.io --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/1179648' --qos 1 -m '<bytes 1179648-1234567>'
+$ mqttx-cli pub -h broker.emqx.io -u '<your-username>' --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/1179648' --qos 1 -m '<bytes 1179648-1234567>'
 ```
 
 各コマンドのトピック名には、セグメントのファイル内のオフセットが含まれ、メッセージペイロードはセグメントそのものです。最終的にブローカーは、対応するセグメントが正常に保存されたことを意味するReason Code `0`を含む`PUBACK`パケットで応答する必要があります。
@@ -86,10 +88,10 @@ $ mqttx-cli pub -h broker.emqx.io --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41
 ここでは、再接続後、カメラは残りのセグメントを32 KiBのチャンクで送信することにしました。
 
 ```
-$ mqttx-cli pub -h broker.emqx.io --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/262144' --qos 1 -m '<bytes 262144-294912>'
-$ mqttx-cli pub -h broker.emqx.io --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/294912' --qos 1 -m '<bytes 294912-327680>'
+$ mqttx-cli pub -h broker.emqx.io -u '<your-username>' --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/262144' --qos 1 -m '<bytes 262144-294912>'
+$ mqttx-cli pub -h broker.emqx.io -u '<your-username>' --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/294912' --qos 1 -m '<bytes 294912-327680>'
 ...
-$ mqttx-cli pub -h broker.emqx.io --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/1179648' --qos 1 -m '<bytes 1212416-1234567>'
+$ mqttx-cli pub -h broker.emqx.io -u '<your-username>' --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/1179648' --qos 1 -m '<bytes 1212416-1234567>'
 ```
 
 以前と同様に、ブローカーはReason Code `0`を含む`PUBACK`で応答します。
@@ -99,7 +101,7 @@ $ mqttx-cli pub -h broker.emqx.io --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41
 すべてのチャンクが送信されたら、カメラは転送が完了したことを示す最後のコマンドを送信します。
 
 ```
-$ mqttx-cli pub -h broker.emqx.io \
+$ mqttx-cli pub -h broker.emqx.io -u '<your-username>' \
     --topic '$file/0d7cd07cc4cf4a0ab072259297f4e41b/fin/1234567/1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef' \
     --qos 1 \
     -m ''

@@ -90,15 +90,17 @@ from paho.mqtt import client as mqtt_client
 
 #### TCPコネクション
 
-MQTT接続のブローカーアドレス、ポート、トピックを指定する必要があります。さらに、Python の random.randint 関数を使用して、接続用のランダムなクライアント ID を生成することができます。
+MQTT接続のブローカーアドレス、ポート、トピックを指定する必要があります。さらに、Python の random.randint 関数を使用して、接続用のランダムなクライアント ID を生成し、`secrets` モジュールを使用してランダムなユーザー名を生成することができます。
 
 ```
 broker = 'broker.emqx.io'
 port = 1883
 topic = "python/mqtt"
 client_id = f'python-mqtt-{random.randint(0, 1000)}'
-# username = 'emqx'
-# password = 'public'
+# broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+# メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+username = f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 ```
 
 > *詳しくは、ブログ「*[*MQTT接続の確立時にパラメータを設定する方法*](https://www.emqx.com/en/blog/how-to-set-parameters-when-establishing-an-mqtt-connection)*」をご確認ください。*
@@ -114,7 +116,7 @@ def connect_mqtt():
             print("Failed to connect, return code %d\n", rc)
     # Set Connecting Client ID
     client = mqtt_client.Client(client_id)
-    # client.username_pw_set(username, password)
+    client.username_pw_set(username)
     client.on_connect = on_connect
     client.connect(broker, port)
     return client
@@ -230,7 +232,9 @@ def subscribe(client: mqtt_client):
 ```
 # python 3.6
 
+import os
 import random
+import secrets
 import time
 
 from paho.mqtt import client as mqtt_client
@@ -241,8 +245,10 @@ port = 1883
 topic = "python/mqtt"
 # Generate a Client ID with the publish prefix.
 client_id = f'publish-{random.randint(0, 1000)}'
-# username = 'emqx'
-# password = 'public'
+# broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+# メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 def connect_mqtt():
     def on_connect(client, userdata, flags, rc):
@@ -252,7 +258,7 @@ def connect_mqtt():
             print("Failed to connect, return code %d\n", rc)
 
     client = mqtt_client.Client(client_id)
-    # client.username_pw_set(username, password)
+    client.username_pw_set(username)
     client.on_connect = on_connect
     client.connect(broker, port)
     return client
@@ -291,7 +297,9 @@ if __name__ == '__main__':
 ```
 # python3.6
 
+import os
 import random
+import secrets
 
 from paho.mqtt import client as mqtt_client
 
@@ -301,8 +309,10 @@ port = 1883
 topic = "python/mqtt"
 # Generate a Client ID with the subscribe prefix.
 client_id = f'subscribe-{random.randint(0, 100)}'
-# username = 'emqx'
-# password = 'public'
+# broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+# メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 
 def connect_mqtt() -> mqtt_client:
@@ -313,7 +323,7 @@ def connect_mqtt() -> mqtt_client:
             print("Failed to connect, return code %d\n", rc)
 
     client = mqtt_client.Client(client_id)
-    # client.username_pw_set(username, password)
+    client.username_pw_set(username)
     client.on_connect = on_connect
     client.connect(broker, port)
     return client
@@ -341,7 +351,7 @@ if __name__ == '__main__':
 
 ### メッセージ・サブスクライブ
 
-MQTT subscription script `sub.py` を実行すると、クライアントが正常に接続され、パブリッシャーがメッセージを発行するのを待ち始めたことがわかります。
+MQTT subscription script `sub.py` を実行すると、クライアントが正常に接続され、パブリッシャーがメッセージを発行するのを待ち始めたことがわかります。スクリプトは最初に `Username: emqx-3f9c2a7b1d4e6f80` のようにユーザー名を出力します。
 
 ```
 python3 sub.py
@@ -351,10 +361,10 @@ python3 sub.py
 
 ### メッセージ・パブリッシュ
 
-MQTTメッセージ発行スクリプト `pub.py` を実行すると、クライアントは正常に接続し、5つのメッセージを発行することがわかります。同時に、sub.pyも5つのメッセージを正常に受信することができます。
+`sub.py` が出力したユーザー名を指定してMQTTメッセージ発行スクリプト `pub.py` を実行すると、クライアントは正常に接続し、5つのメッセージを発行することがわかります。同時に、sub.pyも5つのメッセージを正常に受信することができます。どちらのスクリプトも環境変数 `MQTT_USERNAME` からユーザー名を読み取り、設定されていない場合は新しいユーザー名を生成します。メッセージをやり取りするには、両方のスクリプトで同じユーザー名を使用する必要があります。
 
 ```
-python3 pub.py
+MQTT_USERNAME=<username> python3 pub.py
 ```
 
 ![Publish MQTT Messages](https://assets.emqx.com/images/cff08d70fe77b9a2391672f3816ba260.png)

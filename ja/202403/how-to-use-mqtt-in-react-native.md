@@ -48,6 +48,11 @@ const options = {
   path: '/testTopic',
   id: 'id_' + parseInt(Math.random()*100000)
 };
+// broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+// メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+const username =
+  'emqx-' + Array.from({ length: 16 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+console.log(`Username: ${username}`);
 client = new Paho.MQTT.Client(options.host, options.port, options.path);
 ```
 
@@ -60,6 +65,7 @@ client = new Paho.MQTT.Client(options.host, options.port, options.path);
       () => {
         client.connect({
           onSuccess: this.onConnect,
+          userName: username,
           useSSL: false,
           timeout: 3,
           onFailure: this.onFailure
@@ -118,7 +124,7 @@ npx react-native run-ios
 
 ## MQTT接続テスト
 
-[MQTT 5.0クライアントツール - MQTTX](https://mqttx.app/ja)を使用して、関連するテストを実行します。 react-native-demoという名前の接続を作成し、すべての構成項目でデフォルト値を使用し、接続に成功した後に、トピック名`testTopic`でサブスクリプションを追加するために、接続ボタンをクリックします。
+[MQTT 5.0クライアントツール - MQTTX](https://mqttx.app/ja)を使用して、関連するテストを実行します。 react-native-demoという名前の接続を作成し、**Username** にはアプリが起動時にコンソールへ出力するユーザー名を入力し（これにより、MQTTX とアプリが broker.emqx.io 上の同じトピック空間を共有します）、その他の構成項目ではデフォルト値を使用し、接続に成功した後に、トピック名`testTopic`でサブスクリプションを追加するために、接続ボタンをクリックします。
 
 ![MQTT Client - MQTTX](https://assets.emqx.com/images/b5953d65971448432bd25f305b410fb3.png)
 

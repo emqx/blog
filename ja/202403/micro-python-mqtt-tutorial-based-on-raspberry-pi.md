@@ -63,12 +63,17 @@ micropython -m upip install umqtt.simple
 
 ```python
 # sub.py
+import binascii
+import os
 import time
 from umqtt.simple import MQTTClient
 
 SERVER="broker.emqx.io"
 ClientID = f'raspberry-sub-{time.time_ns()}'
-user = "emqx"
+# broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+# メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+user = os.getenv('MQTT_USERNAME') or 'emqx-' + binascii.hexlify(os.urandom(8)).decode()
+print(f'Username: {user}')
 password = "public"
 topic = "raspberry/mqtt"
 msg = b'{"msg":"hello"}'
@@ -99,12 +104,17 @@ if __name__ == "__main__":
 
 ```python
 # pub.py
+import binascii
+import os
 import time
 from umqtt.simple import MQTTClient
 
 server="broker.emqx.io"
 ClientID = f'raspberry-pub-{time.time_ns()}'
-user = "emqx"
+# broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+# メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+user = os.getenv('MQTT_USERNAME') or 'emqx-' + binascii.hexlify(os.urandom(8)).decode()
+print(f'Username: {user}')
 password = "public"
 topic = "raspberry/mqtt"
 msg = b'{"msg":"hello"}'
@@ -137,6 +147,8 @@ while True:
 
 以下のテストは、[MQTT 5.0クライアントツール - MQTTX](https://mqttx.app/ja)を使用して実行します。
 
+各スクリプトは起動時にユーザー名を出力します。ユーザー名は環境変数 `MQTT_USERNAME` から読み取り、設定されていない場合は新しいユーザー名を生成します。MQTTX の接続設定に同じユーザー名を入力してください。これにより、MQTTX とスクリプトが broker.emqx.io 上の同じトピック空間を共有します。
+
 ### サブスクライブのテスト
 
 1. ターミナルを開き、MicroPythonコードを実行してメッセージを受信します。
@@ -147,7 +159,7 @@ while True:
 
    ![micropython sub](https://assets.emqx.com/images/5aceddabb0706609862ba8f6c8436c14.png)
 
-2. MQTTXクライアントを使用して、MQTTサーバーに接続し、`raspberry/mqtt`トピックにメッセージを送信します。
+2. MQTTXクライアントを使用して、`sub.py` が出力したユーザー名でMQTTサーバーに接続し、`raspberry/mqtt`トピックにメッセージを送信します。
 
    ![MQTT client tool](https://assets.emqx.com/images/8ebd27d6b93c80dd77a44571557e8bfe.png)
 
@@ -159,10 +171,10 @@ while True:
 
 1. MQTTXクライアントで`raspberry/mqtt`トピックをサブスクライブします。
 
-2. ターミナルでMicroPythonコードを実行し、メッセージをパブリッシュします。
+2. MQTTXと同じユーザー名を指定してターミナルでMicroPythonコードを実行し、メッセージをパブリッシュします。
 
    ```shell
-   micropython pub.py
+   MQTT_USERNAME=<username> micropython pub.py
    ```
 
    ![Publish MQTT messages](https://assets.emqx.com/images/cdd350b4bb8e9506225f922de1e295dd.png)

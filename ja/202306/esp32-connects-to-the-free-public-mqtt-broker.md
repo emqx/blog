@@ -109,12 +109,14 @@ PubSubClientライブラリをインストールするには、以下の手順�
    // MQTT Broker
    const char *mqtt_broker = "broker.emqx.io";
    const char *topic = "emqx/esp32";
-   const char *mqtt_username = "emqx";
+   // broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+   // メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+   char mqtt_username[22];  // "emqx-" + ランダムな16桁の16進数。Wi-Fi 接続後に設定します
    const char *mqtt_password = "public";
    const int mqtt_port = 1883;
    ```
 
-3. シリアル接続を開いてプログラム結果を表示し、Wi-Fiネットワークへの接続を確立する。
+3. シリアル接続を開いてプログラム結果を表示し、Wi-Fiネットワークへの接続を確立してから、ランダムなMQTTユーザー名を生成して出力する。
 
    ```
    // Set software serial baud to 115200;
@@ -125,6 +127,10 @@ PubSubClientライブラリをインストールするには、以下の手順�
        delay(500);
        Serial.println("Connecting to WiFi..");
    }
+   // esp_random() が真の乱数を返すよう、Wi-Fi 接続後にユーザー名を生成します
+   snprintf(mqtt_username, sizeof(mqtt_username), "emqx-%08lx%08lx",
+            (unsigned long)esp_random(), (unsigned long)esp_random());
+   Serial.printf("Username: %s\n", mqtt_username);
    ```
 
 4. PubSubClient を使用して MQTT ブローカとの接続を確立する。
@@ -229,7 +235,9 @@ const char *password = "xxxxx";  // Enter Wi-Fi password
 // MQTT Broker
 const char *mqtt_broker = "broker.emqx.io";
 const char *topic = "emqx/esp32";
-const char *mqtt_username = "emqx";
+// broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+// メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+char mqtt_username[22];  // "emqx-" + ランダムな16桁の16進数。Wi-Fi 接続後に設定します
 const char *mqtt_password = "public";
 const int mqtt_port = 1883;
 
@@ -246,6 +254,10 @@ void setup() {
         Serial.println("Connecting to WiFi..");
     }
     Serial.println("Connected to the Wi-Fi network");
+    // esp_random() が真の乱数を返すよう、Wi-Fi 接続後にユーザー名を生成します
+    snprintf(mqtt_username, sizeof(mqtt_username), "emqx-%08lx%08lx",
+             (unsigned long)esp_random(), (unsigned long)esp_random());
+    Serial.printf("Username: %s\n", mqtt_username);
     //connecting to a mqtt broker
     client.setServer(mqtt_broker, mqtt_port);
     client.setCallback(callback);
@@ -294,11 +306,11 @@ void loop() {
    6. コードがアップロードされたら、ESP32をコンピューターから取り外します。
    7. ESP32を適切な電源に接続して電源を入れます。
 
-2. シリアルモニターを開き、ボーレートを115200に設定する。次に、シリアルモニターで出力をモニターして、ESP32の接続状態を確認します。
+2. シリアルモニターを開き、ボーレートを115200に設定する。次に、シリアルモニターで出力をモニターして、ESP32の接続状態を確認します。ESP32 は MQTT ユーザー名も出力します（例: `Username: emqx-3f9c2a7b1d4e6f80`）。
 
    ![ESP32 serial monitor](https://assets.emqx.com/images/b3092b5bc576e59e3d964020cd73598f.png)
 
-3. MQTTX クライアントを使用して MQTT ブローカとの接続を確立し、 `Hi, I'm MQTTX` などのメッセージを ESP32 にパブリッシュします。
+3. MQTTX クライアントを使用して MQTT ブローカとの接続を確立し、 `Hi, I'm MQTTX` などのメッセージを ESP32 にパブリッシュします。ESP32 は起動時にユーザー名をシリアルモニターに出力します。MQTTX の接続設定に同じユーザー名を入力してください。これにより、MQTTX と ESP32 が broker.emqx.io 上の同じトピック空間を共有します。
 
    *MQTTXは、macOS、Linux、Windows上で動作するエレガントなクロスプラットフォームMQTT 5.0デスクトップクライアントです。そのユーザーフレンドリーなチャットスタイルのインターフェースにより、ユーザーは簡単に複数のMQTT/MQTTS接続を作成し、MQTTメッセージをサブスクライブ/パブリッシュすることができます。*
 
