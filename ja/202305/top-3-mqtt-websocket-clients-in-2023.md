@@ -53,8 +53,13 @@ npm install mqtt -g
 
 ```
 var mqtt = require('mqtt')
+var crypto = require('crypto')
+// broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+// メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+var username = 'emqx-' + crypto.randomBytes(8).toString('hex')
+console.log('Username: ' + username)
 // Connect the 8083 port with `ws` protocol.
-var client = mqtt.connect('ws://broker.emqx.io:8083/mqtt')
+var client = mqtt.connect('ws://broker.emqx.io:8083/mqtt', { username: username })
 
 client.on('connect', function () {
   // Subscribe to a topic
@@ -102,6 +107,8 @@ GitHubプロジェクトです： [https://github.com/emqx/MQTTX/tree/main/web](
 1. Web ブラウザで [MQTTX Web](https://mqttx.app/web-client/) を開きます。
 
 2. WebSocketを使用して[MQTT接続](https://www.emqx.com/en/blog/how-to-set-parameters-when-establishing-an-mqtt-connection)を作成します：
+
+   **ユーザー名**には、長いランダムな文字列など、一意で推測されにくいユーザー名を設定してください。メッセージをやり取りするすべてのクライアントで同じユーザー名を使用してください。
 
    ![Create an MQTT connection](https://assets.emqx.com/images/d2ac378be20377c69c7387c77cd2cf93.png)
 

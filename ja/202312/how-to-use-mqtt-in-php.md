@@ -62,7 +62,10 @@ MQTTブローカー接続アドレス、ポート、トピックを設定しま�
 $server   = 'broker.emqx.io';
 $port     = 1883;
 $clientId = rand(5, 15);
-$username = 'emqx_user';
+// broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+// メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+$username = 'emqx-' . bin2hex(random_bytes(8));
+printf("Username: %s\n", $username);
 $password = 'public';
 $clean_session = false;
 $mqtt_version = MqttClient::MQTT_3_1_1;
@@ -136,7 +139,10 @@ use \PhpMqtt\Client\ConnectionSettings;
 $server   = 'broker.emqx.io';
 $port     = 1883;
 $clientId = rand(5, 15);
-$username = 'emqx_user';
+// broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+// メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+$username = 'emqx-' . bin2hex(random_bytes(8));
+printf("Username: %s\n", $username);
 $password = 'public';
 $clean_session = false;
 $mqtt_version = MqttClient::MQTT_3_1_1;

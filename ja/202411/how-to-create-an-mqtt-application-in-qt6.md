@@ -94,9 +94,16 @@ cd examples/mqtt/simpleclient
 m_client = new QMqttClient(this);
 m_client->setHostname(ui->lineEditHost->text());
 m_client->setPort(static_cast<quint16>(ui->spinBoxPort->value()));
+// broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+// メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+const QString username = QString("emqx-%1").arg(QRandomGenerator::system()->generate64(), 16, 16, QChar('0'));
+m_client->setUsername(username);
+ui->editLog->insertPlainText(u"Username: "_s + username + u'\n');
 ```
 
 クライアントIDは設定せず、自動的に生成されます。
+
+公式サンプルではユーザー名を設定していません。上記コードの最後の数行と、`mainwindow.cpp` の先頭に `#include <QRandomGenerator>` を追加して、クライアントにランダムなユーザー名を設定します。アプリケーションは起動時にこのユーザー名をログウィンドウに出力します。
 
 次に、[QMqttClient::messageReceived](https://doc.qt.io/qt-6/qmqttclient.html#messageReceived)()に接続し、ブローカーから送信されたすべてのメッセージを受信します。
 

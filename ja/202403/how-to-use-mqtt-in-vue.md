@@ -62,6 +62,15 @@ vue create vue-mqtt-test
 <script>
 import mqtt from "mqtt";
 
+// broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+// メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+const username =
+  "emqx-" +
+  Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) =>
+    b.toString(16).padStart(2, "0")
+  ).join("");
+console.log(`Username: ${username}`);
+
 export default {
   data() {
     return {
@@ -77,7 +86,7 @@ export default {
         reconnectPeriod: 4000, // ms
         clientId: "emqx_vue_" + Math.random().toString(16).substring(2, 8),
         // auth
-        username: "emqx_test",
+        username,
         password: "emqx_test",
       },
       subscription: {
@@ -219,6 +228,8 @@ destroyConnection() {
 ![vueui.png](https://assets.emqx.com/images/b6563b0eb66eb51a2a02776889016a18.png)
 
 [MQTT 5.0クライアントツール - MQTTX](https://mqttx.app/ja)を別のクライアントとして使用し、メッセージングをテストします。
+
+アプリは起動時にユーザー名を出力します。MQTTX の接続設定に同じユーザー名を入力してください。これにより、MQTTX とアプリが broker.emqx.io 上の同じトピック空間を共有します。
 
 ![vuemqttx.png](https://assets.emqx.com/images/2013cbab1bdffcae69b817bfebb4a33f.png)
 

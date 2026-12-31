@@ -50,6 +50,8 @@ git clone https://github.com/CE-SDV-Unity/M2MqttUnity.git
 
 ## 接続と購読
 
+`Play`ボタンを押す前に、M2MQTT GameObjectを選択し、Inspectorで **Mqtt User Name** に、長いランダムな文字列など、一意で推測されにくいユーザー名を設定してください。メッセージをやり取りするすべてのクライアントで同じユーザー名を使用してください。
+
 `Play`ボタンを押してアプリケーションを実行します。`Game`タブには、ブローカーアドレス入力ボックスにデフォルトでオフラインのブローカーが表示されます。事前に準備したパブリックMQTTブローカー（`broker.emqx.io`）に置き換える必要があります。
 
 ![Press `Play` to run the application](https://assets.emqx.com/images/ed8a1df0d2f4a6623c1be3a0de599554.png)
@@ -126,7 +128,7 @@ public void SetBrokerAddress(string brokerAddress)
 
 ## MQTTメッセージのパブリッシュ
 
-別のクライアントとして[**MQTTクライアントツール - MQTTX**](https://mqttx.app/)を使用して、メッセージのパブリッシュと受信をテストします。
+別のクライアントとして[**MQTTクライアントツール - MQTTX**](https://mqttx.app/)を使用して、メッセージのパブリッシュと受信をテストします。MQTTX の接続設定には、**Mqtt User Name** に設定したものと同じユーザー名を入力してください。これにより、MQTTX とゲームクライアントが broker.emqx.io 上の同じトピック空間を共有します。
 
 ![MQTTX Client Tool - MQTTX](https://assets.emqx.com/images/e4c4c7b8881eb127ff0555e9eb68084d.png)
 

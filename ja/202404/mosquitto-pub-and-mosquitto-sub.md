@@ -13,9 +13,11 @@ MQTTブローカーとクライアントツールを含むMosquittoパッケー�
   例：
 
   ```shell
-  mosquitto_sub -h broker.emqx.io -p 1883 -t 'testtopic/#'
-  mosquitto_pub -h broker.emqx.io -p 1883 -t 'testtopic/1' -m 'hello'
+  mosquitto_sub -h broker.emqx.io -p 1883 -u '<your-username>' -t 'testtopic/#'
+  mosquitto_pub -h broker.emqx.io -p 1883 -u '<your-username>' -t 'testtopic/1' -m 'hello'
   ```
+
+  `<your-username>` は、長いランダムな文字列など、一意で推測されにくいユーザー名に置き換えてください。メッセージをやり取りするすべてのクライアントで同じユーザー名を使用してください。
 
 - **軽量でユーザーフレンドリー**：迅速な開発ニーズに対応し、インストールと開始が容易な軽量ツールとして設計されています。
 
@@ -97,7 +99,7 @@ MQTTX CLIはMosquitto_pub/subと同じ利点を共有しています。さらに
   **例：**
 
   ```shell
-  mqttx conn -h 'broker.emqx.io' -p 1883 -u 'admin' -P 'public
+  mqttx conn -h 'broker.emqx.io' -p 1883 -u '<your-username>' -P 'public'
   ```
 
   この特別なコマンドは、ブローカーとの接続を検証するプロセスを簡素化し、開発者がさらなるMQTT操作を行う前にセットアップが正しく構成されていることを確認するための迅速で効率的なステップにしています。
@@ -118,7 +120,7 @@ MQTTX CLIはMosquitto_pub/subと同じ利点を共有しています。さらに
   例：
 
   ```shell
-  ❯ mqttx sub -h broker.emqx.io -p 1883 -t 'testtopic/#'
+  ❯ mqttx sub -h broker.emqx.io -p 1883 -u '<your-username>' -t 'testtopic/#'
   [3/1/2024] [3:59:44 PM] › …  Connecting...
   [3/1/2024] [3:59:45 PM] › ✔  Connected
   [3/1/2024] [3:59:45 PM] › …  Subscribing to testtopic/#...
@@ -178,7 +180,7 @@ MQTTX CLIはMosquitto_pub/subと同じ利点を共有しています。さらに
   例：
 
   ```shell
-  mqttx sub -h broker.emqx.io -p 1883 -t 'testtopic/json/data' --format json
+  mqttx sub -h broker.emqx.io -p 1883 -u '<your-username>' -t 'testtopic/json/data' --format json
   ```
 
   これにより、多様なデータ解釈と操作が可能になり、幅広いIoTアプリケーションの要件に対応できます。

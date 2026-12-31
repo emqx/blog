@@ -94,6 +94,8 @@ Websocket Port: 8083
 
    ```rust
    use rumqttc::{Client, LastWill, MqttOptions, QoS};
+   use std::collections::hash_map::RandomState;
+   use std::hash::{BuildHasher, Hasher};
    use std::thread;
    use std::time::Duration;
    
@@ -109,6 +111,11 @@ Websocket Port: 8083
    
        // MQTT接続オプションとラストウィルメッセージを設定する
        let mut mqttoptions = MqttOptions::new("test-1", "broker.emqx.io", 1883);
+       // broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+       // メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+       let username = format!("emqx-{:016x}", RandomState::new().build_hasher().finish());
+       println!("Username: {username}");
+       mqttoptions.set_credentials(username, "");
        let will = LastWill::new("hello/world", "good bye", QoS::AtMostOnce, false);
        mqttoptions
            .set_keep_alive(Duration::from_secs(5))
@@ -169,6 +176,7 @@ Websocket Port: 8083
 
    ```shell
    $ ./target/debug/syncpubsub
+   Username: emqx-3f9c2a7b1d4e6f80
    0. Notification = Incoming(ConnAck(ConnAck { session_present: false, code: Success }))
    1. Notification = Outgoing(Subscribe(1))
    2. Notification = Outgoing(Publish(2))
@@ -210,7 +218,9 @@ Websocket Port: 8083
    use tokio::{task, time};
    
    use rumqttc::{AsyncClient, MqttOptions, QoS};
+   use std::collections::hash_map::RandomState;
    use std::error::Error;
+   use std::hash::{BuildHasher, Hasher};
    use std::time::Duration;
    
    /*
@@ -231,6 +241,11 @@ Websocket Port: 8083
    
        // MQTT接続オプションを設定する
        let mut mqttoptions = MqttOptions::new("test-1", "broker.emqx.io", 1883);
+       // broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+       // メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+       let username = format!("emqx-{:016x}", RandomState::new().build_hasher().finish());
+       println!("Username: {username}");
+       mqttoptions.set_credentials(username, "");
        mqttoptions.set_keep_alive(Duration::from_secs(5));
        
        // 非同期MQTTクライアントとイベントループを作成した
@@ -306,6 +321,7 @@ Websocket Port: 8083
 
    ```shell
    $ ./target/debug/asyncpubsub
+   Username: emqx-3f9c2a7b1d4e6f80
    Event = Incoming(ConnAck(ConnAck { session_present: false, code: Success }))
    Event = Outgoing(Subscribe(1))
    Event = Outgoing(Publish(2))

@@ -114,13 +114,15 @@ MQTTでは、共有サブスクリプショングループ内のセッション�
 3つのターミナルウィンドウを開き、以下のコマンドを使用して、[無料のパブリックMQTTブローカー](https://www.emqx.com/ja/mqtt/public-mqtt5-broker) に接続し、それぞれ `$share/consumer1/sport/+`、`$share/consumer1/sport/+`、および `$share/consumer2/sport/+` のトピックにサブスクライブする3つのクライアントを作成します：
 
 ```shell
-mqttx sub -h 'broker.emqx.io' --topic '$share/consumer1/sport/+'
+mqttx sub -h 'broker.emqx.io' -u '<your-username>' --topic '$share/consumer1/sport/+'
 ```
+
+`<your-username>` は、長いランダムな文字列など、一意で推測されにくいユーザー名に置き換えてください。メッセージをやり取りするすべてのクライアントで同じユーザー名を使用してください。
 
 次に、新しいターミナルウィンドウを開き、以下のコマンドを使用して `sport/tennis` トピックに6つのメッセージを発行します。ここでは `--multiline` オプションを使用して、Enterキーを押すたびに複数のメッセージを送信します：
 
 ```shell
-mqttx pub -h 'broker.emqx.io' --topic sport/tennis -s --stdin --multiline
+mqttx pub -h 'broker.emqx.io' -u '<your-username>' --topic sport/tennis -s --stdin --multiline
 ```
 
 EMQXにおける共有サブスクリプションのデフォルトのロードバランシング戦略は **ラウンドロビン** です。そのため、`consumer1` グループ内の2つのサブスクライバーが交互に発行したメッセージを受信するのが見られます。一方、共有サブスクリプショングループ `consumer2` にはサブスクライバーが1つしかいないため、すべてのメッセージを受信します：

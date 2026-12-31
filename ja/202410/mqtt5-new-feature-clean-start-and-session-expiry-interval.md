@@ -107,11 +107,13 @@ MQTTでは、ライフサイクルがネットワーク接続よりも長いセ�
 
    ![MQTTX](https://assets.emqx.com/images/3c9de957f47a29255265e3c194f5c050.png)
 
-2. `sub`という名前のクライアント接続を作成し、MQTTバージョンを5.0に設定、**クリーンスタート**を有効にし、**セッション有効期限間隔**を300秒に設定します。その後、[無料のパブリックMQTTサーバー](https://www.emqx.com/en/mqtt/public-mqtt5-broker)に接続し、トピック`mqttx_290c747e/test`にサブスクライブします：
+2. `sub`という名前のクライアント接続を作成し、MQTTバージョンを5.0に設定、**クリーンスタート**を有効にし、**セッション有効期限間隔**を300秒に、**ユーザー名**を`<your-username>`に設定します。その後、[無料のパブリックMQTTサーバー](https://www.emqx.com/en/mqtt/public-mqtt5-broker)に接続し、トピック`mqttx_290c747e/test`にサブスクライブします：
+
+   `<your-username>` は、長いランダムな文字列など、一意で推測されにくいユーザー名に置き換えてください。メッセージをやり取りするすべてのクライアントで同じユーザー名を使用してください。
 
    ![MQTTX New Connection](https://assets.emqx.com/images/2e21f2a679152c5a59d21ed8b5c26777.png)
 
-3. `pub`という名前のクライアント接続を作成し、トピック`mqttx_290c747e/test`にメッセージを発行します。メッセージ内容は任意に設定できます。クライアント`sub`がこれらのメッセージを受信するのを確認します。その後、クライアント`sub`を切断し、クライアント`pub`を通じてメッセージの発行を続けます：
+3. 同じユーザー名で`pub`という名前のクライアント接続を作成し、トピック`mqttx_290c747e/test`にメッセージを発行します。メッセージ内容は任意に設定できます。クライアント`sub`がこれらのメッセージを受信するのを確認します。その後、クライアント`sub`を切断し、クライアント`pub`を通じてメッセージの発行を続けます：
 
    ![MQTTX publish messages](https://assets.emqx.com/images/46210f16fd8327e7ba968bb0cb2b18c0.png)
 
@@ -124,7 +126,7 @@ MQTTでは、ライフサイクルがネットワーク接続よりも長いセ�
 上記は、MQTTセッションがオフラインのクライアントのためにメッセージをキャッシュする能力です。ターミナルインターフェースでは、コマンドラインツールの[MQQTX CLI](https://mqttx.app/cli)を使用して上記の操作を完了することもできます。まず、以下のコマンドを使用してトピックにサブスクライブします。サブスクリプションが成功した後、ターミナルで`Ctrl+C`を入力してクライアントを切断します：
 
 ```shell
-mqttx sub -h 'broker.emqx.io' --mqtt-version 5 --client-id mqttx_290c747e \
+mqttx sub -h 'broker.emqx.io' -u '<your-username>' --mqtt-version 5 --client-id mqttx_290c747e \
 --session-expiry-interval 300 --topic mqttx_290c747e/test
 …  Connecting...
 ✔  Connected
@@ -136,13 +138,13 @@ mqttx sub -h 'broker.emqx.io' --mqtt-version 5 --client-id mqttx_290c747e \
 次に、以下のコマンドを使用してトピック`mqttx_290c747e/test`にメッセージを発行します：
 
 ```shell
-mqttx pub -h 'broker.emqx.io' --topic mqttx_290c747e/test --message "hello world"
+mqttx pub -h 'broker.emqx.io' -u '<your-username>' --topic mqttx_290c747e/test --message "hello world"
 ```
 
 発行が成功した後、サブスクライバーへの接続を復元します。以下のコマンドでは、以前と同じクライアントIDを維持し、`--no-clean`オプションを設定しています。これにより、サブスクライバーが接続前に発行されたメッセージを即座に受信するのが確認できます：
 
 ```shell
-mqttx sub -h 'broker.emqx.io' --mqtt-version 5 --client-id mqttx_290c747e \
+mqttx sub -h 'broker.emqx.io' -u '<your-username>' --mqtt-version 5 --client-id mqttx_290c747e \
 --no-clean --session-expiry-interval 300 --topic mqttx_290c747e/test
 …  Connecting...
 ✔  Connected

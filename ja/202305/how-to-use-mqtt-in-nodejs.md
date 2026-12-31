@@ -92,15 +92,20 @@ MQTT.jsクライアントライブラリのインポート
 
 ```
 const mqtt = require('mqtt')
+const crypto = require('crypto')
 ```
 
-MQTT接続を確立するために、接続アドレス、ポート、クライアントIDを設定する必要がある。この例では、クライアントIDの生成にJavaScriptに内蔵されている乱数生成関数を利用しています。
+MQTT接続を確立するために、接続アドレス、ポート、クライアントIDを設定する必要がある。この例では、クライアントIDの生成にJavaScriptに内蔵されている乱数生成関数を利用しています。また、`crypto` モジュールでランダムなユーザー名を生成し、出力します。
 
 ```
 const protocol = 'mqtt'
 const host = 'broker.emqx.io'
 const port = '1883'
 const clientId = `mqtt_${Math.random().toString(16).slice(3)}`
+// broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+// メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+const username = `emqx-${crypto.randomBytes(8).toString('hex')}`
+console.log(`Username: ${username}`)
 
 const connectUrl = `${protocol}://${host}:${port}`
 ```
@@ -112,7 +117,7 @@ const client = mqtt.connect(connectUrl, {
   clientId,
   clean: true,
   connectTimeout: 4000,
-  username: 'emqx',
+  username,
   password: 'public',
   reconnectPeriod: 1000,
 })
@@ -150,11 +155,16 @@ MQTTでTLSを使用することで、情報の機密性と完全性を確保し�
 
 ```
 const fs = require('fs')
+const crypto = require('crypto')
 
 const protocol = 'mqtts'
 const host = 'broker.emqx.io'
 const port = '8883'
 const clientId = `mqtt_${Math.random().toString(16).slice(3)}`
+// broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+// メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+const username = `emqx-${crypto.randomBytes(8).toString('hex')}`
+console.log(`Username: ${username}`)
 
 const connectUrl = `${protocol}://${host}:${port}`
 
@@ -162,7 +172,7 @@ const client = mqtt.connect(connectUrl, {
   clientId,
   clean: true,
   connectTimeout: 4000,
-  username: 'emqx',
+  username,
   password: 'public',
   reconnectPeriod: 1000,
 
@@ -175,11 +185,16 @@ const client = mqtt.connect(connectUrl, {
 
 ```
 const fs = require('fs')
+const crypto = require('crypto')
 
 const protocol = 'mqtts'
 const host = 'broker.emqx.io'
 const port = '8883'
 const clientId = `mqtt_${Math.random().toString(16).slice(3)}`
+// broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+// メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+const username = `emqx-${crypto.randomBytes(8).toString('hex')}`
+console.log(`Username: ${username}`)
 
 const connectUrl = `${protocol}://${host}:${port}`
 
@@ -187,7 +202,7 @@ const client = mqtt.connect(connectUrl, {
   clientId,
   clean: true,
   connectTimeout: 4000,
-  username: 'emqx',
+  username,
   password: 'public',
   reconnectPeriod: 1000,
 
@@ -308,10 +323,15 @@ client.end(false, {}, () => {
 
 ```
 const mqtt = require('mqtt')
+const crypto = require('crypto')
 
 const host = 'broker.emqx.io'
 const port = '1883'
 const clientId = `mqtt_${Math.random().toString(16).slice(3)}`
+// broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+// メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+const username = `emqx-${crypto.randomBytes(8).toString('hex')}`
+console.log(`Username: ${username}`)
 
 const connectUrl = `mqtt://${host}:${port}`
 
@@ -319,7 +339,7 @@ const client = mqtt.connect(connectUrl, {
   clientId,
   clean: true,
   connectTimeout: 4000,
-  username: 'emqx',
+  username,
   password: 'public',
   reconnectPeriod: 1000,
 })
@@ -367,6 +387,8 @@ npm start
 ![NodeJS MQTT Start](https://assets.emqx.com/images/9897e6cd56163dfe7139cf6d84361e63.png)
 
 クライアントがMQTTブローカーに正常に接続し、トピックをサブスクライブし、メッセージを受信し、正常にパブリッシュしたことがわかります。このとき、もう1つのクライアントとしてMQTT Client Tool - MQTTXを使用して、メッセージの公開と受信のテストを行うことにします。
+
+サンプルプログラムは起動時にユーザー名を出力します。MQTTX の接続設定に同じユーザー名を入力してください。これにより、MQTTX とサンプルプログラムが broker.emqx.io 上の同じトピック空間を共有します。
 
 ![MQTTX](https://assets.emqx.com/images/5c841598f78eed0b186572165832f861.png)
 

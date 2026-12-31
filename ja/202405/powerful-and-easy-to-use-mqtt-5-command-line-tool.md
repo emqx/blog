@@ -104,15 +104,17 @@ MQTTX CLIの動作をテストするには、まずMQTTサーバーに接続す�
 **サブスクライブ**
 
 ```shell
-mqttx sub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883
+mqttx sub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883 -u '<your-username>'
 ```
+
+`<your-username>` は、長いランダムな文字列など、一意で推測されにくいユーザー名に置き換えてください。メッセージをやり取りするすべてのクライアントで同じユーザー名を使用してください。
 
 次に、先ほどサブスクライブしたトピックにメッセージをパブリッシュしてみましょう。リスニングサブスクライバーを実行したままにし、新しいターミナルウィンドウを作成して、以下のコマンドを入力します。
 
 **パブリッシュ**
 
 ```shell
-mqttx pub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883 -m 'hello from MQTTX CLI!'
+mqttx pub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883 -u '<your-username>' -m 'hello from MQTTX CLI!'
 ```
 
 この時点で、トピックをサブスクライブするコマンドのウィンドウに、先ほどパブリッシュされたメッセージが表示されます。
@@ -124,12 +126,12 @@ mqttx pub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883 -m 'hello from MQTTX CLI!'
 MQTTX CLIは、pubコマンドを使用して複数のメッセージをパブリッシュすることもサポートしています。エディターのコマンドに-Mパラメーターと-sパラメーターを追加し、各エントリを改行で区切るだけです。
 
 ```shell
-mqttx pub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883 -s -M
+mqttx pub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883 -u '<your-username>' -s -M
 ```
 
 ![Publishing multiple messages](https://assets.emqx.com/images/3d565168651086abf2540de4a826af55.png)
 
-最後に、MQTTX CLIと同じMQTTサービスにMQTTXデスクトップクライアントを接続することで、MQTTX CLIの機能をテストおよび検証します。MQTTX CLIを使用してメッセージをパブリッシュし、MQTTXデスクトップクライアントを介してそれを受信し、その逆のプロセスでMQTTXデスクトップクライアントを使用してMQTTX CLIにメッセージを送信します。この時点で、両側がそれぞれの送受信メッセージを受信していることがわかります。
+最後に、MQTTX CLIと同じMQTTサービスに同じユーザー名でMQTTXデスクトップクライアントを接続することで、MQTTX CLIの機能をテストおよび検証します。MQTTX CLIを使用してメッセージをパブリッシュし、MQTTXデスクトップクライアントを介してそれを受信し、その逆のプロセスでMQTTXデスクトップクライアントを使用してMQTTX CLIにメッセージを送信します。この時点で、両側がそれぞれの送受信メッセージを受信していることがわかります。
 
 ![MQTTX desktop client ](https://assets.emqx.com/images/2a79737764ec04f5a1344ad84a06c3e5.png)
 

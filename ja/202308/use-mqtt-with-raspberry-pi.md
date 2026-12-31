@@ -95,7 +95,14 @@ pip3 install paho-mqtt
 
 ```
 # test_connect.py 
+import secrets
+
 import paho.mqtt.client as mqtt 
+
+# broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+# メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+username = f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 # The callback function. It will be triggered when trying to connect to the MQTT broker
 # client is the client instance connected this time
@@ -110,6 +117,7 @@ def on_connect(client, userdata, flags, rc):
         print(f"Connected fail with code {rc}")
 
 client = mqtt.Client() 
+client.username_pw_set(username)
 client.on_connect = on_connect 
 client.connect("broker.emqx.io", 1883, 60) 
 client.loop_forever()
@@ -142,7 +150,15 @@ MQTTプロトコルは、トピックに基づいてメッセージをルーテ�
 
 ```
 # subscriber.py
+import os
+import secrets
+
 import paho.mqtt.client as mqtt
+
+# broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+# メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 def on_connect(client, userdata, flags, rc):
     print(f"Connected with result code {rc}")
@@ -155,6 +171,7 @@ def on_message(client, userdata, msg):
     print(f"{msg.topic} {msg.payload}")
 
 client = mqtt.Client()
+client.username_pw_set(username)
 client.on_connect = on_connect
 client.on_message = on_message
 
@@ -177,8 +194,16 @@ client.loop_forever()
 テキストエディタを開き、以下のコードを入力してください。ファイルを "publisher.py "として保存します。
 
 ```
-import paho.mqtt.client as mqtt
+import os
+import secrets
 import time
+
+import paho.mqtt.client as mqtt
+
+# broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+# メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 def on_connect(client, userdata, flags, rc):
     print(f"Connected with result code {rc}")
@@ -190,6 +215,7 @@ def on_connect(client, userdata, flags, rc):
         print(f"send {i} to raspberry/topic")
 
 client = mqtt.Client()
+client.username_pw_set(username)
 client.on_connect = on_connect
 client.connect("broker.emqx.io", 1883, 60)
 
@@ -204,6 +230,8 @@ client.loop_forever()
 
 以下のテストでは、MQTTX を使用する。MQTTX は、macOS、Linux、Windows で動作するエレガントなクロスプラットフォーム MQTT 5.0 デスクトップ・クライアントである。そのユーザーフレンドリーなチャットスタイルのインターフェースにより、ユーザーは簡単に複数のMQTT/MQTTS接続を作成し、MQTTメッセージをサブスクライブ/パブリッシュすることができる。
 
+スクリプトは起動時にユーザー名を出力します。ユーザー名は環境変数 `MQTT_USERNAME` から読み取り、設定されていない場合は新しいユーザー名を生成します。MQTTX の接続設定に同じユーザー名を入力してください。これにより、MQTTX とスクリプトが broker.emqx.io 上の同じトピック空間を共有します。
+
 ### サブスクライブ
 
 1. MQTT subscription スクリプト `subscriber.py` を実行すると、クライアントは正常に接続し、パブリッシャーがメッセージを発行するのを待ち始めます。
@@ -214,7 +242,7 @@ client.loop_forever()
 
    ![python3 subscriberpy](https://assets.emqx.com/images/39d734d2935a8ea39980c386064c6189.png)
 
-2. MQTTXをパブリッシャーとして "raspberry/topic "にメッセージをパブリッシュする。
+2. `subscriber.py` が出力したユーザー名で接続したMQTTXをパブリッシャーとして "raspberry/topic "にメッセージをパブリッシュする。
 
    ![MQTTX](https://assets.emqx.com/images/cc93d1c6d99f3bfa3a78d8472a6209af.jpg)
 
@@ -227,7 +255,7 @@ client.loop_forever()
 
 1. MQTTXクライアント内で `raspberry/topic` をサブスクライブする。
 
-2. ターミナルで `publish.py` を実行する。
+2. MQTTXと同じユーザー名を環境変数 `MQTT_USERNAME` に指定して、ターミナルで `publish.py` を実行する。
 
    ![python3 publishpy](https://assets.emqx.com/images/8efd674aff8e58b465bed00bbade388c.png)
 
@@ -258,6 +286,8 @@ client.loop_forever()
 提供されているコードは、Raspberry Piとのシリアル接続を確立し、シリアルポートからデータを読み取り、MQTTブローカーにパブリッシュします。 `serial` ライブラリを使用してシリアルポートの設定とデータの読み込みを行い、 `paho.mqtt.client` ライブラリを使用して MQTT ブローカーに接続してデータをパブリッシュします。コードはループ内でシリアルデータを読み取り、指定されたMQTTトピックにパブリッシュし、定義された反復回数だけこのプロセスを繰り返します。最後に、MQTT ブローカーとの接続を切断し、シリアル接続を閉じます。
 
 ```
+import os
+import secrets
 import time
 
 import paho.mqtt.client as mqtt
@@ -278,8 +308,13 @@ ser = serial.Serial(
 broker_address = "broker.emqx.io"
 broker_port = 1883
 topic = "emqx/serial/read"
+# broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+# メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 client = mqtt.Client()
+client.username_pw_set(username)
 client.connect(broker_address, broker_port)
 
 # Read data from serial port and publish it to MQTT broker
@@ -300,6 +335,9 @@ ser.close()
 提供されたコードは、Raspberry Piとのシリアル接続を確立し、MQTTメッセージをリッスンする。メッセージを受信すると、シリアル・ポートに書き込まれる。このコードでは、 `serial` ライブラリを使用してシリアルポートの設定とデータの書き込みを行い、 `paho.mqtt.client` ライブラリを使用して MQTT ブローカーへの接続、MQTT メッセージの受信処理、シリアルポートへのデータのパブリッシュを行っています。MQTT クライアントは、特定の MQTT トピックをサブスクライブする `on_connect` や、受信メッセージを処理する `on_message` など、必要なコールバックでセットアップされます。接続されると、コードは無限ループに入り、継続的に MQTT メッセージをリッスンし、シリアル・ポートに書き込みます。
 
 ```
+import os
+import secrets
+
 import paho.mqtt.client as mqtt
 import serial
 
@@ -318,6 +356,10 @@ ser = serial.Serial(
 broker_address = "broker.emqx.io"
 broker_port = 1883
 topic = "emqx/serial/write"
+# broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+# メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 
 def on_connect(client, userdata, flags, rc):
@@ -333,6 +375,7 @@ def on_message(client, userdata, msg):
 
 
 client = mqtt.Client()
+client.username_pw_set(username)
 client.on_connect = on_connect
 client.on_message = on_message
 client.connect(broker_address, broker_port)

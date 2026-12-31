@@ -58,8 +58,13 @@ Future<MqttServerClient> connect() async {
   client.onSubscribeFail = onSubscribeFail;
   client.pongCallback = pong;
 
+  // broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+  // メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+  final random = Random.secure();
+  final username = 'emqx-${List.generate(8, (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0')).join()}';
+  print('Username: $username');
   final connMessage = MqttConnectMessage()
-      .authenticateAs('username', 'password')
+      .authenticateAs(username, 'password')
       .keepAliveFor(60)
       .withWillTopic('willtopic')
       .withWillMessage('Will message')
@@ -179,6 +184,8 @@ client.disconnect();
 ![画板1x.png](https://assets.emqx.com/images/4aeb38a0dc6b0329164a91fc38e572cc.png)
 
 MQTTXを別のクライアントとして使用して、メッセージの送受信を行う:
+
+アプリは接続時にユーザー名をデバッグコンソールに出力します。MQTTX の接続設定に同じユーザー名を入力してください。これにより、MQTTX とアプリが broker.emqx.io 上の同じトピック空間を共有します。
 
 ![mqttx_flutter](https://assets.emqx.com/images/b46731e7278ad148a0bfe3cc0890138b.png)
 

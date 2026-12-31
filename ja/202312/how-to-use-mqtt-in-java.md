@@ -42,7 +42,10 @@ MQTTの基本的な接続パラメータを設定します。ユーザー名と�
 String broker = "tcp://broker.emqx.io:1883";
 // TLS/SSL
 // String broker = "ssl://broker.emqx.io:8883";
-String username = "emqx";
+// broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+// メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+String username = String.format("emqx-%016x", new SecureRandom().nextLong());
+System.out.println("Username: " + username);
 String password = "public";
 String clientid = "publish_client";
 ```
@@ -187,13 +190,21 @@ import org.eclipse.paho.client.mqttv3.MqttException;
 import org.eclipse.paho.client.mqttv3.MqttMessage;
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 
+import java.security.SecureRandom;
+
 public class PublishSample {
 
    public static void main(String[] args) {
 
        String broker = "tcp://broker.emqx.io:1883";
        String topic = "mqtt/test";
-       String username = "emqx";
+       // broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+       // メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+       String username = System.getenv("MQTT_USERNAME");
+       if (username == null) {
+           username = String.format("emqx-%016x", new SecureRandom().nextLong());
+       }
+       System.out.println("Username: " + username);
        String password = "public";
        String clientid = "publish_client";
        String content = "Hello MQTT";
@@ -237,11 +248,19 @@ package io.emqx.mqtt;
 import org.eclipse.paho.client.mqttv3.*;
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 
+import java.security.SecureRandom;
+
 public class SubscribeSample {
    public static void main(String[] args) {
        String broker = "tcp://broker.emqx.io:1883";
        String topic = "mqtt/test";
-       String username = "emqx";
+       // broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+       // メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+       String username = System.getenv("MQTT_USERNAME");
+       if (username == null) {
+           username = String.format("emqx-%016x", new SecureRandom().nextLong());
+       }
+       System.out.println("Username: " + username);
        String password = "public";
        String clientid = "subscribe_client";
        int qos = 0;
@@ -291,6 +310,8 @@ MqttCallback:
 ## テスト
 
 次に、`SubscribeSample`を実行して`mqtt/test`トピックを購読します。次に、`PublishSample`を実行して`mqtt/test`トピックにメッセージをパブリッシュします。パブリッシャーがメッセージを正常にパブリッシュし、サブスクライバーがそれを受信するのがわかります。
+
+2つのプログラムは同じユーザー名で接続する必要があります。`SubscribeSample`は起動時に`Username: emqx-...`の形式でユーザー名を出力します。`PublishSample`を実行する前に、環境変数`MQTT_USERNAME`にそのユーザー名を設定してください（例: `MQTT_USERNAME=<username>`）。環境変数が設定されていない場合、各プログラムは独自のユーザー名を生成します。
 
 ![Test](https://assets.emqx.com/images/6ba659361e5cbaf0fc90996b77c547cf.png)
 

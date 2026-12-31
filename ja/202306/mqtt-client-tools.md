@@ -185,15 +185,17 @@ MQTTX CLIは、Windows、macOS、Linuxと互換性があります。その他の
   MQTTブローカーへの接続をテストします：
 
   ```
-  mqttx conn -h 'broker.emqx.io' -p 1883 -u 'test' -P 'test'
+  mqttx conn -h 'broker.emqx.io' -p 1883 -u '<your-username>' -P 'test'
   ```
+
+  `<your-username>` は、長いランダムな文字列など、一意で推測されにくいユーザー名に置き換えてください。メッセージをやり取りするすべてのクライアントで同じユーザー名を使用してください。
 
 -  **サブスクライブ**
 
   MQTTのトピックを購読する：
 
   ```
-  mqttx sub -t 'topic/#' -h 'broker.emqx.io' -p 1883
+  mqttx sub -t 'topic/#' -h 'broker.emqx.io' -p 1883 -u '<your-username>'
   ```
 
 -  **パブリッシュ**
@@ -201,7 +203,7 @@ MQTTX CLIは、Windows、macOS、Linuxと互換性があります。その他の
   MQTTトピックにQoS1メッセージを発行する：
 
   ```
-  mqttx pub -t 'topic' -q 1 -h 'broker.emqx.io' -p 1883 -m 'Hello from MQTTX CLI'
+  mqttx pub -t 'topic' -q 1 -h 'broker.emqx.io' -p 1883 -u '<your-username>' -m 'Hello from MQTTX CLI'
   ```
 
 -  **複数メッセージの公開**
@@ -257,7 +259,7 @@ GitHubプロジェクト： [https://github.com/eclipse/mosquitto](https://githu
   MQTTトピックにQoS1メッセージを発行する：
 
   ```
-  mosquitto_pub -t 'topic' -q 1 -h 'broker.emqx.io' -p 1883 -m 'Hello from Mosquitto CLI'
+  mosquitto_pub -t 'topic' -q 1 -h 'broker.emqx.io' -p 1883 -u '<your-username>' -m 'Hello from Mosquitto CLI'
   ```
 
 -  **サブスクライブ**
@@ -265,14 +267,14 @@ GitHubプロジェクト： [https://github.com/eclipse/mosquitto](https://githu
   MQTTのトピックを購読する：
 
   ```
-  mosquitto_sub -t 'topic/#' -h 'broker.emqx.io' -p 1883
+  mosquitto_sub -t 'topic/#' -h 'broker.emqx.io' -p 1883 -u '<your-username>'
   ```
 
 -  **リクエスト/レスポンス**
 
   ```
-  mosquitto_rr -t 'req-topic' -e 'rep-topic' -m 'request message' -h 'broker.emqx.io'
-  mosquitto_pub -t 'rep-topic' -m 'response message' -h 'broker.emqx.io'
+  mosquitto_rr -t 'req-topic' -e 'rep-topic' -m 'request message' -h 'broker.emqx.io' -u '<your-username>'
+  mosquitto_pub -t 'rep-topic' -m 'response message' -h 'broker.emqx.io' -u '<your-username>'
   ```
 
   

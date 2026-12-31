@@ -49,6 +49,8 @@ MQTT接続を確立するには、接続アドレス、ポート、クライア�
 package main
 
 import (
+    "crypto/rand"
+    "encoding/hex"
     "fmt"
     mqtt "github.com/eclipse/paho.mqtt.golang"
     "time"
@@ -69,10 +71,16 @@ var connectLostHandler mqtt.ConnectionLostHandler = func(client mqtt.Client, err
 func main() {
     var broker = "broker.emqx.io"
     var port = 1883
+    // broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+    // メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+    b := make([]byte, 8)
+    rand.Read(b)
+    username := "emqx-" + hex.EncodeToString(b)
+    fmt.Println("Username:", username)
     opts := mqtt.NewClientOptions()
     opts.AddBroker(fmt.Sprintf("tcp://%s:%d", broker, port))
     opts.SetClientID("go_mqtt_client")
-    opts.SetUsername("emqx")
+    opts.SetUsername(username)
     opts.SetPassword("public")
     opts.SetDefaultPublishHandler(messagePubHandler)
     opts.OnConnect = connectHandler
@@ -183,6 +191,8 @@ func publish(client mqtt.Client) {
 package main
 
 import (
+    "crypto/rand"
+    "encoding/hex"
     "fmt"
     mqtt "github.com/eclipse/paho.mqtt.golang"
     "log"
@@ -204,10 +214,16 @@ var connectLostHandler mqtt.ConnectionLostHandler = func(client mqtt.Client, err
 func main() {
     var broker = "broker.emqx.io"
     var port = 1883
+    // broker.emqx.io はユーザー名ごとに独立したトピック空間を提供します。
+    // メッセージをやり取りするすべてのクライアントで、このユーザー名を使用してください。
+    b := make([]byte, 8)
+    rand.Read(b)
+    username := "emqx-" + hex.EncodeToString(b)
+    fmt.Println("Username:", username)
     opts := mqtt.NewClientOptions()
     opts.AddBroker(fmt.Sprintf("tcp://%s:%d", broker, port))
     opts.SetClientID("go_mqtt_client")
-    opts.SetUsername("emqx")
+    opts.SetUsername(username)
     opts.SetPassword("public")
     opts.SetDefaultPublishHandler(messagePubHandler)
     opts.OnConnect = connectHandler
