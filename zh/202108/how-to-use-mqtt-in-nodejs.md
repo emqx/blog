@@ -49,16 +49,21 @@ npm install mqtt --save
 
 ```javascript
 const mqtt = require('mqtt')
+const crypto = require('crypto')
 ```
 
 ### 设置 MQTT Broker 的连接参数
 
-设置 [MQTT Broker](https://www.emqx.com/zh/blog/the-ultimate-guide-to-mqtt-broker-comparison) 连接地址，端口以及 topic，这里我们使用 JavaScript 中的生成随机数的函数来生成客户端 ID。
+设置 [MQTT Broker](https://www.emqx.com/zh/blog/the-ultimate-guide-to-mqtt-broker-comparison) 连接地址，端口以及 topic，这里我们使用 JavaScript 中的生成随机数的函数来生成客户端 ID，并使用 `crypto` 模块生成一个随机用户名，示例程序会将其打印出来。
 
 ```javascript
 const host = 'broker.emqx.io'
 const port = '1883'
 const clientId = `mqtt_${Math.random().toString(16).slice(3)}`
+// broker.emqx.io 为每个用户名提供独立的主题空间。
+// 所有需要互相收发消息的客户端都要使用这个用户名。
+const username = `emqx-${crypto.randomBytes(8).toString('hex')}`
+console.log(`Username: ${username}`)
 ```
 
 ### 编写 MQTT 连接函数
@@ -72,7 +77,7 @@ const client = mqtt.connect(connectUrl, {
   clientId,
   clean: true,
   connectTimeout: 4000,
-  username: 'emqx',
+  username,
   password: 'public',
   reconnectPeriod: 1000,
 })
@@ -124,17 +129,22 @@ client.on('connect', () => {
 
 ```javascript
 const mqtt = require('mqtt')
+const crypto = require('crypto')
 
 const host = 'broker.emqx.io'
 const port = '1883'
 const clientId = `mqtt_${Math.random().toString(16).slice(3)}`
+// broker.emqx.io 为每个用户名提供独立的主题空间。
+// 所有需要互相收发消息的客户端都要使用这个用户名。
+const username = `emqx-${crypto.randomBytes(8).toString('hex')}`
+console.log(`Username: ${username}`)
 
 const connectUrl = `mqtt://${host}:${port}`
 const client = mqtt.connect(connectUrl, {
   clientId,
   clean: true,
   connectTimeout: 4000,
-  username: 'emqx',
+  username,
   password: 'public',
   reconnectPeriod: 1000,
 })
@@ -179,6 +189,8 @@ npm start
 ![NodeJS MQTT 启动](https://assets.emqx.com/images/9897e6cd56163dfe7139cf6d84361e63.png)
 
 我们看到了客户端已经成功连接到 MQTT 服务器并且订阅主题、接收和发布消息成功。此时我们再使用 [MQTT 5.0 客户端工具 - MQTTX](https://mqttx.app/zh) 作为另一个客户端进行消息收发测试。
+
+示例程序启动时会打印它使用的用户名。请在 MQTTX 的连接设置中填写同一个用户名，这样 MQTTX 和示例程序才会处于 broker.emqx.io 上的同一个主题空间。
 
 ![MQTT 5.0 客户端工具 - MQTTX](https://assets.emqx.com/images/5c841598f78eed0b186572165832f861.png)
 

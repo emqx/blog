@@ -64,7 +64,10 @@ use \PhpMqtt\Client\MqttClient;
 $server   = 'broker.emqx.io';
 $port     = 1883;
 $clientId = rand(5, 15);
-$username = 'emqx_user';
+// broker.emqx.io 为每个用户名提供独立的主题空间。
+// 所有需要互相收发消息的客户端都要使用这个用户名。
+$username = 'emqx-' . bin2hex(random_bytes(8));
+printf("Username: %s\n", $username);
 $password = 'public';
 $clean_session = false;
 $mqtt_version = MqttClient::MQTT_3_1_1;
@@ -138,7 +141,10 @@ use \PhpMqtt\Client\ConnectionSettings;
 $server   = 'broker.emqx.io';
 $port     = 1883;
 $clientId = rand(5, 15);
-$username = 'emqx_user';
+// broker.emqx.io 为每个用户名提供独立的主题空间。
+// 所有需要互相收发消息的客户端都要使用这个用户名。
+$username = 'emqx-' . bin2hex(random_bytes(8));
+printf("Username: %s\n", $username);
 $password = 'public';
 $clean_session = false;
 $mqtt_version = MqttClient::MQTT_3_1_1;

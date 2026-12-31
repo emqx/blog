@@ -117,13 +117,13 @@ NeuronEX 的增量查询机制具备状态记忆功能。在执行首次查询�
 SELECT * FROM mysql_stream2 -- mysql_stream2 为上一步创建的流名称
 ```
 
-为该规则添加一个 **MQTT Sink**，并配置目标 [MQTT Broker](https://www.emqx.com/zh/blog/the-ultimate-guide-to-mqtt-broker-comparison) 的地址（`tcp：//broker.emqx.io：1883`）和主题（`topic/mysql`）。
+为该规则添加一个 **MQTT Sink**，并配置目标 [MQTT Broker](https://www.emqx.com/zh/blog/the-ultimate-guide-to-mqtt-broker-comparison) 的地址（`tcp：//broker.emqx.io：1883`）、用户名（`<your-username>`）和主题（`topic/mysql`）。请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 
 ![image.png](https://assets.emqx.com/images/3a48b4c4ff72fca6e9b5ffb1db62ecaa.png)
 
 **结果验证**：
 
-1. 使用 MQTTX 客户端订阅 `topic/mysql` 主题。
+1. 使用相同用户名（`<your-username>`）的 MQTTX 客户端订阅 `topic/mysql` 主题。
 
 2. 在 MySQL 中插入3条新的记录：
 

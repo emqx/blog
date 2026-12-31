@@ -101,8 +101,10 @@ curl/testhello
 
 ```shell
 # Subscribe to the "curl/test" topic on the public EMQX broker
-curl -N mqtt://broker.emqx.io/curl/test --output messages.bin
+curl -N -u "your-username:" mqtt://broker.emqx.io/curl/test --output messages.bin
 ```
+
+请将 `your-username` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。末尾的 `:` 表示密码为空，curl 不会再提示输入密码。
 
 使用 `-N` 参数可禁用输出缓冲，确保消息在到达时能立即显示。若不添加此参数，curl 将默认缓冲输出内容，直到缓冲区填满或连接关闭时才会显示信息。
 
@@ -110,7 +112,7 @@ curl -N mqtt://broker.emqx.io/curl/test --output messages.bin
 
 ```shell
 # Subscribe over TLS
-curl -N mqtts://broker.emqx.io/curl/test --output messages.bin
+curl -N -u "your-username:" mqtts://broker.emqx.io/curl/test --output messages.bin
 ```
 
 ### 需要身份验证的订阅
@@ -128,7 +130,7 @@ curl -N mqtts://broker.emqx.io/curl/test --output messages.bin
 **Bash 单行命令解析方案：**
 
 ```shell
-curl -sN mqtt://broker.emqx.io/curl/test | \
+curl -sN -u "your-username:" mqtt://broker.emqx.io/curl/test | \
   while IFS= read -r -d $'\0' d; \
     do \
       [ -n "$d" ] && \
@@ -143,7 +145,7 @@ curl -sN mqtt://broker.emqx.io/curl/test | \
 
 ```shell
 # Save raw output to file (Ctrl+C to stop)
-curl -sN mqtt://broker.emqx.io/curl/test > messages.bin
+curl -sN -u "your-username:" mqtt://broker.emqx.io/curl/test > messages.bin
 
 # View with hexdump to see the structure
 hexdump -C messages.bin
@@ -159,7 +161,7 @@ mqtt_subscribe() {
 }
 
 # Usage
-mqtt_subscribe "mqtt://broker.emqx.io/curl/test"
+mqtt_subscribe "mqtt://your-username@broker.emqx.io/curl/test"
 ```
 
 > 注意：如需用于生产环境或处理更复杂的解析需求，建议使用 [MQTTX CLI](https://mqttx.app/zh/cli)。它能提供更规范的输出格式，并完整支持 MQTT 5.0 协议。
@@ -172,14 +174,14 @@ mqtt_subscribe "mqtt://broker.emqx.io/curl/test"
 
 ```shell
 # Publish "Hello from curl" to the "curl/test" topic
-curl -v -d "Hello from curl" mqtt://broker.emqx.io/curl/test
+curl -v -u "your-username:" -d "Hello from curl" mqtt://broker.emqx.io/curl/test
 ```
 
 ### 通过 MQTTS 实现安全发布（curl ≥8.19.0）
 
 ```shell
 # Publish over TLS
-curl -v -d "Secure message from curl" mqtts://broker.emqx.io/curl/test
+curl -v -u "your-username:" -d "Secure message from curl" mqtts://broker.emqx.io/curl/test
 ```
 
 ### 发布 JSON 格式负载
@@ -188,7 +190,7 @@ curl -v -d "Secure message from curl" mqtts://broker.emqx.io/curl/test
 
 ```json
 # Publish a JSON temperature reading
-curl -v -d '{"sensor_id": "temp-001", "value": 23.5, "unit": "celsius"}' \
+curl -v -u "your-username:" -d '{"sensor_id": "temp-001", "value": 23.5, "unit": "celsius"}' \
   mqtt://broker.emqx.io/sensors/temperature
 ```
 
@@ -242,13 +244,13 @@ curl --cacert /etc/ssl/certs/ca.crt \
 使用 curl 的详细输出模式验证 MQTT broker 的可访问性，该模式能清晰展示 DNS 解析是否生效、TCP 连接是否成功建立等关键信息：
 
 ```shell
-curl -v mqtt://broker.emqx.io/test
+curl -v -u "your-username:" mqtt://broker.emqx.io/test
 ```
 
 **以下是连接成功时的示例输出：**
 
 ```shell
-curl -v mqtt://broker.emqx.io:1883/curl/test
+curl -v -u "your-username:" mqtt://broker.emqx.io:1883/curl/test
 * Host broker.emqx.io:1883 was resolved.
 * IPv6: (none)
 * IPv4: 34.243.217.54, 35.172.255.228, 44.232.241.40
@@ -271,13 +273,17 @@ curl -v mqtt://broker.emqx.io:1883/curl/test
 
 BROKER="mqtt://broker.emqx.io"
 TOPIC="sensors/room1/temperature"
+# broker.emqx.io 为每个用户名提供独立的主题空间。
+# 所有需要互相收发消息的客户端都要使用这个用户名。
+USERNAME="${MQTT_USERNAME:-emqx-$(openssl rand -hex 8)}"
+echo "Username: $USERNAME"
 
 while true; do
   # Generate random temperature between 20-30°C
   TEMP=$(awk -v min=20 -v max=30 'BEGIN{srand(); print min+rand()*(max-min)}')
   PAYLOAD="{\"temperature\": $TEMP, \"timestamp\": $(date +%s)}"
   
-  curl -s -d "$PAYLOAD" "$BROKER/$TOPIC"
+  curl -s -u "$USERNAME:" -d "$PAYLOAD" "$BROKER/$TOPIC"
   echo "Published: $PAYLOAD"
   
   sleep 5

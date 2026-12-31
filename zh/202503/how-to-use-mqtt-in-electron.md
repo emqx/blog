@@ -199,12 +199,21 @@ const mainWindow = new BrowserWindow({
   ```javascript
   // renderer.js
   const clientId = 'mqttjs_' + Math.random().toString(16).substr(2, 8)
+  // broker.emqx.io 为每个用户名提供独立的主题空间。
+  // 所有需要互相收发消息的客户端都要使用这个用户名。
+  const username =
+    'emqx-' +
+    Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) =>
+      b.toString(16).padStart(2, '0')
+    ).join('')
+  console.log(`Username: ${username}`)
   
   const host = 'mqtt://broker.emqx.io:1883'
   
   const options = {
     keepalive: 30,
     clientId: clientId,
+    username: username,
     protocolId: 'MQTT',
     protocolVersion: 4,
     clean: true,
@@ -392,6 +401,8 @@ function onDisconnect() {
 ### 在 Electron 中测试 MQTT 连接
 
 在这个环节中，您可以使用 [MQTT 5.0 客户端工具 - MQTTX](https://mqttx.app/zh) 进行消息的收发测试。
+
+在应用的连接表单中，将 **Username** 设置为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。请在 MQTTX 的连接设置中也填写这个用户名，这样 MQTTX 和应用才会处于 broker.emqx.io 上的同一个主题空间。
 
 使用 MQTTX 向客户端发送一条消息，可以看到消息被正常接收：
 

@@ -11,8 +11,10 @@
 以下命令将创建一个 Keep Alive 为 5 秒的客户端连接，这可以让我们尽快看到客户端发送 PINGREQ 报文：
 
 ```
-mqttx conn --hostname broker.emqx.io --mqtt-version 5 --keepalive 5
+mqttx conn --hostname broker.emqx.io --username <your-username> --mqtt-version 5 --keepalive 5
 ```
+
+请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 
 我们会发现 PINGREQ 和 PINGRESP 报文总是只有 2 个字节的大小，并且它们的内容似乎也永远不会发生变化：
 

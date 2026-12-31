@@ -56,7 +56,10 @@ companion object {
 ```kotlin
 fun connect(context: Context) {
         val serverURI = "tcp://broker.emqx.io:1883"
-        val username = "emqx"
+        // broker.emqx.io 为每个用户名提供独立的主题空间。
+        // 所有需要互相收发消息的客户端都要使用这个用户名。
+        val username = "emqx-%016x".format(java.security.SecureRandom().nextLong())
+        Log.d(TAG, "Username: $username")
         val password = "public"
 
         mqttClient = MqttAndroidClient(context, serverURI, "kotlin_client")
@@ -197,6 +200,8 @@ fun disconnect() {
 ![MQTT connect and subscribe](https://assets.emqx.com/images/5513474b6c2a4848c232825da093bc25.png)
 
 然后我们使用 [MQTT 5.0 客户端工具 - MQTTX](https://mqttx.app/zh) 进行测试，发布消息到 topic: `a/b`，客户端可以看到收到消息的日志
+
+应用在连接时会在日志中打印它使用的用户名。请在 MQTTX 的连接设置中填写同一个用户名，这样 MQTTX 和应用才会处于 broker.emqx.io 上的同一个主题空间。
 
 ![MQTT 5.0 Client Tool - MQTTX](https://assets.emqx.com/images/ab664c88b18208cc60fa476adb91f284.png)
 

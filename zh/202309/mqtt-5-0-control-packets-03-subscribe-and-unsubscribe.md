@@ -7,8 +7,10 @@
 首先我们借助 [Wireshark](https://www.wireshark.org/) 来捕获一次真实的 MQTT 订阅请求与响应，这里我们使用 MQTTX CLI 向 公共 [MQTT 服务器](https://www.emqx.com/zh/blog/the-ultimate-guide-to-mqtt-broker-comparison) 发起订阅请求。以下命令将创建一个主题为 demo，且最大 QoS 设置为 2 的订阅：
 
 ```
-mqttx sub --hostname broker.emqx.io --mqtt-version 5 --topic demo --qos 2
+mqttx sub --hostname broker.emqx.io --username <your-username> --mqtt-version 5 --topic demo --qos 2
 ```
+
+请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 
 以下是 Wireshark 捕获到的 SUBSCRIBE 和 SUBACK 报文数据：
 

@@ -169,15 +169,17 @@ MQTTX CLI 兼容 Windows、macOS 和 Linux。更多安装选项，请参阅[文�
   测试连接到 MQTT 代理：
 
   ```
-  mqttx conn -h 'broker.emqx.io' -p 1883 -u 'test' -P 'test'
+  mqttx conn -h 'broker.emqx.io' -p 1883 -u '<your-username>' -P 'test'
   ```
+
+  请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 
 - **订阅**
 
   订阅 MQTT 主题：
 
   ```
-  mqttx sub -t 'topic/#' -h 'broker.emqx.io' -p 1883
+  mqttx sub -t 'topic/#' -h 'broker.emqx.io' -p 1883 -u '<your-username>'
   ```
 
 - **发布**
@@ -185,7 +187,7 @@ MQTTX CLI 兼容 Windows、macOS 和 Linux。更多安装选项，请参阅[文�
   向 MQTT 主题发布 QoS1 消息：
 
   ```
-  mqttx pub -t 'topic' -q 1 -h 'broker.emqx.io' -p 1883 -m 'Hello from MQTTX CLI'
+  mqttx pub -t 'topic' -q 1 -h 'broker.emqx.io' -p 1883 -u '<your-username>' -m 'Hello from MQTTX CLI'
   ```
 
 - **发布多条消息**
@@ -193,7 +195,7 @@ MQTTX CLI 兼容 Windows、macOS 和 Linux。更多安装选项，请参阅[文�
   在编辑器中为命令添加 -M 参数和 -s 参数，并在每条命令后添加换行符。
 
   ```
-  mqttx pub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883 -s -M
+  mqttx pub -t 'mqttx/cli' -h 'broker.emqx.io' -p 1883 -u '<your-username>' -s -M
   ```
 
   ![MQTTX CLI](https://assets.emqx.com/images/549a31f8b062f099c0eac8c0c6047f35.png)
@@ -241,20 +243,20 @@ GitHub项目：[https://github.com/eclipse/mosquitto](https://github.com/eclipse
 **订阅**
 
 ```
-mosquitto_sub -t 'topic/#' -h 'broker.emqx.io' -p 1883
+mosquitto_sub -t 'topic/#' -h 'broker.emqx.io' -p 1883 -u '<your-username>'
 ```
 
 **发布**
 
 ```
-mosquitto_pub -t 'topic' -q 1 -h 'broker.emqx.io' -p 1883 -m 'Hello from Mosquitto CLI'
+mosquitto_pub -t 'topic' -q 1 -h 'broker.emqx.io' -p 1883 -u '<your-username>' -m 'Hello from Mosquitto CLI'
 ```
 
 **请求/响应**
 
 ```
-mosquitto_rr -t 'req-topic' -e 'rep-topic' -m 'request message' -h 'broker.emqx.io'
-mosquitto_pub -t 'rep-topic' -m 'response message' -h 'broker.emqx.io'
+mosquitto_rr -t 'req-topic' -e 'rep-topic' -m 'request message' -h 'broker.emqx.io' -u '<your-username>'
+mosquitto_pub -t 'rep-topic' -m 'response message' -h 'broker.emqx.io' -u '<your-username>'
 ```
 
 ## MQTT 移动客户端工具

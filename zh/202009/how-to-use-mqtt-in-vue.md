@@ -65,6 +65,15 @@ vue create vue-mqtt-test
 <script>
 import mqtt from "mqtt";
 
+// broker.emqx.io 为每个用户名提供独立的主题空间。
+// 所有需要互相收发消息的客户端都要使用这个用户名。
+const username =
+  "emqx-" +
+  Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) =>
+    b.toString(16).padStart(2, "0")
+  ).join("");
+console.log(`Username: ${username}`);
+
 export default {
   data() {
     return {
@@ -80,7 +89,7 @@ export default {
         reconnectPeriod: 4000, // ms
         clientId: "emqx_vue_" + Math.random().toString(16).substring(2, 8),
         // auth
-        username: "emqx_test",
+        username,
         password: "emqx_test",
       },
       subscription: {
@@ -226,6 +235,8 @@ destroyConnection() {
 
 
 使用 [MQTT 5.0 客户端工具 - MQTTX](https://mqttx.app/zh) 作为另一个客户端进行消息收发测试。
+
+应用启动时会打印它使用的用户名。请在 MQTTX 的连接设置中填写同一个用户名，这样 MQTTX 和应用才会处于 broker.emqx.io 上的同一个主题空间。
 
 ![vuemqttx.png](https://assets.emqx.com/images/2013cbab1bdffcae69b817bfebb4a33f.png)
 

@@ -37,6 +37,8 @@ go get github.com/eclipse/paho.mqtt.golang
 package main
 
 import (
+	"crypto/rand"
+	"encoding/hex"
 	"fmt"
 	mqtt "github.com/eclipse/paho.mqtt.golang"
 	"time"
@@ -57,10 +59,16 @@ var connectLostHandler mqtt.ConnectionLostHandler = func(client mqtt.Client, err
 func main() {
 	var broker = "broker.emqx.io"
 	var port = 1883
+	// broker.emqx.io 为每个用户名提供独立的主题空间。
+	// 所有需要互相收发消息的客户端都要使用这个用户名。
+	b := make([]byte, 8)
+	rand.Read(b)
+	username := "emqx-" + hex.EncodeToString(b)
+	fmt.Println("Username:", username)
 	opts := mqtt.NewClientOptions()
 	opts.AddBroker(fmt.Sprintf("tcp://%s:%d", broker, port))
 	opts.SetClientID("go_mqtt_client")
-	opts.SetUsername("emqx")
+	opts.SetUsername(username)
 	opts.SetPassword("public")
 	opts.SetDefaultPublishHandler(messagePubHandler)
 	opts.OnConnect = connectHandler
@@ -165,6 +173,8 @@ func publish(client mqtt.Client) {
 package main
 
 import (
+	"crypto/rand"
+	"encoding/hex"
 	"fmt"
 	mqtt "github.com/eclipse/paho.mqtt.golang"
 	"log"
@@ -186,10 +196,16 @@ var connectLostHandler mqtt.ConnectionLostHandler = func(client mqtt.Client, err
 func main() {
 	var broker = "broker.emqx.io"
 	var port = 1883
+	// broker.emqx.io 为每个用户名提供独立的主题空间。
+	// 所有需要互相收发消息的客户端都要使用这个用户名。
+	b := make([]byte, 8)
+	rand.Read(b)
+	username := "emqx-" + hex.EncodeToString(b)
+	fmt.Println("Username:", username)
 	opts := mqtt.NewClientOptions()
 	opts.AddBroker(fmt.Sprintf("tcp://%s:%d", broker, port))
 	opts.SetClientID("go_mqtt_client")
-	opts.SetUsername("emqx")
+	opts.SetUsername(username)
 	opts.SetPassword("public")
 	opts.SetDefaultPublishHandler(messagePubHandler)
 	opts.OnConnect = connectHandler

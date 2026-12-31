@@ -81,13 +81,18 @@ def on_message(mqtt_client, userdata, msg):
 
 在 `settings.py` 中增加 [MQTT 服务器](https://www.emqx.com/zh/blog/the-ultimate-guide-to-mqtt-broker-comparison)的配置项。读者如果对如下配置项及本文中提到的 MQTT 相关概念有疑问，可查看博客 [MQTT 协议快速体验](https://www.emqx.com/zh/blog/the-easiest-guide-to-getting-started-with-mqtt)。
 
-> 本示例使用匿名认证，所以用户名与密码设置为空。
+> 本示例生成一个随机用户名（或从环境变量 `MQTT_USERNAME` 读取），密码设置为空。
 
 ```python
+import os
+import secrets
+
 MQTT_SERVER = 'broker.emqx.io'
 MQTT_PORT = 1883
 MQTT_KEEPALIVE = 60
-MQTT_USER = ''
+# broker.emqx.io 为每个用户名提供独立的主题空间。
+# 所有需要互相收发消息的客户端都要使用这个用户名。
+MQTT_USER = os.environ.setdefault('MQTT_USERNAME', f'emqx-{secrets.token_hex(8)}')
 MQTT_PASSWORD = ''
 ```
 
@@ -98,6 +103,7 @@ client = mqtt.Client()
 client.on_connect = on_connect
 client.on_message = on_message
 client.username_pw_set(settings.MQTT_USER, settings.MQTT_PASSWORD)
+print(f'Username: {settings.MQTT_USER}')
 client.connect(
     host=settings.MQTT_SERVER,
     port=settings.MQTT_PORT,
@@ -165,7 +171,7 @@ python3 manage.py runserver
 
 ### 测试消息接收
 
-1. 在 MQTTX 中创建 MQTT 连接，输入连接名称，其他参数保持默认，并点击右上角的 `Connect` 按钮连接至服务器。
+1. 在 MQTTX 中创建 MQTT 连接，输入连接名称和用户名，其他参数保持默认，并点击右上角的 `Connect` 按钮连接至服务器。Django 应用启动时会打印它使用的用户名。请在 MQTTX 的连接设置中填写同一个用户名，这样 MQTTX 和 Django 应用才会处于 broker.emqx.io 上的同一个主题空间。
 
    ![创建 MQTT 连接](https://assets.emqx.com/images/f9b4449af7ac15183ca9b66ea7210ed1.png)
 

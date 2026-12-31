@@ -128,12 +128,15 @@ MCP over MQTT 方案可以有效地解决这些问题：
 #include "freertos/FreeRTOS.h"
 
 #include "esp_log.h"
+#include "esp_random.h"
 #include "esp_system.h"
 #include "nvs_flash.h"
 
 #include "mcp.h"
 #include "mcp_server.h"
 #include "wifi.h"
+
+#define MQTT_USERNAME "" // 填写 MCP Client 打印的用户名，留空则自动生成
 
 const char *set_volume(int n_args, property_t *args)
 {
@@ -178,9 +181,17 @@ void app_main(void)
     wifi_station_init("wifi_ssid", "wifi_password");
 
     vTaskDelay(pdMS_TO_TICKS(1000));
+    // broker.emqx.io 为每个用户名提供独立的主题空间。
+    // 所有需要互相收发消息的客户端都要使用这个用户名。
+    static char username[64] = MQTT_USERNAME;
+    if (username[0] == '\0') {
+        snprintf(username, sizeof(username), "emqx-%08lx%08lx",
+                 (unsigned long)esp_random(), (unsigned long)esp_random());
+    }
+    ESP_LOGI("mcp server", "Username: %s", username);
     mcp_server_t *server = mcp_server_init(
         "ESP32 Demo Server", "A demo server for ESP32 using MCP over MQTT",
-        "mqtt://broker.emqx.io", "esp32-demo-server-client", NULL, NULL, NULL);
+        "mqtt://broker.emqx.io", "esp32-demo-server-client", username, NULL, NULL);
 
     mcp_tool_t tools[] = {
         { .name           = "set_volume",
@@ -227,12 +238,19 @@ void app_main(void)
 
 ```python
 import logging
+import os
+import secrets
 import anyio
 import mcp.client.mqtt as mcp_mqtt
 from mcp.shared.mqtt import configure_logging
 
 configure_logging(level="DEBUG")
 logger = logging.getLogger(__name__)
+
+# broker.emqx.io 为每个用户名提供独立的主题空间。
+# 所有需要互相收发消息的客户端都要使用这个用户名。
+username = os.environ.get("MQTT_USERNAME") or f"emqx-{secrets.token_hex(8)}"
+print(f"Username: {username}")
 
 async def on_mcp_server_discovered(client, server_name):
     logger.info(f"Discovered {server_name}, connecting ...")
@@ -266,6 +284,7 @@ async def main():
         on_mcp_disconnect = on_mcp_disconnect,
         mqtt_options = mcp_mqtt.MqttOptions(
             host="broker.emqx.io",
+            username=username,
         )
     ) as client:
         await client.start()
@@ -284,10 +303,13 @@ if __name__ == "__main__":
 ```python
 mqtt_options = mcp_mqtt.MqttOptions(
     host="broker.emqx.io",
+    username=username,
 )
 ```
 
 **调试与验证**
+
+ESP32 和 MCP Client 启动时都会打印各自使用的用户名（`Username: emqx-...`）。两者必须使用同一个用户名，才能在 broker.emqx.io 上互相收发消息：可以把 ESP32 代码中的 `MQTT_USERNAME` 设为 MCP Client 打印的用户名，也可以用 ESP32 打印的用户名启动 MCP Client，例如 `MQTT_USERNAME=<username> uv run examples/clients/mqtt-clients/client_apis_demo.py`。
 
 ```shell
 # 启动 MCP Client，使 MCP Client 连接到 MQTT Broker。

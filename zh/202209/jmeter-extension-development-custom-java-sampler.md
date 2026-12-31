@@ -119,7 +119,10 @@ public SampleResult runTest(JavaSamplerContext context) {
 ```
 //MQTT Broker 的连接信息
 String broker = "tcp://broker.emqx.io:1883";
-String username = "emqx";
+// broker.emqx.io 为每个用户名提供独立的主题空间。
+// 所有需要互相收发消息的客户端都要使用这个用户名。
+String username = String.format("emqx-%016x", new SecureRandom().nextLong());
+System.out.println("Username: " + username);
 String password = "public";
 String clientid = "publish_client";
 
@@ -147,7 +150,9 @@ String clientid = context.getParameter("clientid");
 public Arguments getDefaultParameters() {
   Arguments arguments = new Arguments();
   arguments.addArgument("broker", "tcp://broker.emqx.io:1883");
-  arguments.addArgument("user", "emqx");
+  // broker.emqx.io 为每个用户名提供独立的主题空间。
+  // 所有需要互相收发消息的客户端都要使用这个用户名。
+  arguments.addArgument("user", String.format("emqx-%016x", new SecureRandom().nextLong()));
   arguments.addArgument("password", "public");
   arguments.addArgument("clientid", "publish_client");
   return arguments;

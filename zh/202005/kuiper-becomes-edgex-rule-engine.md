@@ -128,6 +128,8 @@ default:
 - 发布到公共的 MQTT 服务器 `broker.emqx.io` 的主题`result` 上；
 - 打印至日志文件
 
+请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
+
 #### 选项1: 使用 Rest API
 
 ```
@@ -141,6 +143,7 @@ curl -X POST \
     {
       "mqtt": {
         "server": "tcp://broker.emqx.io:1883",
+        "username": "<your-username>",
         "topic": "result",
         "clientId": "demo_001"
       }
@@ -163,6 +166,7 @@ curl -X POST \
     {
       "mqtt": {
         "server": "tcp://broker.emqx.io:1883",
+        "username": "<your-username>",
         "topic": "result",
         "clientId": "demo_001"
       }
@@ -205,7 +209,7 @@ time="2020-04-17T06:32:31Z" level=info msg="sink result for rule rule1: [{\"bool
 因为所有的分析结果都被发布到`tcp://broker.emqx.io:1883`，你可以直接使用以下的 `mosquitto_sub` 命令来监听结果，你也可以参考别的 [MQTT 客户端工具](https://www.emqx.com/zh/blog/mqtt-client-tools).
 
 ```
-# mosquitto_sub -h broker.emqx.io -t result
+# mosquitto_sub -h broker.emqx.io -u <your-username> -t result
 [{"bool":true}]
 [{"bool":false}]
 [{"bool":true}]

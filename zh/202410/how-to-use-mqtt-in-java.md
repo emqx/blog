@@ -50,6 +50,10 @@
 ```java
 String broker = "tcp://broker.emqx.io:1883";
 String clientId = "demo_client";
+// broker.emqx.io 为每个用户名提供独立的主题空间。
+// 所有需要互相收发消息的客户端都要使用这个用户名。
+String username = String.format("emqx-%016x", new SecureRandom().nextLong());
+System.out.println("Username: " + username);
 ```
 
 ### 创建 MQTT 连接
@@ -59,6 +63,7 @@ String clientId = "demo_client";
 ```java
 MqttClient client = new MqttClient(broker, clientId);
 MqttConnectOptions options = new MqttConnectOptions();
+options.setUserName(username);
 client.connect(options);
 ```
 
@@ -105,6 +110,7 @@ String clientId = "demo_client_ssl";
 
 MqttClient client = new MqttClient(broker, clientId);
 MqttConnectOptions options = new MqttConnectOptions();
+options.setUserName(username);
 // 指定 SSLSocketFactory
 options.setSocketFactory(socketFactory);
 client.connect(options);
@@ -203,11 +209,17 @@ import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
 import org.eclipse.paho.client.mqttv3.MqttException;
 import org.eclipse.paho.client.mqttv3.MqttMessage;
 
+import java.security.SecureRandom;
+
 public class JavaDemoMQTTV3 {
 	
 	public static void main(String[] args) {
 		String broker = "tcp://broker.emqx.io:1883";
 		String clientId = "demo_client";
+		// broker.emqx.io 为每个用户名提供独立的主题空间。
+		// 所有需要互相收发消息的客户端都要使用这个用户名。
+		String username = String.format("emqx-%016x", new SecureRandom().nextLong());
+		System.out.println("Username: " + username);
 		String topic = "topic/test";
 		int subQos = 1;
 		int pubQos = 1;
@@ -216,6 +228,7 @@ public class JavaDemoMQTTV3 {
 		try {
 			MqttClient client = new MqttClient(broker, clientId);
 			MqttConnectOptions options = new MqttConnectOptions();
+			options.setUserName(username);
 			client.connect(options);
 			
 			if (client.isConnected()) {
@@ -266,11 +279,17 @@ import org.eclipse.paho.mqttv5.common.MqttException;
 import org.eclipse.paho.mqttv5.common.MqttMessage;
 import org.eclipse.paho.mqttv5.common.packet.MqttProperties;
 
+import java.security.SecureRandom;
+
 public class JavaDemoMQTTV5 {
 	
 	public static void main(String[] args) {
 		String broker = "tcp://broker.emqx.io:1883";
 		String clientId = "demo_client";
+		// broker.emqx.io 为每个用户名提供独立的主题空间。
+		// 所有需要互相收发消息的客户端都要使用这个用户名。
+		String username = String.format("emqx-%016x", new SecureRandom().nextLong());
+		System.out.println("Username: " + username);
 		String topic = "topic/test";
 		int subQos = 1;
 		int pubQos = 1;
@@ -279,6 +298,7 @@ public class JavaDemoMQTTV5 {
 		try {
 			MqttClient client = new MqttClient(broker, clientId);
 			MqttConnectionOptions options = new MqttConnectionOptions();
+			options.setUserName(username);
 			
 			client.setCallback(new MqttCallback() {
 				public void connectComplete(boolean reconnect, String serverURI) {
@@ -409,6 +429,7 @@ Paho 提供了异步客户端。以 v3 版本为例，使用 `MqttAsyncClient` �
 ```java
 MqttAsyncClient aClient = new MqttAsyncClient(broker, clientId);
 MqttConnectOptions options = new MqttConnectOptions();
+options.setUserName(username);
 aClient.connect(options, new IMqttActionListener() {
 	public void onSuccess(IMqttToken asyncActionToken) {
 		System.out.println("Connected");

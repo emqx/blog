@@ -76,12 +76,19 @@ MQTT 5 的用户属性，可扩展为使用其进行文件传输，而不是像�
 我们在连接时的 options 中设置 properties 的 User Properties 属性，添加 type 和 region 属性。连接成功后，MQTT 服务器将收到这个用户自定义的信息。
 
 ```javascript
+const crypto = require('crypto')
+
+// broker.emqx.io 为每个用户名提供独立的主题空间。
+// 所有需要互相收发消息的客户端都要使用这个用户名。
+const username = `emqx-${crypto.randomBytes(8).toString('hex')}`
+console.log(`Username: ${username}`)
+
 // connect options
 const OPTIONS = {
   clientId: 'mqtt_test',
   clean: true,
   connectTimeout: 4000,
-  username: 'emqx',
+  username,
   password: 'public',
   reconnectPeriod: 1000,
   protocolVersion: 5,

@@ -4,13 +4,15 @@
 
 ## 报文示例
 
-我们使用 [MQTTX CLI](https://mqttx.app/zh) 向 [公共 MQTT 服务器](https://www.emqx.com/zh/mqtt/public-mqtt5-broker) 发起一个连接，在这个连接中，我们将协议版本设置 MQTT 5.0，Clean Start 设置为 1，Session Expiry Interval 设置为 300 秒，Keep Alive 设置为 60，用户名和密码分别设置为 admin 和 public，对应的 MQTTX CLI 命令为：
+我们使用 [MQTTX CLI](https://mqttx.app/zh) 向 [公共 MQTT 服务器](https://www.emqx.com/zh/mqtt/public-mqtt5-broker) 发起一个连接，在这个连接中，我们将协议版本设置 MQTT 5.0，Clean Start 设置为 1，Session Expiry Interval 设置为 300 秒，Keep Alive 设置为 60，用户名设置为 `<your-username>`，密码设置为 `public`，对应的 MQTTX CLI 命令为：
 
 ```
-mqttx conn --hostname broker.emqx.io --mqtt-version 5 \  --session-expiry-interval 300 --keepalive 60 --username admin --password public
+mqttx conn --hostname broker.emqx.io --mqtt-version 5 \  --session-expiry-interval 300 --keepalive 60 --username <your-username> --password public
 ```
 
-以下是使用 [Wireshark](https://www.wireshark.org/) 工具抓取到的 MQTTX CLI 发出的 CONNECT 报文，Linux 环境可以先使用 [tcpdump](https://en.wikipedia.org/wiki/Tcpdump) 命令抓取报文，然后再导入至 Wireshark 查看：
+请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
+
+以下是使用 [Wireshark](https://www.wireshark.org/) 工具抓取到的 MQTTX CLI 发出的 CONNECT 报文，Linux 环境可以先使用 [tcpdump](https://en.wikipedia.org/wiki/Tcpdump) 命令抓取报文，然后再导入至 Wireshark 查看。这次抓包使用的用户名是 `admin`，使用你自己的用户名时，用户名字段和报文长度会有所不同：
 
 ```
 10 2f 00 04 4d 51 54 54 05 c2 00 3c 05 11 00 00 01 2c 00 0e 6d 71 74 74 78 5f 30 63 36 36 38 64 30 64 00 05 61 64 6d 69 6e 00 06 70 75 62 6c 69 63

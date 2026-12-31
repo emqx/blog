@@ -33,10 +33,12 @@
 eKuiper 可以部署在边缘或云端。我们可以使用 `Docker` 进行快速安装。
 
 ```
-docker run -p 9081:9081 -d --name kuiper -e MQTT_SOURCE__DEFAULT__SERVER=tcp://broker.emqx.io:1883 lfedge/ekuiper:1.10.0
+docker run -p 9081:9081 -d --name kuiper -e MQTT_SOURCE__DEFAULT__SERVER=tcp://broker.emqx.io:1883 -e MQTT_SOURCE__DEFAULT__USERNAME="<your-username>" lfedge/ekuiper:1.10.0
 ```
 
-我们可以用这个命令拉取并运行 eKuiper 1.10.0 版本的 docker 镜像。我们将 REST API 端口设置为 9081，在本教程中，我们将使用 REST API 来管理 eKuiper。我们还通过环境变量把默认的 MQTT Broker 地址指向了 EMQX Cloud 集群。
+我们可以用这个命令拉取并运行 eKuiper 1.10.0 版本的 docker 镜像。我们将 REST API 端口设置为 9081，在本教程中，我们将使用 REST API 来管理 eKuiper。我们还通过环境变量把默认的 MQTT Broker 地址指向了 EMQX Cloud 集群，并设置了用户名。
+
+请将 `<your-username>` 替换为一个唯一且难以猜测的用户名（例如一串较长的随机字符），并在所有需要互相收发消息的客户端中使用同一个用户名。
 
 如果您想使用其他方法安装 eKuiper，请查看[安装指南](https://ekuiper.org/docs/en/latest/installation.html)。
 
@@ -119,7 +121,7 @@ WHERE
 
 #### 测试规则
 
-我们可以用 [MQTTX](https://mqttx.app/zh) 或者其他 [MQTT 客户端](https://www.emqx.com/zh/blog/mqtt-client-tools)来发布 MQTT 数据到 `demo/sensor` 主题。规则会处理这些数据。比如，我们发送以下数据到主题：
+我们可以用 [MQTTX](https://mqttx.app/zh) 或者其他 [MQTT 客户端](https://www.emqx.com/zh/blog/mqtt-client-tools)来发布 MQTT 数据到 `demo/sensor` 主题。客户端连接时请使用与 eKuiper 相同的用户名。规则会处理这些数据。比如，我们发送以下数据到主题：
 
 ```
 {"temperature": 25.5, "humidity": 60.5}
@@ -155,6 +157,7 @@ Content-Type: application/json
   "actions": [{
     "mqtt": {
       "server": "tcp://broker.emqx.io:1883",
+      "username": "<your-username>",
       "topic": "result/aggregation",
       "sendSingle": true
     }

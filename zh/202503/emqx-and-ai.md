@@ -277,6 +277,7 @@ Agent 通过 MQTT 订阅的方式从 EMQX 中获取设备指令，添加场景�
  * 通过 MQTT 协议接收设备上报的指令，调用 AI 进行处理，并返回处理结果
  */
 const axios = require('axios');
+const crypto = require('crypto');
 const mqtt = require('mqtt');
 // ================ 配置项 ================
 // API 配置
@@ -294,9 +295,13 @@ const CONFIG = {
 }
 // MQTT 配置
 const MQTT_BROKER = 'mqtt://broker.emqx.io:1883';
+// broker.emqx.io 为每个用户名提供独立的主题空间。
+// 所有需要互相收发消息的客户端都要使用这个用户名。
+const MQTT_USERNAME = `emqx-${crypto.randomBytes(8).toString('hex')}`;
+console.log(`Username: ${MQTT_USERNAME}`);
 const MQTT_OPTIONS = {
   clientId: 'ai-agent-' + Math.random().toString(16).substring(2, 8),
-  username: '',
+  username: MQTT_USERNAME,
   password: '',
   reconnectPeriod: 5000 // 断线重连间隔(ms)
 };
@@ -519,16 +524,18 @@ process.on('SIGINT', () => {
 
 ### DEMO 测试
 
+Agent 程序启动时会打印它使用的用户名。请将下面 MQTTX CLI 命令中的 `<your-username>` 替换为这个用户名，这样 MQTTX CLI 和 Agent 程序才会处于 broker.emqx.io 上的同一个主题空间。
+
 完成代码运行并安装 MQTTX CLI 之后，使用如下命令订阅 `demo_down/#` 主题，该主题代表 DEMO 中不同设备接收云端下发的交互指令：
 
 ```shell
-mqttx sub -t "demo_down/#" -h broker.emqx.io
+mqttx sub -t "demo_down/#" -h broker.emqx.io -u <your-username>
 ```
 
 接下来，通过 MQTTX CLI Publish 命令发布消息，模拟自然语言指令：
 
 ```shell
-mqttx pub -h broker.emqx.io -t "smarthome/control/1" -m '{  "cmd": "@洗衣机 洗衣完成 && 开门事件" }'
+mqttx pub -h broker.emqx.io -u <your-username> -t "smarthome/control/1" -m '{  "cmd": "@洗衣机 洗衣完成 && 开门事件" }'
 ```
 
 其中， `@{设备}` 表示消息是由该类型设备发布，AI 模型将基于这一角色信息进行智能交互的需求识别与指令生成。针对这一条指令，DEMO 将向晾衣架发送下降指令：
