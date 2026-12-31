@@ -7,6 +7,7 @@
 ## [Product](https://www.emqx.com/zh/blog/category/product)
 EMQ products including EMQX, EMQX Cloud, Neuron, NanoMQ, MQTTX and more.
 
+- [迈向后量子时代：EMQX Cloud 的后量子 TLS 与 MQTT 安全](https://www.emqx.com/zh/blog/emqx-cloud-post-quantum-tls) ([Edit](https://github.com/emqx/blog/edit/main/zh/202612/emqx-cloud-post-quantum-tls.md))
 - [金融级消息中间件替代白皮书发布，Kafka 替代如何选型？](https://www.emqx.com/zh/blog/financial-kafka-middleware-selection) ([Edit](https://github.com/emqx/blog/edit/main/zh/202612/financial-kafka-middleware-selection.md))
 - [HiveMQ Cloud Serverless 即将停服：迁移至 EMQX Cloud 的实用指南](https://www.emqx.com/zh/blog/migrate-hivemq-cloud-serverless-to-emqx-cloud) ([Edit](https://github.com/emqx/blog/edit/main/zh/202612/migrate-hivemq-cloud-serverless-to-emqx-cloud.md))
 - [FlowMQ AMQP：兼容 RabbitMQ 的高可用队列与多协议融合解决方案](https://www.emqx.com/zh/blog/flowmq-amqp) ([Edit](https://github.com/emqx/blog/edit/main/zh/202611/flowmq-amqp.md))
