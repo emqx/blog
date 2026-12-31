@@ -196,6 +196,8 @@ The complete project example code: [https://github.com/emqx/MQTT-Client-Examples
 
 Use [MQTT 5.0 client tool - MQTTX](https://mqttx.app/) as another client to test sending and receiving messages.
 
+In the connection form of the app, set **Username** to a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages. Enter it in the MQTTX connection settings too, so that MQTTX and the app share one topic space on broker.emqx.io.
+
 ![reactmqttx.png](https://assets.emqx.com/images/621ba9544ea69f9ee7b24203846d0409.png)
 
 You can see that MQTTX can receive messages from the browser side normally, as can be seen when sending a message to the topic using MQTTX.

@@ -71,6 +71,11 @@ const options = {
   path: '/testTopic',
   id: 'id_' + parseInt(Math.random()*100000)
 };
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+const username =
+  'emqx-' + Array.from({ length: 16 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+console.log(`Username: ${username}`);
 client = new Paho.MQTT.Client(options.host, options.port, options.path);
 ```
 
@@ -83,6 +88,7 @@ client = new Paho.MQTT.Client(options.host, options.port, options.path);
       () => {
         client.connect({
           onSuccess: this.onConnect,
+          userName: username,
           useSSL: false,
           timeout: 3,
           onFailure: this.onFailure
@@ -141,7 +147,7 @@ After that you will see the application run in the iOS emulator, where the clien
 
 ## MQTT Connection Test
 
-We will use the [MQTT 5.0 client tool - MQTTX](https://mqttx.app) to perform the relevant tests. Create a connection named react-native-demo, use the default values for all configuration items, click the connect button, and add a subscription with the topic name, `testTopic`, after a successful connection, as follows:
+We will use the [MQTT 5.0 client tool - MQTTX](https://mqttx.app) to perform the relevant tests. Create a connection named react-native-demo, set **Username** to the username that the app prints to the console when it starts, so that MQTTX and the app share one topic space on broker.emqx.io, use the default values for all other configuration items, click the connect button, and add a subscription with the topic name, `testTopic`, after a successful connection, as follows:
 
 ![MQTT Client - MQTTX](https://assets.emqx.com/images/b5953d65971448432bd25f305b410fb3.png)
 

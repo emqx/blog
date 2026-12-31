@@ -61,7 +61,9 @@ const char *password = "WIFI_PASSWORD";   // Replace with your WiFi password
 // MQTT Broker settings
 const char *mqtt_broker = "broker.emqx.io";  // EMQX broker endpoint
 const char *mqtt_topic = "emqx/esp8266";  // MQTT topic
-const char *mqtt_username = "emqx";  // MQTT username for authentication
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+char mqtt_username[22];  // "emqx-" + 16 random hex characters, set in setup()
 const char *mqtt_password = "public";  // MQTT password for authentication
 const int mqtt_port = 1883;  // MQTT port (TCP)
 ```
@@ -160,7 +162,9 @@ const char *password = "WIFI_PASSWORD";   // Replace with your WiFi password
 // MQTT Broker settings
 const char *mqtt_broker = "broker.emqx.io";  // EMQX broker endpoint
 const char *mqtt_topic = "emqx/esp8266";     // MQTT topic
-const char *mqtt_username = "emqx";  // MQTT username for authentication
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+char mqtt_username[22];  // "emqx-" + 16 random hex characters, set in setup()
 const char *mqtt_password = "public";  // MQTT password for authentication
 const int mqtt_port = 1883;  // MQTT port (TCP)
 
@@ -176,6 +180,10 @@ void mqttCallback(char *topic, byte *payload, unsigned int length);
 void setup() {
     Serial.begin(115200);
     connectToWiFi();
+    // Generate a random username once, after Wi-Fi is up
+    snprintf(mqtt_username, sizeof(mqtt_username), "emqx-%08lx%08lx",
+             (unsigned long)ESP.random(), (unsigned long)ESP.random());
+    Serial.printf("Username: %s\n", mqtt_username);
     mqtt_client.setServer(mqtt_broker, mqtt_port);
     mqtt_client.setCallback(mqttCallback);
     connectToMQTTBroker();
@@ -232,13 +240,13 @@ void loop() {
 
 ### Uploading the Code to ESP8266
 
-Copy the full code into the Arduino IDE, then upload it to your ESP8266 development board. Open the serial monitor, and you can see the ESP8266 board connecting to the Wi-Fi network and then to the MQTT broker.
+Copy the full code into the Arduino IDE, then upload it to your ESP8266 development board. Open the serial monitor, and you can see the ESP8266 board connecting to the Wi-Fi network and then to the MQTT broker. The board also prints its MQTT username, for example `Username: emqx-3f9c2a7b1d4e6f80`.
 
 ![Arduino IDE Serial Monitor Log Showing ESP8266 NodeMCU Connecting to EMQ Public MQTT Broker](https://assets.emqx.com/images/2107662edcf0f70fdcccfe1bdb5083c1.png)
 
 ### Using MQTTX to Send Messages to ESP8266
 
-To test this functionality, you can use any [MQTT client](https://www.emqx.com/en/blog/mqtt-client-tools) software (like MQTTX) to connect to the same MQTT broker and send messages to the topic subscribed by ESP8266.
+To test this functionality, you can use any [MQTT client](https://www.emqx.com/en/blog/mqtt-client-tools) software (like MQTTX) to connect to the same MQTT broker and send messages to the topic subscribed by ESP8266. The ESP8266 prints its username to the serial monitor when it starts. Enter the same username in the MQTTX connection settings, so that MQTTX and the ESP8266 share one topic space on broker.emqx.io.
 
 ![MQTTX Desktop Client Simulating Inbound Telemetry Payload Routing to ESP8266 Subscriber](https://assets.emqx.com/images/a2ed6b2e4659010965c9c28fd500867a.png)
 

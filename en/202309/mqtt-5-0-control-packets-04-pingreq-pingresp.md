@@ -11,8 +11,10 @@ We use [MQTTX CLI](https://mqttx.app/) to initiate a client connection to the [P
 The following command will create a client connection with a [Keep Alive](https://www.emqx.com/en/blog/mqtt-keep-alive) of 5 seconds, which allows us to see the client sending the PINGREQ message as soon as possible.
 
 ```
- mqttx conn --hostname broker.emqx.io --mqtt-version 5 --keepalive 5
+ mqttx conn --hostname broker.emqx.io --username <your-username> --mqtt-version 5 --keepalive 5
 ```
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 We will find that PINGREQ and PINGRESP packets are always only 2 bytes in size, and their contents seem to never change:
 

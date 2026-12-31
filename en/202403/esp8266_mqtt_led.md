@@ -72,7 +72,9 @@ We'll use the [free public MQTT broker](https://www.emqx.com/en/mqtt/public-mqtt
 // MQTT Broker settings
 const char *mqtt_broker = "broker.emqx.io";  // EMQX broker endpoint
 const char *mqtt_topic = "emqx/esp8266/led";  // MQTT topic
-const char *mqtt_username = "emqx";  // MQTT username for authentication (if required)
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+char mqtt_username[22];  // "emqx-" + 16 random hex characters, set in setup()
 const char *mqtt_password = "public";  // MQTT password for authentication (if required)
 const int mqtt_port = 1883;  // MQTT port (TCP)
 ```
@@ -167,7 +169,9 @@ const char *password = "WIFI_PASSWORD";   // Replace with your WiFi password
 // MQTT Broker settings
 const char *mqtt_broker = "broker.emqx.io";  // EMQX broker endpoint
 const char *mqtt_topic = "emqx/esp8266";     // MQTT topic
-const char *mqtt_username = "emqx";  // MQTT username for authentication
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+char mqtt_username[22];  // "emqx-" + 16 random hex characters, set in setup()
 const char *mqtt_password = "public";  // MQTT password for authentication
 const int mqtt_port = 1883;  // MQTT port (TCP)
 
@@ -183,6 +187,10 @@ void mqttCallback(char *topic, byte *payload, unsigned int length);
 void setup() {
     Serial.begin(115200);
     connectToWiFi();
+    // Generate a random username once, after Wi-Fi is up
+    snprintf(mqtt_username, sizeof(mqtt_username), "emqx-%08lx%08lx",
+             (unsigned long)ESP.random(), (unsigned long)ESP.random());
+    Serial.printf("Username: %s\n", mqtt_username);
     mqtt_client.setServer(mqtt_broker, mqtt_port);
     mqtt_client.setCallback(mqttCallback);
     connectToMQTTBroker();
@@ -251,13 +259,13 @@ void loop() {
 
 ### Upload Code to ESP8266
 
-Copy the complete code into the Arduino IDE and upload it to the ESP8266 development board. Open the serial monitor to observe the board connecting to the Wi-Fi network and then to the MQTT server.
+Copy the complete code into the Arduino IDE and upload it to the ESP8266 development board. Open the serial monitor to observe the board connecting to the Wi-Fi network and then to the MQTT server. The board also prints its MQTT username, for example `Username: emqx-3f9c2a7b1d4e6f80`.
 
 ![Upload Code to ESP8266](https://assets.emqx.com/images/740140a58ef90f9adb26413e159cc301.png)
 
 ### Control the LED with MQTTX
 
-Use the [MQTTX](https://mqttx.app/) client to connect to the MQTT server, subscribe to the `emqx/esp8266/led` topic, and publish "on" messages to turn the LED on and "off" messages to turn it off.
+Use the [MQTTX](https://mqttx.app/) client to connect to the MQTT server, subscribe to the `emqx/esp8266/led` topic, and publish "on" messages to turn the LED on and "off" messages to turn it off. The ESP8266 prints its username to the serial monitor when it starts. Enter the same username in the MQTTX connection settings, so that MQTTX and the ESP8266 share one topic space on broker.emqx.io.
 
 ![MQTTX](https://assets.emqx.com/images/d99306b8e2735d185d94c0ca5a5132aa.png)
 

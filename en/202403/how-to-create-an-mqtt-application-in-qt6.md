@@ -95,9 +95,16 @@ First, we use the [QMqttClient](https://doc.qt.io/qt-6/qmqttclient.html) class t
 m_client = new QMqttClient(this);
 m_client->setHostname(ui->lineEditHost->text());
 m_client->setPort(static_cast<quint16>(ui->spinBoxPort->value()));
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+const QString username = QString("emqx-%1").arg(QRandomGenerator::system()->generate64(), 16, 16, QChar('0'));
+m_client->setUsername(username);
+ui->editLog->insertPlainText(u"Username: "_s + username + u'\n');
 ```
 
 We do not set the client ID, and it will be automatically generated for us.
+
+The upstream example does not set a username. We add the last lines above, and `#include <QRandomGenerator>` at the top of `mainwindow.cpp`, to give the client a random username. The application writes it to its log window when it starts.
 
 Next, we connect to [QMqttClient::messageReceived](https://doc.qt.io/qt-6/qmqttclient.html#messageReceived)() to receive all messages sent from the broker:
 

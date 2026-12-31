@@ -83,12 +83,17 @@ Open any editor, type the following code, and save it as a sub.py file:
 
 ```python
 # sub.py
+import binascii
+import os
 import time
 from umqtt.simple import MQTTClient
 
 SERVER="broker.emqx.io"
 ClientID = f'raspberry-sub-{time.time_ns()}'
-user = "emqx"
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+user = os.getenv('MQTT_USERNAME') or 'emqx-' + binascii.hexlify(os.urandom(8)).decode()
+print(f'Username: {user}')
 password = "public"
 topic = "raspberry/mqtt"
 msg = b'{"msg":"hello"}'
@@ -119,12 +124,17 @@ Open any editor, type the following code, and save it as a pub.py file:
 
 ```python
 # pub.py
+import binascii
+import os
 import time
 from umqtt.simple import MQTTClient
 
 server="broker.emqx.io"
 ClientID = f'raspberry-pub-{time.time_ns()}'
-user = "emqx"
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+user = os.getenv('MQTT_USERNAME') or 'emqx-' + binascii.hexlify(os.urandom(8)).decode()
+print(f'Username: {user}')
 password = "public"
 topic = "raspberry/mqtt"
 msg = b'{"msg":"hello"}'
@@ -163,13 +173,18 @@ Open any editor, type the following code, and save it as a sub-tls.py file:
 
 ```python
 # sub-tls.py
+import binascii
+import os
 import time
 import ussl
 from umqtt.simple import MQTTClient
 
 SERVER="broker.emqx.io"
 ClientID = f'raspberry-sub-{time.time_ns()}'
-user = "emqx"
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+user = os.getenv('MQTT_USERNAME') or 'emqx-' + binascii.hexlify(os.urandom(8)).decode()
+print(f'Username: {user}')
 password = "public"
 topic = b'raspberry/mqtt'
 msg = b"hello"
@@ -200,13 +215,18 @@ Open any editor, type the following code, and save it as a pub-tls.py file:
 
 ```python
 # pub-tls.py
+import binascii
+import os
 import time
 import ussl
 from umqtt.simple import MQTTClient
 
 server = "broker.emqx.io"
 ClientID = f'raspberry-pub-{time.time_ns()}'
-user = "emqx"
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+user = os.getenv('MQTT_USERNAME') or 'emqx-' + binascii.hexlify(os.urandom(8)).decode()
+print(f'Username: {user}')
 password = "public"
 topic = b'raspberry/mqtt'
 msg = b'{"msg":"hello"}'
@@ -246,6 +266,8 @@ while True:
 
 We use the [MQTT 5.0 client tool - MQTTX](https://mqttx.app/) to perform the following tests.
 
+Each script prints its username when it starts. It reads the username from the `MQTT_USERNAME` environment variable and generates a new one when it is not set. Enter the same username in the MQTTX connection settings, so that MQTTX and the script share one topic space on broker.emqx.io.
+
 ### Test subscribe
 
 After successfully connecting to the MQTT server, you can use the Raspberry Pi 4 and MQTTX to test the connection.
@@ -258,7 +280,7 @@ After successfully connecting to the MQTT server, you can use the Raspberry Pi 4
 
    ![micropython sub](https://assets.emqx.com/images/5aceddabb0706609862ba8f6c8436c14.png)
 
-2. Use the MQTTX client to connect with the MQTT server and send messages to the topic `raspberry/mqtt`.
+2. Use the MQTTX client to connect with the MQTT server, with the username printed by `sub.py`, and send messages to the topic `raspberry/mqtt`.
 
    ![MQTT client tool](https://assets.emqx.com/images/8ebd27d6b93c80dd77a44571557e8bfe.png)
 
@@ -270,10 +292,10 @@ After successfully connecting to the MQTT server, you can use the Raspberry Pi 4
 
 1. Subscribe to the `raspberry/mqtt` topic in the MQTTX client.
 
-2. Run the MicroPython code in the terminal and publish the message.
+2. Run the MicroPython code in the terminal with the username that MQTTX uses, and publish the message.
 
    ```shell
-   micropython pub.py
+   MQTT_USERNAME=<username> micropython pub.py
    ```
 
    ![Publish MQTT messages](https://assets.emqx.com/images/cdd350b4bb8e9506225f922de1e295dd.png)

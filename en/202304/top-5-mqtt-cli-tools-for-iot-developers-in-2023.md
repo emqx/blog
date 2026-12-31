@@ -71,15 +71,17 @@ brew install emqx/mqttx/mqttx-cli
 Test connecting to an MQTT broker:
 
 ```
-mqttx conn -h 'broker.emqx.io' -p 1883 -u 'test' -P 'test'
+mqttx conn -h 'broker.emqx.io' -p 1883 -u '<your-username>' -P 'test'
 ```
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 #### Publish
 
 Publish a QoS1 message to an [MQTT topic](https://www.emqx.com/en/blog/advanced-features-of-mqtt-topics):
 
 ```
-mqttx pub -t 'topic' -q 1 -h 'broker.emqx.io' -p 1883 -m 'Hello from MQTTX CLI'
+mqttx pub -t 'topic' -q 1 -h 'broker.emqx.io' -p 1883 -u '<your-username>' -m 'Hello from MQTTX CLI'
 ```
 
 #### Subscribe
@@ -87,7 +89,7 @@ mqttx pub -t 'topic' -q 1 -h 'broker.emqx.io' -p 1883 -m 'Hello from MQTTX CLI'
 Subscribe to an MQTT topic:
 
 ```
-mqttx sub -t 'topic/#' -h 'broker.emqx.io' -p 1883
+mqttx sub -t 'topic/#' -h 'broker.emqx.io' -p 1883 -u '<your-username>'
 ```
 
 #### Bench
@@ -146,7 +148,7 @@ brew install mosquitto
 Publish a QoS1 message to an MQTT topic:
 
 ```
-mosquitto_pub -t 'topic' -q 1 -h 'broker.emqx.io' -p 1883 -m 'Hello from Mosquitto CLI'
+mosquitto_pub -t 'topic' -q 1 -h 'broker.emqx.io' -p 1883 -u '<your-username>' -m 'Hello from Mosquitto CLI'
 ```
 
 #### Subscribe
@@ -154,14 +156,14 @@ mosquitto_pub -t 'topic' -q 1 -h 'broker.emqx.io' -p 1883 -m 'Hello from Mosquit
 Subscribe to an MQTT topic:
 
 ```
-mosquitto_sub -t 'topic/#' -h 'broker.emqx.io' -p 1883
+mosquitto_sub -t 'topic/#' -h 'broker.emqx.io' -p 1883 -u '<your-username>'
 ```
 
 #### Request/Response
 
 ```
-mosquitto_rr -t 'req-topic' -e 'rep-topic' -m 'request message' -h 'broker.emqx.io'
-mosquitto_pub -t 'rep-topic' -m 'response message' -h 'broker.emqx.io'
+mosquitto_rr -t 'req-topic' -e 'rep-topic' -m 'request message' -h 'broker.emqx.io' -u '<your-username>'
+mosquitto_pub -t 'rep-topic' -m 'response message' -h 'broker.emqx.io' -u '<your-username>'
 ```
 
 ## #3: NanoMQ CLI
@@ -201,7 +203,7 @@ docker pull emqx/nanomq
 Publish a QoS1 message to a topic:
 
 ```
-nanomq_cli pub -t 'topic' --url "mqtt-tcp://broker.emqx.io:1883" -q 2 -u nano -m test
+nanomq_cli pub -t 'topic' --url "mqtt-tcp://broker.emqx.io:1883" -q 2 -u '<your-username>' -m test
 ```
 
 #### Subscribe
@@ -209,7 +211,7 @@ nanomq_cli pub -t 'topic' --url "mqtt-tcp://broker.emqx.io:1883" -q 2 -u nano -m
 Subscribe to a topic:
 
 ```
-nanomq_cli sub -t topic --url "mqtt-tcp://broker.emqx.io:1883" -q 1
+nanomq_cli sub -t topic --url "mqtt-tcp://broker.emqx.io:1883" -q 1 -u '<your-username>'
 ```
 
 #### Connect
@@ -217,7 +219,7 @@ nanomq_cli sub -t topic --url "mqtt-tcp://broker.emqx.io:1883" -q 1
 Test connecting to an MQTT broker:
 
 ```
-nanomq_cli conn --url "mqtt-tcp://broker.emqx.io:1883" -q 1
+nanomq_cli conn --url "mqtt-tcp://broker.emqx.io:1883" -q 1 -u '<your-username>'
 ```
 
 #### Bench
@@ -254,13 +256,13 @@ npm install mqtt -g
 #### Publish
 
 ```
-mqtt pub -t 'topic' -h broker.emqx.io -m 'Hello from MQTT.js CLI'
+mqtt pub -t 'topic' -h broker.emqx.io -u '<your-username>' -m 'Hello from MQTT.js CLI'
 ```
 
 #### Subscribe
 
 ```
-mqtt sub -t 'topic' -h broker.emqx.io
+mqtt sub -t 'topic' -h broker.emqx.io -u '<your-username>'
 ```
 
 ## #5: HiveMQ CLI
@@ -304,7 +306,7 @@ brew install hivemq/mqtt-cli/mqtt-cli
 Publish a message to an MQTT topic:
 
 ```
-docker run hivemq/mqtt-cli pub -t 'topic' -h 'broker.emqx.io' -p 1883 -m 'Hello from HiveMQ CLI'
+docker run hivemq/mqtt-cli pub -t 'topic' -h 'broker.emqx.io' -p 1883 -u '<your-username>' -m 'Hello from HiveMQ CLI'
 ```
 
 #### Subscribe
@@ -312,7 +314,7 @@ docker run hivemq/mqtt-cli pub -t 'topic' -h 'broker.emqx.io' -p 1883 -m 'Hello 
 Subscribe to an MQTT topic:
 
 ```
-docker run hivemq/mqtt-cli sub -t 'topic' -h 'broker.emqx.io' -p 1883
+docker run hivemq/mqtt-cli sub -t 'topic' -h 'broker.emqx.io' -p 1883 -u '<your-username>'
 ```
 
 #### Test 

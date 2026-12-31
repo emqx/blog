@@ -79,6 +79,10 @@ This article will use the [MQTT broker](https://www.emqx.com/en/mqtt/public-mqtt
 ```kotlin
 fun connect(context: Context) {
         val serverURI = "tcp://broker.emqx.io:1883"
+        // broker.emqx.io gives each username its own topic space. Use this
+        // username in every client that should exchange messages with this one.
+        val username = "emqx-%016x".format(java.security.SecureRandom().nextLong())
+        Log.d(TAG, "Username: $username")
         mqttClient = MqttAndroidClient(context, serverURI, "kotlin_client")
         mqttClient.setCallback(object : MqttCallback {
             override fun messageArrived(topic: String?, message: MqttMessage?) {
@@ -94,6 +98,7 @@ fun connect(context: Context) {
             }
         })
         val options = MqttConnectOptions()
+        options.userName = username
         try {
             mqttClient.connect(options, null, object : IMqttActionListener {
                 override fun onSuccess(asyncActionToken: IMqttToken?) {
@@ -212,6 +217,8 @@ Firstly, you need to connect the Android client to the [MQTT broker](https://www
 ![MQTT connect and subscribe](https://assets.emqx.com/images/7711763b664ee9c6f0860b50bb0934c4.png)
 
 We test with [MQTT 5.0 client tool - MQTTX](https://mqttx.app), publish messages to the topic: `a/b`, and then we can see the log of receiving messages on the client.
+
+The app writes its username to the log when it connects. Enter the same username in the MQTTX connection settings, so that MQTTX and the app share one topic space on broker.emqx.io.
 
 ![MQTT 5.0 Client Tool  MQTTX](https://assets.emqx.com/images/041917427b461f7d633faf3ff205b69d.png)
 

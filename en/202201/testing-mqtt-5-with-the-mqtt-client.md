@@ -17,6 +17,9 @@ Before the test, the access information of the public MQTT 5.0 broker is as foll
 - Broker: **broker.emqx.io**
 - TCP Port: **1883**
 - SSL/TLS Port: **8883**
+- Username: `<your-username>`
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 ## MQTT 5.0 test
 

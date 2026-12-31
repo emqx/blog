@@ -112,13 +112,13 @@ Once the data stream is successfully established, the next step is to route it t
    SELECT * FROM mysql_stream2 -- mysql_stream2 is the stream name created in the previous step
    ```
 
-   Next, add an **MQTT Sink** (Action) to this rule and configure the target MQTT Broker address (`tcp://broker.emqx.io:1883`) and topic (`topic/mysql`).
+   Next, add an **MQTT Sink** (Action) to this rule and configure the target MQTT Broker address (`tcp://broker.emqx.io:1883`), username (`<your-username>`), and topic (`topic/mysql`). Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
    ![image.png](https://assets.emqx.com/images/321be0dce9845e082a72d912d0786ed1.png)
 
 2. **Result Validation**:
 
-   - Use an MQTTX client to subscribe to the `topic/mysql` topic.
+   - Use an MQTTX client with the same username (`<your-username>`) to subscribe to the `topic/mysql` topic.
 
    - Insert new records into the MySQL database:
 

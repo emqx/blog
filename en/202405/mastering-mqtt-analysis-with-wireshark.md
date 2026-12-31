@@ -60,7 +60,7 @@ After successful installation, open MQTTX and click on the button shown in the f
 
 ![MQTTX](https://assets.emqx.com/images/461e9c7d64b9bbb81f9fe4800eac6950.png)
 
-Fill in the MQTT Broker information mentioned above as follows (Username and Password are both `wireshark`):
+Fill in the MQTT Broker information mentioned above as follows (Username is `<your-username>` and Password is `wireshark`). Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 ![Fill in the MQTT Broker information](https://assets.emqx.com/images/7c037430e4078408ebf6d123dfb9b0f5.png)
 

@@ -119,8 +119,10 @@ If you cannot install Docker or set up a local deployment immediately, EMQX prov
 
 ```shell
 # Quickly verify connectivity within your container
-mqtt_cli conn -h broker.emqx.io -p 1883
+mqtt_cli conn -h broker.emqx.io -p 1883 -u <your-username>
 ```
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 > **Warning:** The public broker is a shared public environment. It does not guarantee stability, data persistence, or message privacy. It is strictly for quick evaluation and should **not** be used for formal development or production tasks.
 

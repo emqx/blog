@@ -55,12 +55,19 @@ Here is an example of connecting to the free public broker via MQTT over WebSock
 
 ```javascript
 const mqtt = require('mqtt');
+const crypto = require('crypto');
+
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+const username = `emqx-${crypto.randomBytes(8).toString('hex')}`;
+console.log(`Username: ${username}`);
 
 // MQTT broker configuration
 const brokerUrl = 'ws://broker.emqx.io:8083/mqtt';
 const options = {
   keepalive: 60,
   clientId: 'mqttjs_' + Math.random().toString(16).substring(2, 10),
+  username,
   protocolId: 'MQTT',
   protocolVersion: 5,
   clean: true,
@@ -155,6 +162,8 @@ Developed by the [EMQX team](https://github.com/emqx), MQTTX Web is an open-sour
 1. Open [MQTTX Web](https://mqttx.app/web-client/) using your web browser.
 
 2. Create an [MQTT connection](https://www.emqx.com/en/blog/how-to-set-parameters-when-establishing-an-mqtt-connection) using WebSocket:
+
+   Set **Username** to a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
    ![Create an MQTT connection](https://assets.emqx.com/images/d2ac378be20377c69c7387c77cd2cf93.png)
 

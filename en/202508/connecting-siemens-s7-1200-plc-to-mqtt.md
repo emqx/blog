@@ -90,7 +90,10 @@ Finally, let's configure the data's destination.
    - **Name**: `emqx`
    - **Server Address**: `broker.emqx.io` ([Public MQTT Broker](https://www.emqx.com/en/mqtt/public-mqtt5-broker))
    - **Port**: `1883`
+   - **Username**: `<your-username>`
    - Leave other settings at their default values.
+
+   Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 3. Click **Create**.
 
@@ -108,7 +111,7 @@ Finally, let's configure the data's destination.
 
 This is the final step to complete the data flow.
 
-1. Open your MQTTX client, create a new connection to `broker.emqx.io:1883`, and subscribe to the topic `neuronex/s7-1200/data`.
+1. Open your MQTTX client, create a new connection to `broker.emqx.io:1883` with the same username as in NeuronEX (`<your-username>`), and subscribe to the topic `neuronex/s7-1200/data`.
 2. You will immediately see the PLC data collected by NeuronEX being continuously pushed to MQTTX in a standard JSON format!
 
 ![image.png](https://assets.emqx.com/images/97297eadfa53aa26d250c5e30f28bd73.png)

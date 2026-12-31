@@ -99,15 +99,17 @@ from paho.mqtt import client as mqtt_client
 
 #### TCP Connection
 
-To set up an MQTT connection, define the broker address, port, and topic. You can also create a random client ID using Python’s `random.randint` function:
+To set up an MQTT connection, define the broker address, port, and topic. You can also create a random client ID using Python’s `random.randint` function, and a random username using the `secrets` module:
 
 ```python
 broker = 'broker.emqx.io'
 port = 1883
 topic = "python/mqtt"
 client_id = f'python-mqtt-{random.randint(0, 1000)}'
-# username = 'emqx'
-# password = 'public'
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+username = f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 ```
 
 > To learn more, please check out the blog [How to Set Parameters When Establishing an MQTT Connection](https://www.emqx.com/en/blog/how-to-set-parameters-when-establishing-an-mqtt-connection).
@@ -130,7 +132,7 @@ def connect_mqtt():
     # For paho-mqtt 1.x, instantiate without callback_api_version:
     # client = mqtt_client.Client(client_id)
 
-    # client.username_pw_set(username, password)
+    client.username_pw_set(username)
     client.on_connect = on_connect
     client.connect(broker, port)
     return client
@@ -240,7 +242,9 @@ def subscribe(client: mqtt_client.Client):
 ```python
 # python 3.12
 
+import os
 import random
+import secrets
 import time
 
 from paho.mqtt import client as mqtt_client
@@ -251,8 +255,10 @@ port = 1883
 topic = "python/mqtt"
 # Generate a Client ID with the publish prefix.
 client_id = f'publish-{random.randint(0, 1000)}'
-# username = 'emqx'
-# password = 'public'
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 def connect_mqtt():
     def on_connect(client, userdata, flags, reason_code, properties):
@@ -265,7 +271,7 @@ def connect_mqtt():
         client_id=client_id,
         callback_api_version=mqtt_client.CallbackAPIVersion.VERSION2,
     )
-    # client.username_pw_set(username, password)
+    client.username_pw_set(username)
     client.on_connect = on_connect
     client.connect(broker, port)
     return client
@@ -305,7 +311,9 @@ if __name__ == '__main__':
 ```python
 # python 3.12
 
+import os
 import random
+import secrets
 
 from paho.mqtt import client as mqtt_client
 
@@ -315,8 +323,10 @@ port = 1883
 topic = "python/mqtt"
 # Generate a Client ID with the subscribe prefix.
 client_id = f'subscribe-{random.randint(0, 100)}'
-# username = 'emqx'
-# password = 'public'
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 
 def connect_mqtt() -> mqtt_client:
@@ -330,7 +340,7 @@ def connect_mqtt() -> mqtt_client:
         client_id=client_id,
         callback_api_version=mqtt_client.CallbackAPIVersion.VERSION2,
     )
-    # client.username_pw_set(username, password)
+    client.username_pw_set(username)
     client.on_connect = on_connect
     client.connect(broker, port)
     return client
@@ -358,7 +368,7 @@ if __name__ == '__main__':
 
 ### Subscribe
 
-Running the MQTT subscription script `sub.py`, we will see the client successfully connected and started waiting for the publisher to publish messages.
+Running the MQTT subscription script `sub.py`, we will see the client successfully connected and started waiting for the publisher to publish messages. The script first prints its username, for example `Username: emqx-3f9c2a7b1d4e6f80`.
 
 ```shell
 python3 sub.py
@@ -368,10 +378,10 @@ python3 sub.py
 
 ### Publish Messages
 
-Running the MQTT message publishing script `pub.py`, we will see the client successfully connected and publish five messages. At the same time, sub.py will also successfully receive five messages.
+Running the MQTT message publishing script `pub.py` with the username printed by `sub.py`, we will see the client successfully connected and publish five messages. At the same time, sub.py will also successfully receive five messages. Both scripts read the username from the `MQTT_USERNAME` environment variable and generate a new one if it is not set, so they must use the same username to exchange messages.
 
 ```shell
-python3 pub.py
+MQTT_USERNAME=<username> python3 pub.py
 ```
 
 ![Publish MQTT Messages](https://assets.emqx.com/images/cff08d70fe77b9a2391672f3816ba260.png)

@@ -89,7 +89,15 @@ The callback-driven API is simple and effective for setting up a client.
 This code connects to a broker, subscribes to all system topics (`paho/test`), and prints any message it receives. The `loop_forever()` call blocks the program, keeping the client listening for messages.
 
 ```python
+import os
+import secrets
+
 import paho.mqtt.client as mqtt
+
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 # The callback for when the client receives a CONNACK response from the server.
 def on_connect(client, userdata, flags, reason_code, properties):
@@ -109,6 +117,7 @@ def on_message(client, userdata, message):
 client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 client.on_connect = on_connect
 client.on_message = on_message
+client.username_pw_set(username)
 
 client.connect("broker.emqx.io", 1883, 60)
 
@@ -122,7 +131,15 @@ client.loop_forever()
 This code connects to a broker and publishes a simple message every second.
 
 ```python
+import os
+import secrets
+
 import paho.mqtt.client as mqtt
+
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 def on_publish(client, userdata, mid, reason_code, properties):
     # Called when message is published successfully
@@ -130,6 +147,7 @@ def on_publish(client, userdata, mid, reason_code, properties):
 
 client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 client.on_publish = on_publish
+client.username_pw_set(username)
 client.connect("broker.emqx.io", 1883, 60)
 
 # Start a background thread to handle network traffic
@@ -146,6 +164,8 @@ for i in range(5):
 client.loop_stop()
 client.disconnect()
 ```
+
+Both examples read the username from the `MQTT_USERNAME` environment variable and generate a new one when it is not set. Run the subscriber first, then start the publisher with the username that the subscriber prints, for example `MQTT_USERNAME=<username> python3 publisher.py`, so that both clients share one topic space on broker.emqx.io.
 
 #### **Pros & Cons Summary**
 
@@ -191,8 +211,14 @@ The example below demonstrates a common pattern in gmqtt: setting up a client th
 
 ```python
 import asyncio
+import secrets
 import time
 from gmqtt import Client as MQTTClient
+
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+username = f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 def on_connect(client, flags, rc, properties):
     print('Connected')
@@ -214,6 +240,7 @@ async def main(broker_host):
     client.on_message = on_message
     client.on_disconnect = on_disconnect
     client.on_subscribe = on_subscribe
+    client.set_auth_credentials(username)
 
     await client.connect(broker_host)
 
@@ -280,12 +307,19 @@ The example below showcases aiomqtt's elegant async with syntax. The client conn
 
 ```python
 import asyncio
+import secrets
+
 import aiomqtt
+
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+username = f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 async def main():
     try:
         # The async with statement handles connection and disconnection automatically
-        async with aiomqtt.Client("broker.emqx.io") as client:
+        async with aiomqtt.Client("broker.emqx.io", username=username) as client:
             # Subscribe to a topic
             await client.subscribe("aiomqtt/test")
             # Publish a message
@@ -349,8 +383,14 @@ The example below demonstrates amqtt's approach for building a client using dire
 ```python
 import asyncio
 import logging
+import secrets
 from amqtt.client import MQTTClient
 from amqtt.mqtt.constants import QOS_1
+
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+username = f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 # Configure logging to see amqtt's internal messages
 # logging.basicConfig(level=logging.INFO)
@@ -359,7 +399,7 @@ async def main():
     client = MQTTClient()
     try:
         # Connect to the broker
-        await client.connect("mqtt://broker.emqx.io/")
+        await client.connect(f"mqtt://{username}@broker.emqx.io/")
         
         # Subscribe to a topic
         await client.subscribe([("amqtt/test", QOS_1)])
@@ -426,17 +466,24 @@ pip install fastapi-mqtt
 This example shows a minimal FastAPI application that connects to an MQTT broker on startup, subscribes to a topic, and provides an HTTP endpoint to publish messages.
 
 ```python
+import secrets
 from contextlib import asynccontextmanager
 from typing import Any
 from fastapi import FastAPI
 from gmqtt import Client as MQTTClient
 from fastapi_mqtt import FastMQTT, MQTTConfig
 
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+username = f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
+
 # Configuration for the MQTT client
 mqtt_config = MQTTConfig(
     host="broker.emqx.io",
     port=1883,
-    keepalive=60
+    keepalive=60,
+    username=username,
 )
 
 fast_mqtt = FastMQTT(config=mqtt_config)

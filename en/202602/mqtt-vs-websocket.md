@@ -68,9 +68,15 @@ Imagine you have a smart home system and must control a light switch using MQTT.
 // you can use a CDN or an ES Module import instead.
 // For more details and options, refer to: https://github.com/mqttjs/MQTT.js
 const mqtt = require('mqtt');
+const crypto = require('crypto');
+
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+const username = `emqx-${crypto.randomBytes(8).toString('hex')}`;
+console.log(`Username: ${username}`);
 
 // Connect to the EMQ X public MQTT broker
-const client = mqtt.connect('mqtt://broker.emqx.io');
+const client = mqtt.connect('mqtt://broker.emqx.io', { username });
 
 // Once connected, publish a message to turn on the light
 client.on('connect', () => {

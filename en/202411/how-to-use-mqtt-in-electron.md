@@ -192,12 +192,21 @@ So that the loaded module can be accessed directly in `renderer.js`:
   ```javascript
   // renderer.js
   const clientId = 'mqttjs_' + Math.random().toString(16).substr(2, 8)
+  // broker.emqx.io gives each username its own topic space. Use this
+  // username in every client that should exchange messages with this one.
+  const username =
+    'emqx-' +
+    Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) =>
+      b.toString(16).padStart(2, '0')
+    ).join('')
+  console.log(`Username: ${username}`)
   
   const host = 'mqtt://broker.emqx.io:1883'
   
   const options = {
     keepalive: 30,
     clientId: clientId,
+    username: username,
     protocolId: 'MQTT',
     protocolVersion: 4,
     clean: true,
@@ -383,6 +392,8 @@ function onDisconnect() {
 ### Testing the MQTT Connection in Electron
 
 Once you have set up the [MQTT client](https://www.emqx.com/en/blog/mqtt-client-tools), you can test your connection using [MQTTX](https://mqttx.app/), a popular all-in-one [MQTT 5.0](https://www.emqx.com/en/blog/introduction-to-mqtt-5) client. In this test, you’ll send and receive messages between your Electron app and MQTT broker. 
+
+In the connection form of the app, set **Username** to a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages. Enter it in the MQTTX connection settings too, so that MQTTX and the app share one topic space on broker.emqx.io.
 
 When using MQTTX to send a message to the client, you can see that the message is received properly:
 

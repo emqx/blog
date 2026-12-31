@@ -83,6 +83,10 @@ Many properties have been added in MQTT 5.0, among which the `Property` field al
 ```swift
 /// MQTT 5.0
 let clientID = "CocoaMQTT5-" + String(ProcessInfo.processInfo.processIdentifier)
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+let username = String(format: "emqx-%016llx", UInt64.random(in: .min ... .max))
+print("Username: \(username)")
 let mqtt5 = CocoaMQTT5(clientID: clientID, host: "broker.emqx.io", port: 1883)
 
 let connectProperties = MqttConnectProperties()
@@ -92,7 +96,7 @@ connectProperties.receiveMaximum = 100
 connectProperties.maximumPacketSize = 1024 * 1024
 mqtt5.connectProperties = connectProperties
 
-mqtt5.username = "test"
+mqtt5.username = username
 mqtt5.password = "public"
 mqtt5.willMessage = CocoaMQTT5Message(topic: "/will", string: "dieout")
 mqtt5.keepAlive = 60
@@ -102,7 +106,7 @@ mqtt5.connect()
 
 /// MQTT 3.1.1
 let mqtt = CocoaMQTT(clientID: clientID, host: "broker.emqx.io", port: 1883)
-mqtt.username = "test"
+mqtt.username = username
 mqtt.password = "public"
 mqtt.willMessage = CocoaMQTTMessage(topic: "/will", string: "dieout")
 mqtt.keepAlive = 60

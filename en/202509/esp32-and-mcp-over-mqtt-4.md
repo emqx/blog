@@ -359,8 +359,15 @@ pip install fastapi uvicorn httpx lameenc numpy openai pydantic
    const char *password = "your-wifi-password";
    // MQTT Configuration
    const char *mqtt_broker = "broker.emqx.io";
-   const char *mqtt_username = "emqx";
+   char mqtt_username[22];  // generated in setup()
    const char *mqtt_password = "public";
+
+   // In setup(), after WiFi connects:
+   // broker.emqx.io gives each username its own topic space. Use this
+   // username in every client that should exchange messages with this one.
+   snprintf(mqtt_username, sizeof(mqtt_username), "emqx-%08lx%08lx",
+            (unsigned long)esp_random(), (unsigned long)esp_random());
+   Serial.printf("Username: %s\n", mqtt_username);
    ```
 
 1. **Python Service Configuration**

@@ -118,15 +118,20 @@ Import the MQTT.js client library
 
 ```javascript
 const mqtt = require('mqtt')
+const crypto = require('crypto')
 ```
 
-To establish the MQTT connection, it is necessary to set the connection address, port, and client ID. In this example, we utilize the built-in function that generates random numbers in JavaScript to generate the client ID.
+To establish the MQTT connection, it is necessary to set the connection address, port, and client ID. In this example, we utilize the built-in function that generates random numbers in JavaScript to generate the client ID, and the `crypto` module to generate a random username, which the example prints.
 
 ```javascript
 const protocol = 'mqtt'
 const host = 'broker.emqx.io'
 const port = '1883'
 const clientId = `mqtt_${Math.random().toString(16).slice(3)}`
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+const username = `emqx-${crypto.randomBytes(8).toString('hex')}`
+console.log(`Username: ${username}`)
 
 const connectUrl = `${protocol}://${host}:${port}`
 ```
@@ -138,7 +143,7 @@ const client = mqtt.connect(connectUrl, {
   clientId,
   clean: true,
   connectTimeout: 4000,
-  username: 'emqx',
+  username,
   password: 'public',
   reconnectPeriod: 1000,
 })
@@ -176,11 +181,16 @@ Using TLS in MQTT can ensure the confidentiality and integrity of information, p
 
 ```javascript
 const fs = require('fs')
+const crypto = require('crypto')
 
 const protocol = 'mqtts'
 const host = 'broker.emqx.io'
 const port = '8883'
 const clientId = `mqtt_${Math.random().toString(16).slice(3)}`
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+const username = `emqx-${crypto.randomBytes(8).toString('hex')}`
+console.log(`Username: ${username}`)
 
 const connectUrl = `${protocol}://${host}:${port}`
 
@@ -188,7 +198,7 @@ const client = mqtt.connect(connectUrl, {
   clientId,
   clean: true,
   connectTimeout: 4000,
-  username: 'emqx',
+  username,
   password: 'public',
   reconnectPeriod: 1000,
   
@@ -201,11 +211,16 @@ const client = mqtt.connect(connectUrl, {
 
 ```javascript
 const fs = require('fs')
+const crypto = require('crypto')
 
 const protocol = 'mqtts'
 const host = 'broker.emqx.io'
 const port = '8883'
 const clientId = `mqtt_${Math.random().toString(16).slice(3)}`
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+const username = `emqx-${crypto.randomBytes(8).toString('hex')}`
+console.log(`Username: ${username}`)
 
 const connectUrl = `${protocol}://${host}:${port}`
 
@@ -213,7 +228,7 @@ const client = mqtt.connect(connectUrl, {
   clientId,
   clean: true,
   connectTimeout: 4000,
-  username: 'emqx',
+  username,
   password: 'public',
   reconnectPeriod: 1000,
   
@@ -338,10 +353,15 @@ The code for server connection, topic subscription, message publishing, and rece
 
 ```javascript
 const mqtt = require('mqtt')
+const crypto = require('crypto')
 
 const host = 'broker.emqx.io'
 const port = '1883'
 const clientId = `mqtt_${Math.random().toString(16).slice(3)}`
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+const username = `emqx-${crypto.randomBytes(8).toString('hex')}`
+console.log(`Username: ${username}`)
 
 const connectUrl = `mqtt://${host}:${port}`
 
@@ -349,7 +369,7 @@ const client = mqtt.connect(connectUrl, {
   clientId,
   clean: true,
   connectTimeout: 4000,
-  username: 'emqx',
+  username,
   password: 'public',
   reconnectPeriod: 1000,
 })
@@ -399,6 +419,8 @@ Then, we can see the output information of the console as follows:
 ![NodeJS MQTT Start](https://assets.emqx.com/images/9897e6cd56163dfe7139cf6d84361e63.png)
 
 We see that the client has successfully connected to the MQTT broker and subscribed to the topic, received and published messages successfully. At this point, we will use [MQTT Client Tool - MQTTX](https://mqttx.app/) as another client for the message publishing and receiving test.
+
+The example prints its username when it starts. Enter the same username in the MQTTX connection settings, so that MQTTX and the example share one topic space on broker.emqx.io.
 
 ![MQTT 5.0 Client Tool - MQTTX](https://assets.emqx.com/images/5c841598f78eed0b186572165832f861.png)
 

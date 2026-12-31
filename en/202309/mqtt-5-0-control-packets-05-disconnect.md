@@ -11,8 +11,10 @@ The entire process uses [Wireshark](https://www.wireshark.org/) to capture the M
 The following command will create a client connection with the Client ID `mqtt-892324`. In order to avoid repeating the Client ID with others, it is recommended to change it to another random string:
 
 ```bash
-mqttx conn --hostname broker.emqx.io --mqtt-version 5 --client-id mqtt-892324 \ --reconnect-period 0
+mqttx conn --hostname broker.emqx.io --username <your-username> --mqtt-version 5 --client-id mqtt-892324 \ --reconnect-period 0
 ```
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 After we initiate the second connection, Wireshark will capture the DISCONNECT packet returned by the Public [MQTT Server](https://www.emqx.com/en/blog/the-ultimate-guide-to-mqtt-broker-comparison) to the first connection:
 

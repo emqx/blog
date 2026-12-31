@@ -13,9 +13,11 @@ Download the Mosquitto package, including the MQTT broker and client tools, from
   Example:
 
   ```shell
-  mosquitto_sub -h broker.emqx.io -p 1883 -t 'testtopic/#'
-  mosquitto_pub -h broker.emqx.io -p 1883 -t 'testtopic/1' -m 'hello'
+  mosquitto_sub -h broker.emqx.io -p 1883 -u '<your-username>' -t 'testtopic/#'
+  mosquitto_pub -h broker.emqx.io -p 1883 -u '<your-username>' -t 'testtopic/1' -m 'hello'
   ```
+
+  Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 - **Lightweight and User-Friendly**: It is designed as a lightweight tool that is easy to install and start with and caters to rapid development needs.
 
@@ -98,7 +100,7 @@ MQTTX CLI shares the same advantages with Mosquitto_pub/sub. Besides, it also su
   **Example**:
 
   ```shell
-  mqttx conn -h 'broker.emqx.io' -p 1883 -u 'admin' -P 'public'
+  mqttx conn -h 'broker.emqx.io' -p 1883 -u '<your-username>' -P 'public'
   ```
 
   This specialized command streamlines the process of verifying broker connections, making it a quick and efficient step for developers to ensure their setup is correctly configured before proceeding with further MQTT operations.
@@ -119,7 +121,7 @@ MQTTX CLI shares the same advantages with Mosquitto_pub/sub. Besides, it also su
   **Example**:
 
   ```shell
-  ❯ mqttx sub -h broker.emqx.io -p 1883 -t 'testtopic/#'
+  ❯ mqttx sub -h broker.emqx.io -p 1883 -u '<your-username>' -t 'testtopic/#'
   [3/1/2024] [3:59:44 PM] › …  Connecting...
   [3/1/2024] [3:59:45 PM] › ✔  Connected
   [3/1/2024] [3:59:45 PM] › …  Subscribing to testtopic/#...
@@ -179,7 +181,7 @@ MQTTX CLI shares the same advantages with Mosquitto_pub/sub. Besides, it also su
   **Example**:
 
   ```shell
-  mqttx sub -h broker.emqx.io -p 1883 -t 'testtopic/json/data' --format json
+  mqttx sub -h broker.emqx.io -p 1883 -u '<your-username>' -t 'testtopic/json/data' --format json
   ```
 
   This allows versatile data interpretation and manipulation, catering to a wide range of IoT application requirements.

@@ -215,15 +215,17 @@ MQTTX CLI is compatible with Windows, macOS, and Linux. For additional installat
   Test connecting to an MQTT broker:
 
   ```
-  mqttx conn -h 'broker.emqx.io' -p 1883 -u 'test' -P 'test'
+  mqttx conn -h 'broker.emqx.io' -p 1883 -u '<your-username>' -P 'test'
   ```
+
+  Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 - **Subscribe**
 
   Subscribe to an [MQTT topic](https://www.emqx.com/en/blog/advanced-features-of-mqtt-topics):
 
   ```
-  mqttx sub -t 'topic/#' -h 'broker.emqx.io' -p 1883
+  mqttx sub -t 'topic/#' -h 'broker.emqx.io' -p 1883 -u '<your-username>'
   ```
 
 - **Publish**
@@ -231,7 +233,7 @@ MQTTX CLI is compatible with Windows, macOS, and Linux. For additional installat
   Publish a QoS1 message to an MQTT topic:
 
   ```
-  mqttx pub -t 'topic' -q 1 -h 'broker.emqx.io' -p 1883 -m 'Hello from MQTTX CLI'
+  mqttx pub -t 'topic' -q 1 -h 'broker.emqx.io' -p 1883 -u '<your-username>' -m 'Hello from MQTTX CLI'
   ```
 
 - **Publishing multiple messages**
@@ -287,7 +289,7 @@ The Mosquitto project is written in C/C++ and maintained by the Eclipse Foundati
   Publish a QoS1 message to an MQTT topic:
 
   ```
-  mosquitto_pub -t 'topic' -q 1 -h 'broker.emqx.io' -p 1883 -m 'Hello from Mosquitto CLI'
+  mosquitto_pub -t 'topic' -q 1 -h 'broker.emqx.io' -p 1883 -u '<your-username>' -m 'Hello from Mosquitto CLI'
   ```
 
 - **Subscribe**
@@ -295,14 +297,14 @@ The Mosquitto project is written in C/C++ and maintained by the Eclipse Foundati
   Subscribe to an MQTT topic:
 
   ```
-  mosquitto_sub -t 'topic/#' -h 'broker.emqx.io' -p 1883
+  mosquitto_sub -t 'topic/#' -h 'broker.emqx.io' -p 1883 -u '<your-username>'
   ```
 
 - **Request/Response**
 
   ```
-  mosquitto_rr -t 'req-topic' -e 'rep-topic' -m 'request message' -h 'broker.emqx.io'
-  mosquitto_pub -t 'rep-topic' -m 'response message' -h 'broker.emqx.io'
+  mosquitto_rr -t 'req-topic' -e 'rep-topic' -m 'request message' -h 'broker.emqx.io' -u '<your-username>'
+  mosquitto_pub -t 'rep-topic' -m 'response message' -h 'broker.emqx.io' -u '<your-username>'
   ```
 
   

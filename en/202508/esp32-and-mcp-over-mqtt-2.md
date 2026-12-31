@@ -121,11 +121,13 @@ Download the [MCP over MQTT SDK component](https://github.com/mqtt-ai/esp32-mcp-
 #include <stdio.h>
 #include "freertos/FreeRTOS.h"
 #include "esp_log.h"
+#include "esp_random.h"
 #include "esp_system.h"
 #include "nvs_flash.h"
 #include "mcp.h"
 #include "mcp_server.h"
 #include "wifi.h"
+#define MQTT_USERNAME "" // the username printed by the MCP Client, or "" to generate one
 const char *set_volume(int n_args, property_t *args)
 {
     if (n_args < 2) {
@@ -164,9 +166,17 @@ void app_main(void)
     ESP_ERROR_CHECK(ret);
     wifi_station_init("wifi_ssid", "wifi_password");
     vTaskDelay(pdMS_TO_TICKS(1000));
+    // broker.emqx.io gives each username its own topic space. Use this
+    // username in every client that should exchange messages with this one.
+    static char username[64] = MQTT_USERNAME;
+    if (username[0] == '\0') {
+        snprintf(username, sizeof(username), "emqx-%08lx%08lx",
+                 (unsigned long)esp_random(), (unsigned long)esp_random());
+    }
+    ESP_LOGI("mcp server", "Username: %s", username);
     mcp_server_t *server = mcp_server_init(
         "ESP32 Demo Server", "A demo server for ESP32 using MCP over MQTT",
-        "mqtt://broker.emqx.io", "esp32-demo-server-client", NULL, NULL, NULL);
+        "mqtt://broker.emqx.io", "esp32-demo-server-client", username, NULL, NULL);
     mcp_tool_t tools[] = {
         { .name           = "set_volume",
           .description    = "Set the volume of the device, range 1 to 100",
@@ -213,11 +223,17 @@ Then, refer to e`xamples/clients/mqtt-clients/client_apis_demo.py`.
 
 ```python
 import logging
+import os
+import secrets
 import anyio
 import mcp.client.mqtt as mcp_mqtt
 from mcp.shared.mqtt import configure_logging
 configure_logging(level="DEBUG")
 logger = logging.getLogger(__name__)
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+username = os.environ.get("MQTT_USERNAME") or f"emqx-{secrets.token_hex(8)}"
+print(f"Username: {username}")
 async def on_mcp_server_discovered(client, server_name):
     logger.info(f"Discovered {server_name}, connecting ...")
     await client.initialize_mcp_server(server_name)
@@ -247,6 +263,7 @@ async def main():
         on_mcp_disconnect = on_mcp_disconnect,
         mqtt_options = mcp_mqtt.MqttOptions(
             host="broker.emqx.io",
+            username=username,
         )
     ) as client:
         await client.start()
@@ -264,10 +281,13 @@ In the `async def main():` function, you can change `broker.emqx.io` to the serv
 ```python
         mqtt_options = mcp_mqtt.MqttOptions(
             host="broker.emqx.io",
+            username=username,
         )
 ```
 
 **Debugging and Verification**
+
+The ESP32 and the MCP Client each print their username when they start (`Username: emqx-...`). They must use the same username to exchange messages on broker.emqx.io: set `MQTT_USERNAME` in the ESP32 code to the username printed by the client, or start the client with the username printed by the ESP32, for example `MQTT_USERNAME=<username> uv run examples/clients/mqtt-clients/client_apis_demo.py`.
 
 ```shell
 # Start the MCP Client to connect it to the MQTT Broker

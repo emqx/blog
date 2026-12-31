@@ -66,10 +66,15 @@ To establish the MQTT connection, it is necessary to set the connection address,
 We can also set parameters such as username, password, and keep live.
 
 ```dart
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+final random = Random.secure();
+final username = 'emqx-${List.generate(8, (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0')).join()}';
+print('Username: $username');
 MqttServerClient client = MqttServerClient.withPort('broker.emqx.io', 'flutter_client', 1883);
 client.keepAlivePeriod = 60;
 final connMessage = MqttConnectMessage()
-    .authenticateAs('username', 'password')
+    .authenticateAs(username, 'password')
     .withWillTopic('willtopic')
     .withWillMessage('Will message')
     .startClean()
@@ -84,7 +89,7 @@ MqttServerClient client = MqttServerClient.withPort('ws://broker.emqx.io', 'flut
 client.useWebSocket = true;
 client.keepAlivePeriod = 60;
 final connMessage = MqttConnectMessage()
-    .authenticateAs('username', 'password')
+    .authenticateAs(username, 'password')
     .withWillTopic('willtopic')
     .withWillMessage('Will message')
     .startClean()
@@ -209,6 +214,8 @@ client.updates!.listen((List<MqttReceivedMessage<MqttMessage?>>? c) {
 ### Complete code
 
 ```dart
+import 'dart:math';
+
 import 'package:mqtt_client/mqtt_client.dart';
 import 'package:mqtt_client/mqtt_server_client.dart';
 
@@ -231,8 +238,13 @@ Future<MqttClient> connect() async {
 //  client.secure = true;
 //  client.securityContext = context;
 
+  // broker.emqx.io gives each username its own topic space. Use this
+  // username in every client that should exchange messages with this one.
+  final random = Random.secure();
+  final username = 'emqx-${List.generate(8, (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0')).join()}';
+  print('Username: $username');
   final connMess = MqttConnectMessage()
-      .authenticateAs("username", "password")
+      .authenticateAs(username, "password")
       .withWillTopic('willtopic')
       .withWillMessage('My Will message')
       .startClean() // Non persistent session for testing
@@ -303,6 +315,8 @@ The interface of the application:
 ![Flutter MQTT Demo](https://assets.emqx.com/images/e4746996dc57e30222677c5e1146e1bc.png)
 
 Use MQTTX as another client to send and receive messages:
+
+The app prints its username to the debug console when it connects. Enter the same username in the MQTTX connection settings, so that MQTTX and the app share one topic space on broker.emqx.io.
 
 ![MQTTX](https://assets.emqx.com/images/ff0c9a63795c23eef7cf114849abebd1.png) We can see the log of the whole process:
 

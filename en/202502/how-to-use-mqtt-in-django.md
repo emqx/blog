@@ -82,13 +82,18 @@ def on_message(mqtt_client, userdata, msg):
 
 Add configuration items for the MQTT broker in `settings.py`. For any questions about the following configuration items and MQTT-related concepts mentioned in this article, please check out the blog: [The Easiest Guide to Getting Started with MQTT](https://www.emqx.com/en/blog/the-easiest-guide-to-getting-started-with-mqtt).
 
-> *This example uses anonymous authentication, so the username and password are set to empty.*
+> *This example generates a random username, or takes it from the `MQTT_USERNAME` environment variable, and leaves the password empty.*
 
 ```
+import os
+import secrets
+
 MQTT_SERVER = 'broker.emqx.io'
 MQTT_PORT = 1883
 MQTT_KEEPALIVE = 60
-MQTT_USER = ''
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+MQTT_USER = os.environ.setdefault('MQTT_USERNAME', f'emqx-{secrets.token_hex(8)}')
 MQTT_PASSWORD = ''
 ```
 
@@ -99,6 +104,7 @@ client = mqtt.Client()
 client.on_connect = on_connect
 client.on_message = on_message
 client.username_pw_set(settings.MQTT_USER, settings.MQTT_PASSWORD)
+print(f'Username: {settings.MQTT_USER}')
 client.connect(
     host=settings.MQTT_SERVER,
     port=settings.MQTT_PORT,
@@ -166,7 +172,7 @@ Next, we will use [MQTT client - MQTTX](https://mqttx.app/) to test connection, 
 
 ### Test Message Receiving
 
-1. Create an MQTT connection in MQTTX, enter the connection name, leave the other parameters as default, and click the `Connect` button in the upper right corner to connect to the broker.
+1. Create an MQTT connection in MQTTX, enter the connection name and the username, leave the other parameters as default, and click the `Connect` button in the upper right corner to connect to the broker. The Django application prints its username when it starts. Enter the same username in the MQTTX connection settings, so that MQTTX and the application share one topic space on broker.emqx.io.
 
    ![Receive MQTT messages](https://assets.emqx.com/images/c1f51ce1e983990bb45abd410b190cee.png)
 

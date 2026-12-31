@@ -49,6 +49,10 @@ To establish a connection with the MQTT Broker, let's begin by configuring the b
 ```java
 String broker = "tcp://broker.emqx.io:1883";
 String clientId = "demo_client";
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+String username = String.format("emqx-%016x", new SecureRandom().nextLong());
+System.out.println("Username: " + username);
 ```
 
 ### Establishing an MQTT Connection
@@ -58,6 +62,7 @@ In this step, we create a synchronization client (MqttClient) to connect to the 
 ```java
 MqttClient client = new MqttClient(broker, clientId);
 MqttConnectOptions options = new MqttConnectOptions();
+options.setUserName(username);
 client.connect(options);
 ```
 
@@ -104,6 +109,7 @@ String clientId = "demo_client_ssl";
 
 MqttClient client = new MqttClient(broker, clientId);
 MqttConnectOptions options = new MqttConnectOptions();
+options.setUserName(username);
 
 // Specify the SSLSocketFactory
 options.setSocketFactory(socketFactory);
@@ -202,11 +208,17 @@ import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
 import org.eclipse.paho.client.mqttv3.MqttException;
 import org.eclipse.paho.client.mqttv3.MqttMessage;
 
+import java.security.SecureRandom;
+
 public class JavaDemoMQTTV3 {
 
 	public static void main(String[] args) {
 		String broker = "tcp://broker.emqx.io:1883";
 		String clientId = "demo_client";
+		// broker.emqx.io gives each username its own topic space. Use this
+		// username in every client that should exchange messages with this one.
+		String username = String.format("emqx-%016x", new SecureRandom().nextLong());
+		System.out.println("Username: " + username);
 		String topic = "topic/test";
 		int subQos = 1;
 		int pubQos = 1;
@@ -215,6 +227,7 @@ public class JavaDemoMQTTV3 {
 		try {
 			MqttClient client = new MqttClient(broker, clientId);
 			MqttConnectOptions options = new MqttConnectOptions();
+			options.setUserName(username);
 			client.connect(options);
 
 			if (client.isConnected()) {
@@ -265,11 +278,17 @@ import org.eclipse.paho.mqttv5.common.MqttException;
 import org.eclipse.paho.mqttv5.common.MqttMessage;
 import org.eclipse.paho.mqttv5.common.packet.MqttProperties;
 
+import java.security.SecureRandom;
+
 public class JavaDemoMQTTV5 {
 
 	public static void main(String[] args) {
 		String broker = "tcp://broker.emqx.io:1883";
 		String clientId = "demo_client";
+		// broker.emqx.io gives each username its own topic space. Use this
+		// username in every client that should exchange messages with this one.
+		String username = String.format("emqx-%016x", new SecureRandom().nextLong());
+		System.out.println("Username: " + username);
 		String topic = "topic/test";
 		int subQos = 1;
 		int pubQos = 1;
@@ -278,6 +297,7 @@ public class JavaDemoMQTTV5 {
 		try {
 			MqttClient client = new MqttClient(broker, clientId);
 			MqttConnectionOptions options = new MqttConnectionOptions();
+			options.setUserName(username);
 
 			client.setCallback(new MqttCallback() {
 				public void connectComplete(boolean reconnect, String serverURI) {
@@ -413,6 +433,7 @@ Paho offers an asynchronous client for handling messages asynchronously. In vers
 ```java
 MqttAsyncClient aClient = new MqttAsyncClient(broker, clientId);
 MqttConnectOptions options = new MqttConnectOptions();
+options.setUserName(username);
 aClient.connect(options, new IMqttActionListener() {
 	public void onSuccess(IMqttToken asyncActionToken) {
 		System.out.println("Connected");

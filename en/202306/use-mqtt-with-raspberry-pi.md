@@ -116,7 +116,14 @@ For more information, please check out: [Free Public MQTT Broker](https://www.em
 
 ```python
 # test_connect.py 
+import secrets
+
 import paho.mqtt.client as mqtt 
+
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+username = f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 # The callback function. It will be triggered when trying to connect to the MQTT broker
 # client is the client instance connected this time
@@ -131,6 +138,7 @@ def on_connect(client, userdata, flags, rc):
         print(f"Connected fail with code {rc}")
 
 client = mqtt.Client() 
+client.username_pw_set(username)
 client.on_connect = on_connect 
 client.connect("broker.emqx.io", 1883, 60) 
 client.loop_forever()
@@ -163,7 +171,15 @@ Open any text editor and input the following code. Save the file as "subscriber.
 
 ```python
 # subscriber.py
+import os
+import secrets
+
 import paho.mqtt.client as mqtt
+
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 def on_connect(client, userdata, flags, rc):
     print(f"Connected with result code {rc}")
@@ -176,6 +192,7 @@ def on_message(client, userdata, msg):
     print(f"{msg.topic} {msg.payload}")
 
 client = mqtt.Client()
+client.username_pw_set(username)
 client.on_connect = on_connect
 client.on_message = on_message
 
@@ -198,8 +215,16 @@ Additionally, we utilize the `will_set()` function to set up a [will message](ht
 Open any text editor and input the following code. Save the file as "publisher.py".
 
 ```python
-import paho.mqtt.client as mqtt
+import os
+import secrets
 import time
+
+import paho.mqtt.client as mqtt
+
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 def on_connect(client, userdata, flags, rc):
     print(f"Connected with result code {rc}")
@@ -211,6 +236,7 @@ def on_connect(client, userdata, flags, rc):
         print(f"send {i} to raspberry/topic")
 
 client = mqtt.Client()
+client.username_pw_set(username)
 client.on_connect = on_connect
 client.connect("broker.emqx.io", 1883, 60)
 
@@ -225,6 +251,8 @@ The `publish()` function allows for sending messages to a specific topic. In the
 
 For conducting the following tests, we will use MQTTX. [MQTTX](https://mqttx.app/) is an elegant cross-platform [MQTT 5.0](https://www.emqx.com/en/blog/introduction-to-mqtt-5) desktop client that runs on macOS, Linux, and Windows. Its user-friendly chat-style interface enables users to easily create multiple MQTT/MQTTS connections and subscribe/publish MQTT messages.
 
+The scripts print their username when they start. They read it from the `MQTT_USERNAME` environment variable and generate a new one when it is not set. Enter the same username in the MQTTX connection settings, so that MQTTX and the scripts share one topic space on broker.emqx.io.
+
 ### Subscribe
 
 1. Running the MQTT subscription script `subscriber.py`, we will see the client successfully connected and started waiting for the publisher to publish messages.
@@ -235,7 +263,7 @@ For conducting the following tests, we will use MQTTX. [MQTTX](https://mqttx.app
 
    ![python3 subscriber.py](https://assets.emqx.com/images/39d734d2935a8ea39980c386064c6189.png)
 
-2. Publish a message to the "raspberry/topic" using MQTTX as the publisher.
+2. Publish a message to the "raspberry/topic" using MQTTX as the publisher, connected with the username printed by `subscriber.py`.
 
    ![MQTTX](https://assets.emqx.com/images/cc93d1c6d99f3bfa3a78d8472a6209af.jpg?imageMogr2/thumbnail/1520x)
 
@@ -247,7 +275,7 @@ For conducting the following tests, we will use MQTTX. [MQTTX](https://mqttx.app
 
 1. Subscribe to the `raspberry/topic` within the MQTTX client.
 
-2. Run `publish.py` in the terminal.
+2. Run `publish.py` in the terminal, with the username that MQTTX uses in the `MQTT_USERNAME` environment variable.
 
    ![python3 publish.py](https://assets.emqx.com/images/8efd674aff8e58b465bed00bbade388c.png)
 
@@ -276,6 +304,8 @@ Next, we will test whether the will message has been set successfully.
 The provided code establishes a serial connection with a Raspberry Pi, reads data from the serial port, and publishes it to an MQTT broker. It uses the `serial` library to configure the serial port settings and read data, while the `paho.mqtt.client` library is used to connect to the MQTT broker and publish the data. The code reads serial data in a loop, publishes it to the specified [MQTT topic](https://www.emqx.com/en/blog/advanced-features-of-mqtt-topics), and repeats this process for a defined number of iterations. Finally, it disconnects from the MQTT broker and closes the serial connection.
 
 ```python
+import os
+import secrets
 import time
 
 import paho.mqtt.client as mqtt
@@ -296,8 +326,13 @@ ser = serial.Serial(
 broker_address = "broker.emqx.io"
 broker_port = 1883
 topic = "emqx/serial/read"
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 client = mqtt.Client()
+client.username_pw_set(username)
 client.connect(broker_address, broker_port)
 
 # Read data from serial port and publish it to MQTT broker
@@ -318,6 +353,9 @@ ser.close()
 The provided code establishes a serial connection with a Raspberry Pi and listens for MQTT messages. When a message is received, it is written to the serial port. The code uses the `serial` library to configure the serial port settings and write data, while the `paho.mqtt.client` library is used to connect to the MQTT broker, handle MQTT message reception, and publish data to the serial port. The MQTT client is set up with the necessary callbacks, including `on_connect` to subscribe to a specific MQTT topic and `on_message` to handle incoming messages. Once connected, the code enters an infinite loop to continuously listen for MQTT messages and write them to the serial port.
 
 ```python
+import os
+import secrets
+
 import paho.mqtt.client as mqtt
 import serial
 
@@ -336,6 +374,10 @@ ser = serial.Serial(
 broker_address = "broker.emqx.io"
 broker_port = 1883
 topic = "emqx/serial/write"
+# broker.emqx.io gives each username its own topic space. Use this
+# username in every client that should exchange messages with this one.
+username = os.environ.get('MQTT_USERNAME') or f'emqx-{secrets.token_hex(8)}'
+print(f'Username: {username}')
 
 
 def on_connect(client, userdata, flags, rc):
@@ -351,6 +393,7 @@ def on_message(client, userdata, msg):
 
 
 client = mqtt.Client()
+client.username_pw_set(username)
 client.on_connect = on_connect
 client.on_message = on_message
 client.connect(broker_address, broker_port)

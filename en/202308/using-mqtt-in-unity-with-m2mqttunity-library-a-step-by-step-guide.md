@@ -70,6 +70,8 @@ The library provides a test scene called `M2MqttUnity_Test`, located in the `M2M
 
 ## Connect and Subscribe
 
+Before you press `Play`, select the M2MQTT GameObject and, in the Inspector, set **Mqtt User Name** to a unique, hard-to-guess username, for example a long random string. Use the same username in all clients that need to exchange messages.
+
 Press `Play` to run the application. In the `Game` tab, you will see a default broker which is already offline in the Broker Address input box. You should replace it with the public MQTT broker (`broker.emqx.io`) we have prepared beforehand.
 
 ![Press `Play` to run the application](https://assets.emqx.com/images/ed8a1df0d2f4a6623c1be3a0de599554.png)
@@ -145,7 +147,7 @@ public void SetBrokerAddress(string brokerAddress)
 
 ## Publish MQTT Messages
 
-We will use [**MQTT Client Tool - MQTTX**](https://mqttx.app/) as another client to test the message publishing and receiving.
+We will use [**MQTT Client Tool - MQTTX**](https://mqttx.app/) as another client to test the message publishing and receiving. Enter the username that you set in **Mqtt User Name** in the MQTTX connection settings, so that MQTTX and the game client share one topic space on broker.emqx.io.
 
 ![MQTTX Client Tool - MQTTX](https://assets.emqx.com/images/e4c4c7b8881eb127ff0555e9eb68084d.png)
 

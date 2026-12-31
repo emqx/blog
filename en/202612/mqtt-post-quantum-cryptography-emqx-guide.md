@@ -81,8 +81,15 @@ In MQTT.js, both are connection options:
 
 ```javascript
 import mqtt from 'mqtt'
+import { randomBytes } from 'crypto'
+
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+const username = `emqx-${randomBytes(8).toString('hex')}`
+console.log(`Username: ${username}`)
 
 const client = await mqtt.connectAsync('mqtts://broker.emqx.io:8883', {
+  username,
   minVersion: 'TLSv1.3',
   ecdhCurve: 'X25519MLKEM768' // 'X25519MLKEM768:X25519' during rollout
 })

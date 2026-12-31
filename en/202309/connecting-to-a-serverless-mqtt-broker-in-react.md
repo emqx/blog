@@ -54,6 +54,15 @@ To establish an MQTT connection, you need to set the connection address, port, a
 
 
 ```javascript
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+const username =
+  'emqx-' +
+  Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) =>
+    b.toString(16).padStart(2, '0')
+  ).join('')
+console.log(`Username: ${username}`)
+
 const Connection = ({ connect, disconnect, connectBtn }) => {
   const [form] = Form.useForm()
   const initialConnectionOptions = {
@@ -63,7 +72,7 @@ const Connection = ({ connect, disconnect, connectBtn }) => {
     clientId: 'emqx_react_' + Math.random().toString(16).substring(2, 8),
     // ws -> 8083; wss -> 8084
     port: 8083,
-    username: 'emqx_test',
+    username,
     password: 'emqx_test',
   }
 

@@ -57,6 +57,9 @@ We use the [Free public MQTT broker](https://www.emqx.com/en/mqtt/public-mqtt5-b
 - Broker: **broker.emqx.io**
 - TCP Port: **1883**
 - Websocket Port: **8083**
+- Username: `<your-username>`
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 Once connected, click on the drop-down menu in the top right corner and select `Use Script`. In the pop-up window, select the TempAndHum script you have just saved, then select the application type as Published and click the Confirm button to enable the script function.
 

@@ -44,6 +44,9 @@ Before diving into the [MQTT client](https://www.emqx.com/en/blog/mqtt-client-to
 >- WebSocket Port: 8083
 >- SSL/TLS Port: 8883
 >- Secure WebSocket  Port: 8084
+>- Username: `<your-username>`
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 For more information, please check out: [Free Public MQTT Broker](https://www.emqx.com/en/mqtt/public-mqtt5-broker).
 

@@ -133,6 +133,8 @@ So the below rule will get all of values from `event` topic. The sink result wil
 - Published to topic `result` of [public MQTT broker](https://www.emqx.com/en/blog/popular-online-public-mqtt-brokers) `broker.emqx.io`.
 - Print to log file.
 
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
+
 #### Option 1: Use Rest API
 
 ```sh
@@ -146,6 +148,7 @@ curl -X POST \
     {
       "mqtt": {
         "server": "tcp://broker.emqx.io:1883",
+        "username": "<your-username>",
         "topic": "result",
         "clientId": "demo_001"
       }
@@ -168,6 +171,7 @@ You can create a rule file with any text editor, and copy following contents int
     {
       "mqtt": {
         "server": "tcp://broker.emqx.io:1883",
+        "username": "<your-username>",
         "topic": "result",
         "clientId": "demo_001"
       }
@@ -213,7 +217,7 @@ time="2020-04-17T06:32:31Z" level=info msg="sink result for rule rule1: [{\"bool
 Since all of the analysis result are published to `tcp://broker.emqx.io:1883`, so you can just use below `mosquitto_sub` command to monitor the result. You can also use other [MQTT client tools](https://www.emqx.com/en/blog/mqtt-client-tools).
 
 ```sh
-$ mosquitto_sub -h broker.emqx.io -t result
+$ mosquitto_sub -h broker.emqx.io -u <your-username> -t result
 [{"bool":true}]
 [{"bool":false}]
 [{"bool":true}]

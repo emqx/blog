@@ -73,7 +73,7 @@ connection emqx1
 address broker.emqx.io:1883
 bridge_protocol_version mqttv50
 remote_clientid emqx_c_5f9072a9
-remote_username emqx_u_5f9072a9
+remote_username <your-username>
 remote_password public
 topic sensor/# out 1  sen-local/ sen-remote/
 topic control/# in 1 cmd-local/ cmd-remote/
@@ -114,8 +114,10 @@ remote_clientid emqx_c_5f9072a9
 #### Specifying the Remote Node Username
 
 ```
-remote_username emqx_u_5f9072a9
+remote_username <your-username>
 ```
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 #### Providing the Remote Node Password
 
@@ -173,10 +175,10 @@ We can employ [MQTT Client Tools](https://www.emqx.com/en/blog/mqtt-client-tools
 
 Two MQTT clients are employed — one connected to the local Mosquitto service (`127.0.0.1:1883`) and the other linked to the EMQX cluster in the cloud (`broker.emqx.io:1883`).
 
-The subscribing client subscribes to the `sen-remote/sensor/#` topic on the remote EMQX, awaiting receipt of data relayed by the Mosquitto Bridge:
+The subscribing client subscribes to the `sen-remote/sensor/#` topic on the remote EMQX, awaiting receipt of data relayed by the Mosquitto Bridge. Use the same username as `remote_username` in the bridge configuration:
 
 ```shell
-$ mqttx-cli sub -u 'suber' -t 'sen-remote/sensor/#' -h broker.emqx.io -p 1883  
+$ mqttx-cli sub -u '<your-username>' -t 'sen-remote/sensor/#' -h broker.emqx.io -p 1883  
 [3/29/2024] [5:02:30 PM] › …  Connecting...
 [3/29/2024] [5:02:34 PM] › ✔  Connected
 [3/29/2024] [5:02:34 PM] › …  Subscribing to sen-remote/sensor/#...
@@ -218,7 +220,7 @@ $ mqttx-cli sub -u 'suber' -t 'cmd-local/control/#' -h 127.0.0.1 -p 1883
 Next, publish a message on the `cmd-remote/control/cmd` topic of the remote EMQX. This message will be delivered to the EMQX cluster and bridged to Mosquitto locally simultaneously:
 
 ```shell
-$ mqttx-cli pub -t "cmd-remote/control/cmd" -m '{"cmd": "refresh"}' -q 1 -h broker.emqx.io -p 1883
+$ mqttx-cli pub -u '<your-username>' -t "cmd-remote/control/cmd" -m '{"cmd": "refresh"}' -q 1 -h broker.emqx.io -p 1883
 [3/29/2024] [5:03:45 PM] › …  Connecting...
 [3/29/2024] [5:03:45 PM] › ✔  Connected
 [3/29/2024] [5:03:45 PM] › …  Message publishing...

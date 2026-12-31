@@ -93,6 +93,8 @@ Open the settings, fill in the Broker Address and Broker Port (`broker.emqx.io` 
 
 ![MQTT.fx SSL/TLS Connection](https://assets.emqx.com/images/8e88001fd6ef4d34635a84f7d77da09e.png)
 
+Under `User Credentials`, set `User Name` to a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
+
 Click Connect, and you can see that the lock icon on the right is closed, indicating that SSL is enabled. Check the log, and you will find the words related to SSL connection port 8883. The connection to SSL/TLS is successful.
 
 ![Check the log](https://assets.emqx.com/images/319aa3eff784e30842ba5cab660423f9.png)

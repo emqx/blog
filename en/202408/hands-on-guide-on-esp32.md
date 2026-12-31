@@ -81,7 +81,9 @@ const char *password = "WIFI_PASSWORD"; // Replace with your WiFi password
 // MQTT Broker configuration
 const char *mqtt_broker = "broker.emqx.io";
 const char *mqtt_topic = "emqx/esp32/moisture";
-const char *mqtt_username = "emqx";
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+char mqtt_username[22];  // "emqx-" + 16 random hex characters, set in setup()
 const char *mqtt_password = "public";
 const int mqtt_port = 8883;
 ```
@@ -193,7 +195,9 @@ const char *password = "WIFI_PASSWORD"; // Replace with your WiFi password
 // MQTT Broker configuration
 const char *mqtt_broker = "broker.emqx.io";
 const char *mqtt_topic = "emqx/esp32/moisture";
-const char *mqtt_username = "emqx";
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+char mqtt_username[22];  // "emqx-" + 16 random hex characters, set in setup()
 const char *mqtt_password = "public";
 const int mqtt_port = 8883;
 
@@ -238,6 +242,10 @@ void publishSensorData();
 void setup() {
     Serial.begin(115200);
     connectToWiFi();
+    // Generate the username once Wi-Fi is up, so that esp_random() is truly random
+    snprintf(mqtt_username, sizeof(mqtt_username), "emqx-%08lx%08lx",
+             (unsigned long)esp_random(), (unsigned long)esp_random());
+    Serial.printf("Username: %s\n", mqtt_username);
     connectToMQTT();
 }
 
@@ -300,13 +308,13 @@ Copy the above code into the Arduino IDE, connect your ESP32 to your computer, s
 
 ### Reading Sensor Data and Publishing via MQTT
 
-Once the code is uploaded, open the Serial Monitor. You will see logs indicating the ESP32's connection to the Wi-Fi and MQTT Broker, and soil moisture data will be reported every minute. 
+Once the code is uploaded, open the Serial Monitor. You will see logs indicating the ESP32's connection to the Wi-Fi and MQTT Broker, and soil moisture data will be reported every minute. The ESP32 also prints its MQTT username, for example `Username: emqx-3f9c2a7b1d4e6f80`.
 
 ![Serial Monitor](https://assets.emqx.com/images/e9b1e49651048e852771964b3f2388d4.png)
 
 ### Using MQTTX to Subscribe to a Topic and Retrieve Soil Moisture Published by ESP32
 
-We can use the MQTTX desktop MQTT client to connect to `broker.emqx.io` and then subscribe to the `emqx/esp32/moisture` topic to retrieve the soil moisture published by the ESP32.
+We can use the MQTTX desktop MQTT client to connect to `broker.emqx.io` and then subscribe to the `emqx/esp32/moisture` topic to retrieve the soil moisture published by the ESP32. The ESP32 prints its username to the serial monitor when it starts. Enter the same username in the MQTTX connection settings, so that MQTTX and the ESP32 share one topic space on broker.emqx.io.
 
 ![MQTTX](https://assets.emqx.com/images/78cfc74b022026457ff0caa5068524af.png)
 

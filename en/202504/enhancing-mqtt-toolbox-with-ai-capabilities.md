@@ -98,9 +98,11 @@ For direct MQTT operations through AI, you can deploy the custom MQTTX MCP SSE s
 
 1. Deploy the MQTTX MCP SSE server locally or in the cloud.
 2. Configure the server in MQTTX as shown above.
-3. In the Copilot Chat Box, ask: "Connect to `mqtt://broker.emqx.io:1883` and publish a message to testtopic/mcp".
-4. In a separate MQTTX connection, subscribe to the same topic.
+3. In the Copilot Chat Box, ask: "Connect to `mqtt://broker.emqx.io:1883` with username `<your-username>` and publish a message to testtopic/mcp".
+4. In a separate MQTTX connection with the same username, subscribe to the same topic.
 5. Observe as the message published via the AI's MCP call appears in your subscription.
+
+Replace `<your-username>` with a unique, hard-to-guess username, for example a long random string, and use the same username in all clients that need to exchange messages.
 
 ![image.png](https://assets.emqx.com/images/0479dbf90a979e09fea616501ce3d2f5.png)
 
