@@ -7,6 +7,7 @@
 ## [Product](https://www.emqx.com/en/blog/category/product)
 EMQ products including EMQX, EMQX Cloud, Neuron, NanoMQ, MQTTX and more.
 
+- [Running EMQX on AWS Graviton: Lower CPU Usage for Large-Scale MQTT over TLS](https://www.emqx.com/en/blog/emqx-aws-graviton-tls-performance) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/emqx-aws-graviton-tls-performance.md))
 - [Post-Quantum TLS for MQTT: Securing Your EMQX Cloud Deployment](https://www.emqx.com/en/blog/post-quantum-tls-mqtt-emqx-cloud) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/post-quantum-tls-mqtt-emqx-cloud.md))
 - [An MQTT Device Went Quiet. What Happened?](https://www.emqx.com/en/blog/mqtt-device-went-quiet) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/mqtt-device-went-quiet.md))
 - [Querying Message History with SQL: Trends, Gaps, and Fleet Comparisons](https://www.emqx.com/en/blog/querying-message-history-sql) ([Edit](https://github.com/emqx/blog/edit/main/en/202612/querying-message-history-sql.md))
